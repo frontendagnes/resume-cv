@@ -8,17 +8,24 @@ export default defineConfig({
   // depending on your application, base can also be "/"
   base: "/",
   plugins: [react()],
-  test: {
-    environment: "jsdom",
-    globals: true,
-    // setupFiles: "./src/setupTests.js", // jeśli potrzebujesz
-  },
+  // test: {
+  //   environment: "jsdom",
+  //   globals: true,
+  //   // setupFiles: "./src/setupTests.js", // jeśli potrzebujesz
+  // },
   server: {
     // this ensures that the browser opens upon server start
     open: true,
     // this sets a default port to 3500
     port: 3500,
     host: true,
+    proxy: {
+      "/api": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
   build: {
     outDir: "build",

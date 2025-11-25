@@ -1,0 +1,43 @@
+.databaseConfig {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #ebebebeb;
+}
+
+.databaseConfig__logoContainer {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.databaseConfig__logo {
+    width: 150px;
+    margin-bottom: 1rem;
+    padding-top: 1rem;
+}
+
+.databaseConfig>p {
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    text-align: center;
+}
+
+.databaseConfig form {
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    background-color: #ffffff;
+    padding: 20px 40px;
+    border-radius: 8px;
+    box-shadow: 4px 4px 12px 0px rgba(66, 68, 90, 1);
+}
+
+.databaseConfig__action {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}

@@ -1,7 +1,7 @@
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
 import { useStateValue } from "../../state/StateProvider";
-
+import { ALLERT_DEFAULT } from "../../state/actionTypes";
 function SnackBar() {
   const [{ alert }, dispatch] = useStateValue();
 
@@ -9,7 +9,7 @@ function SnackBar() {
     if (reason === "clickaway") {
       return;
     }
-    dispatch({ type: "ALLERT_DEFAULT" });
+    dispatch({ type: ALLERT_DEFAULT });
   };
 
   return (
@@ -19,9 +19,9 @@ function SnackBar() {
       onClose={handleClose}
       message={alert.message}
       anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'center'
-        }}
+        vertical: "top",
+        horizontal: "center",
+      }}
     >
       <Alert
         onClose={handleClose}

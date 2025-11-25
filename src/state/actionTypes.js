@@ -2,8 +2,18 @@
 export const ALLERT_DEFAULT = "ALLERT_DEFAULT";
 export const ALERT_SUCCESS = "ALERT_SUCCESS";
 export const ALERT_ERROR = "ALERT_ERROR";
-export const ALERT_DELETE = "ALERT_DELETE"
-
+export const ALERT_DELETE = "ALERT_DELETE";
+export const ALERT_REGISETER = "ALERT_REGISETER";
+export const ALERT_LOGOUT = "ALERT_LOGOUT";
+export const ALERT_LOGIN = "ALERT_LOGIN";
 //user
-export const SET_USER = "SET_USER"
-export const DELETE_USER ="DELETE_USER"
+export const SET_USER = "SET_USER";
+export const DELETE_USER = "DELETE_USER";
+
+//globalLoading
+export const SET_GLOBAL_LOADING = "SET_GLOBAL_LOADING";
+export const UNSET_GLOBAL_LOADING = "UNSET_GLOBAL_LOADING";
+
+//isRegister
+export const SET_IS_REGISTER = "SET_IS_REGISTER";
+export const UNSET_IS_REGISTER = "UNSET_IS_REGISTER";

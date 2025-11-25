@@ -1,35 +1,62 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { Suspense, useEffect } from "react";
+import "./App.css";
 
+import { fetchUserData } from "./api/authFunctions";
+import { SET_GLOBAL_LOADING } from "./state/actionTypes";
+import { Routes, Route, useNavigate } from "react-router-dom";
+import { useStateValue } from "./state/StateProvider";
+import { renderLoader } from "./utility/renderLoader/renderLoader";
+import { routesConfig } from "../routes";
+
+//components
+import Snackbar from "./components/Snackbar/Snackbar";
+import RenderLoader from "./components/RenderLoader/RenderLoader";
 function App() {
-  const [count, setCount] = useState(0)
+  const [, dispatch] = useStateValue();
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    // 1. Spróbuj odzyskać token z lokalnego magazynu
+    const token = localStorage.getItem("token");
+
+    if (token) {
+      dispatch({ type: SET_GLOBAL_LOADING });
+      // Token istnieje. Teraz musimy zweryfikować, kto to jest i czy token jest ważny.
+
+      // --- Opcja A: Ograniczona (Zalecana jako pierwszy krok) ---
+      // Użyjemy tokenu, aby odczytać dane użytkownika i załadować je do stanu Redux.
+
+      fetchUserData(token, dispatch, navigate);
+    }
+  }, [dispatch]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app">
+      <Suspense fallback={renderLoader()}>
+        <Routes>
+          {Object.values(routesConfig).map((route) => (
+            <Route
+              key={route.path}
+              path={route.path}
+              index={route.index}
+              element={
+                typeof route.element === "function"
+                  ? route.element({
+                      // invoices: invoicesData,
+                      // correctionInvoices: correctionsData,
+                      // allInvoices: allDocuments,
+                    })
+                  : route.element
+              }
+            />
+          ))}
+        </Routes>
+      </Suspense>
+      <Snackbar />
+      <RenderLoader />
+    </div>
+  );
 }
 
-export default App
+export default App;

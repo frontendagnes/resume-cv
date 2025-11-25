@@ -1,0 +1,56 @@
+.authorization {
+    height: 100%;
+    background-color: #ebebebeb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.authoryzation__header {
+    position: absolute;
+    top: 10px;
+    left: 20px;
+}
+
+.authoryzation__header>img {
+    width: 150px;
+}
+
+.authoryzation__links {
+    width: 45%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.authoryzation__links a,
+.authoryzation__links>span {
+    font-family: tahoma, sans-serif;
+    color: rgb(63, 77, 112);
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    padding: 10px 0px;
+    text-decoration: none;
+    transition: color 0.75s ease;
+}
+.authoryzation__links a:hover,
+.authoryzation__links>span:hover{
+    color:#ae47a1;
+}
+.authorization__googleLogin {
+    margin-top: 40px;
+}
+
+.authorization__site {
+    padding: 20px 40px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    width: 40%;
+}
+
+.authorization__site h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}

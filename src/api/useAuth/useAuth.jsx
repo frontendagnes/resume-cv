@@ -1,5 +1,11 @@
 import { useState } from "react";
-
+import {
+  ALERT_REGISETER,
+  ALERT_LOGOUT,
+  ALERT_LOGIN,
+  ALERT_ERROR,
+  ALERT_SUCCESS,
+} from "../../state/actionTypes";
 import {
   auth,
   signInWithEmailAndPassword,
@@ -26,13 +32,11 @@ const useAuth = () => {
       const result = await signInWithEmailAndPassword(auth, email, password);
       if (result) {
         navigate("/");
-        dispatch({ type: "ALERT__OK", item: result.user.email });
-      } else {
-        dispatch({ type: "ALERT__ERROR" });
+        dispatch({ type: ALERT_LOGIN, item: result.user.email });
       }
     } catch (error) {
       setError(error.message);
-      dispatch({ type: "ALERT__ERROR", item: error.message });
+      dispatch({ type: ALERT_ERROR, item: error.message });
     } finally {
       setLoading(false);
     }
@@ -45,10 +49,10 @@ const useAuth = () => {
     try {
       await createUserWithEmailAndPassword(auth, email, password);
       navigate("/authorization");
-      dispatch({ type: "ALERT_REGISETER" });
+      dispatch({ type: ALERT_REGISETER });
     } catch (err) {
       setError(err.message);
-      dispatch({ type: "ALERT__ERROR", item: err.message });
+      dispatch({ type: ALERT_ERROR, item: err.message });
     } finally {
       setLoading(false);
     }
@@ -61,11 +65,11 @@ const useAuth = () => {
       const result = await signInWithPopup(auth, provider);
       if (result) {
         navigate("/");
-        dispatch({ type: "ALERT__OK", item: result.user.email });
+        dispatch({ type: ALERT_LOGIN, item: result.user.email });
       }
     } catch (err) {
       setError(err.message);
-      dispatch({ type: "ALERT__ERROR", item: err.message });
+      dispatch({ type: ALERT_ERROR, item: err.message });
     } finally {
       setLoading(false);
     }
@@ -76,13 +80,11 @@ const useAuth = () => {
     setError(null);
     try {
       await signOut(auth);
-      dispatch({ type: "ALERT_LOGOUT", item: user?.email });
-      dispatch({ type: "GET_COUNT", item: null });
-      dispatch({ type: "SET_LOGO", item: null });
+      dispatch({ type: ALERT_LOGOUT, item: user?.email });
       navigate("/");
     } catch (err) {
       setError(err.message);
-      dispatch({ type: "ALERT__ERROR", item: err.message });
+      dispatch({ type: ALERT_ERROR, item: err.message });
     } finally {
       setLoading(false);
     }
@@ -93,7 +95,7 @@ const useAuth = () => {
     try {
       await sendPasswordResetEmail(auth, email);
       dispatch({
-        type: "ALERT_SUCCESS",
+        type: ALERT_SUCCESS,
         item: "Jeśli e-mail jest poprawny, instrukcje resetowania hasła zostały wysłane.",
       });
     } catch (error) {

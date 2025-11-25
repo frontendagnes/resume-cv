@@ -3,6 +3,9 @@ import {
   ALERT_ERROR,
   ALERT_SUCCESS,
   ALLERT_DEFAULT,
+  ALERT_REGISETER,
+  ALERT_LOGOUT,
+  ALERT_LOGIN,
 } from "../actionTypes";
 
 export const initialAlertState = {
@@ -33,27 +36,27 @@ export const alertReducer = (state = initialAlertState, action) => {
         message: `Gratulacje! Element ${action.item} został usunięty poprawnie`,
         type: "success",
       };
-    // case "ALERT_REGISETER":
-    //   return {
-    //     ...state,
-    //     open: true,
-    //     message: `Rejestracja przebiegła pomyślnie. Teraz możesz się zalogować`,
-    //     type: "success",
-    //   };
-    // case "ALERT_LOGOUT":
-    //   return {
-    //     ...state,
-    //     open: true,
-    //     message: `Wylogowano poprawnie. Zapraszamy ponownie ${action.item}`,
-    //     type: "success",
-    //   };
-    // case "ALERT_LOGIN":
-    //   return {
-    //     ...state,
-    //     open: true,
-    //     message: `Zalogowano Poprawnie. Witaj ${action.item}`,
-    //     type: "success",
-    //   };
+    case ALERT_REGISETER:
+      return {
+        ...state,
+        open: true,
+        message: `Rejestracja przebiegła pomyślnie. Teraz możesz się zalogować`,
+        type: "success",
+      };
+    case ALERT_LOGOUT:
+      return {
+        ...state,
+        open: true,
+        message: `Wylogowano poprawnie. Zapraszamy ponownie ${action.item}`,
+        type: "success",
+      };
+    case ALERT_LOGIN:
+      return {
+        ...state,
+        open: true,
+        message: `Zalogowano Poprawnie. Witaj ${action.item}`,
+        type: "success",
+      };
     default:
       return state;
   }
