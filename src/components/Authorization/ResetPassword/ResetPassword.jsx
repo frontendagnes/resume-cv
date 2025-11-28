@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./ResetPassword.css";
 import { ALERT_ERROR, ALERT_SUCCESS } from "../../../state/actionTypes";
+import { useAntySpam } from "../../../hooks/useAntySpam";
 import { useStateValue } from "../../../state/StateProvider";
 import { resetPassword } from "../../../api/authFunctions";
 import { useSearchParams, useNavigate } from "react-router-dom";
@@ -9,6 +10,8 @@ import { validatePassword } from "../validate";
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 import Logo from "../../Logo/Logo";
+import AntySpam from "../../AntySpam/AntySpam";
+import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
 
 function ResetPassword() {
   const [, dispatch] = useStateValue();
@@ -17,6 +20,10 @@ function ResetPassword() {
     confirmPassword: "",
   });
   const [errors, setErrors] = useState({});
+
+  const { testValue, setTestValue, antySpamError, validateAntySpam } =
+    useAntySpam();
+
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const token = searchParams.get("token");
@@ -38,8 +45,12 @@ function ResetPassword() {
   };
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const validationErrors = validatePassword(formData);
 
+    if (!validateAntySpam()) {
+      return;
+    }
+
+    const validationErrors = validatePassword(formData);
     if (validationErrors) {
       setErrors(validationErrors);
       return;
@@ -93,7 +104,9 @@ function ResetPassword() {
           />
         </div>
         <ButtonApp type="submit" text="Zresetuj hasło" />
+        <AntySpam test={testValue} setTestValue={setTestValue} />
       </form>
+      <ValidationErrorMessage text={antySpamError} />
     </div>
   );
 }

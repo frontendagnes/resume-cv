@@ -1,4 +1,3 @@
-import React from "react";
 import "./AntySpam.css"
 
 function AntySpam({ test, setTest }) {

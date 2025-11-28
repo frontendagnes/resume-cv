@@ -1,11 +1,3 @@
-export const valideateTest = (test) => {
-  if (test) {
-    return "Nie przeszedłeś filtra antyspamowego. Odśwież stronę i spróbuj jeszcze raz";
-  }
-
-  return null;
-};
-
 export const validateLogin = (formData) => {
   let errors = {};
 

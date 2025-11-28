@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./Login.css";
 import { SET_USER, ALERT_SUCCESS } from "../../../state/actionTypes";
 import { useStateValue } from "../../../state/StateProvider";
+import { useAntySpam } from "../../../hooks/useAntySpam";
 import { loginUser } from "../../../api/authFunctions";
 import { useNavigate } from "react-router-dom";
 import { validateLogin } from "../validate";
@@ -11,6 +12,8 @@ import KeyIcon from "@mui/icons-material/Key";
 //components
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
+import AntySpam from "../../AntySpam/AntySpam";
+import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
 
 function Login() {
   const [, dispatch] = useStateValue();
@@ -18,9 +21,12 @@ function Login() {
     email: "",
     password: "",
   });
-
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
+
+  const { testValue, setTestValue, antySpamError, validateAntySpam } =
+    useAntySpam();
+
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -41,8 +47,12 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setErrors({});
     setMessage("");
+
+    if (!validateAntySpam()) {
+      return; // Walidacja nieudana, komunikat błędu jest już w stanie hooka
+    }
 
     const validationErrors = validateLogin(formData);
     if (validationErrors) {
@@ -95,8 +105,10 @@ function Login() {
         <div className="login__actions">
           <ButtonApp type="submit" text="Zaloguj się" />
         </div>
+        <AntySpam test={testValue} setTest={setTestValue} />
       </form>
       <div className="resume-error-message">{message}</div>
+      {antySpamError && <ValidationErrorMessage text={antySpamError} />}
     </div>
   );
 }

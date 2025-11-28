@@ -1,5 +1,7 @@
 import { useState } from "react";
 import "./ForgotPassword.css";
+
+import { useAntySpam } from "../../../hooks/useAntySpam";
 import { sendResetPasswordEmail } from "../../../api/authFunctions";
 import { validateEmail } from "../validate";
 import { ALERT_SUCCESS, ALERT_ERROR } from "../../../state/actionTypes";
@@ -11,12 +13,15 @@ import EmailIcon from "@mui/icons-material/Email";
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 import Logo from "../../Logo/Logo";
+import AntySpam from "../../AntySpam/AntySpam";
+import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
 function ForgotPassword() {
   const [, dispatch] = useStateValue();
 
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-
+  const { testValue, setTestValue, antySpamError, validateAntySpam } =
+    useAntySpam();
   const handleChange = (e) => {
     const { value } = e.target;
     setEmail(value);
@@ -29,8 +34,12 @@ function ForgotPassword() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-    const emailError = validateEmail(email);
 
+    if (!validateAntySpam()) {
+      return; // Walidacja nieudana, komunikat błędu jest już w stanie hooka
+    }
+
+    const emailError = validateEmail(email);
     if (emailError) {
       setError(emailError);
       return;
@@ -71,7 +80,9 @@ function ForgotPassword() {
           />
         </div>
         <ButtonApp type="submit" text="Wyślij link do resetu hasła" />
+        <AntySpam test={testValue} setTest={setTestValue} />
       </form>
+      <ValidationErrorMessage text={antySpamError} />
     </div>
   );
 }

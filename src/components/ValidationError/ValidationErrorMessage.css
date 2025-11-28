@@ -1,10 +1,10 @@
-.validationError {
+.validationErrorMessage {
     display: flex;
     align-items: center;
     transition: opacity 0.3s ease-in-out;
 }
 
-.validationError>p {
+.validationErrorMessage>p {
     margin-left: 10px;
     font-size: 18px;
     color: #f50057;
@@ -13,12 +13,12 @@
 }
 
 @media screen and (max-width: 850px) {
-    .validationError {
+    .validationErrorMessage {
         background-color: aliceblue;
 
     }
 
-    .validationError>p {
+    .validationErrorMessage>p {
         padding: 10px;
     }
 }

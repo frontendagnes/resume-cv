@@ -2,6 +2,7 @@ import { useState } from "react";
 import "./Registration.css";
 import { ALERT_SUCCESS, UNSET_IS_REGISTER } from "../../../state/actionTypes";
 import { useStateValue } from "../../../state/StateProvider";
+import { useAntySpam } from "../../../hooks/useAntySpam";
 import { validateRegister } from "../validate";
 import { registerUser } from "../../../api/authFunctions";
 
@@ -12,6 +13,9 @@ import PersonIcon from "@mui/icons-material/Person";
 //components
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
+import AntySpam from "../../AntySpam/AntySpam";
+import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
+
 function Registration() {
   const [, dispatch] = useStateValue();
 
@@ -21,9 +25,11 @@ function Registration() {
     password: "",
     confirmPassword: "",
   });
+
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
-
+  const { testValue, setTestValue, antySpamError, validateAntySpam } =
+    useAntySpam();
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -46,6 +52,9 @@ function Registration() {
     e.preventDefault();
     setMessage("");
 
+    if (!validateAntySpam()) {
+      return; // Walidacja nieudana, komunikat błędu jest już w stanie hooka
+    }
     const validationErrors = validateRegister(formData);
     if (validationErrors) {
       setErrors(validationErrors);
@@ -116,8 +125,10 @@ function Registration() {
         <div className="registration__actions">
           <ButtonApp type="submit" text="Zarejestruj się" />
         </div>
+        <AntySpam test={testValue} setTest={setTestValue} />
       </form>
       <div className="resume-error-message">{message}</div>
+      {antySpamError && <ValidationErrorMessage text={antySpamError} />}
     </div>
   );
 }

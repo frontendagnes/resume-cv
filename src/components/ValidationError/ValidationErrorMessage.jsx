@@ -1,12 +1,11 @@
-import React from "react";
-import "./ValidationError.css";
+import "./ValidationErrorMessage.css";
 // material-ui
 import ErrorIcon from "@mui/icons-material/Error";
 
-function ValidationError({ text }) {
+function ValidationErrorMessage({ text }) {
   return (
     <div
-      className="validationError"
+      className="validationErrorMessage"
       style={text ? { opacity: 1 } : { opacity: 0 }}
     >
       <ErrorIcon fontSize="large" color="error" />
@@ -15,4 +14,4 @@ function ValidationError({ text }) {
   );
 }
 
-export default ValidationError;
+export default ValidationErrorMessage;
