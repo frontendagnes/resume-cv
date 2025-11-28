@@ -71,7 +71,7 @@ function ResetPassword() {
   if (!token) {
     return (
       <div className="resetPassword-error">
-        <Logo />
+        <Logo position="absolute"/>
         <h3>Brak tokena resetującego hasło.</h3>
         <p>Proszę użyj linku z emaila, aby zresetować hasło.</p>
       </div>

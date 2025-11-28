@@ -74,7 +74,7 @@ function Authorization() {
 
   return (
     <div className="authorization">
-      <Logo />
+      <Logo position="absolute"/>
       {isRegister ? (
         <>
           <Registration />
