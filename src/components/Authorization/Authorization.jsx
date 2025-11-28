@@ -1,11 +1,12 @@
 import { useState } from "react";
 import "./Authorization.css";
 
-import logo from "@/assets/cv-logo.webp";
 import { Link, useNavigate } from "react-router-dom";
 import { useStateValue } from "../../state/StateProvider";
 import {
+  SET_USER,
   ALERT_ERROR,
+  ALERT_SUCCESS,
   SET_IS_REGISTER,
   UNSET_IS_REGISTER,
 } from "../../state/actionTypes";
@@ -15,6 +16,7 @@ import { googleLogin } from "../../api/authFunctions";
 import { GoogleButton } from "../GoogleButton/GoogleButton";
 import Login from "./Login/Login";
 import Registration from "./Registration/Registration";
+import Logo from "../Logo/Logo";
 function Authorization() {
   const [{ isRegister }, dispatch] = useStateValue();
 
@@ -33,10 +35,34 @@ function Authorization() {
       type: UNSET_IS_REGISTER,
     });
   };
+  const handleGoogleLoginSuccess = async (code) => {
+    setMessage("");
+    try {
+      const data = await googleLogin(code);
+
+      localStorage.setItem("token", data.token);
+
+      dispatch({
+        type: SET_USER,
+        email: data.email,
+        username: data.username,
+        userId: data.userId,
+      });
+
+      // 3. Alerty i nawigacja
+      dispatch({
+        type: ALERT_SUCCESS,
+        item: `Logowanie udane! Witaj ${data.username}`,
+      });
+      navigate("/resume");
+    } catch (error) {
+      // 4. Obsługa błędu serwera (z backendu)
+      setMessage(error.message);
+    }
+  };
   const loginGoogle = useGoogleLogin({
     onSuccess: (tokenResponse) => {
-      setMessage("");
-      googleLogin(tokenResponse, dispatch, navigate, setMessage);
+      handleGoogleLoginSuccess(tokenResponse.code);
     },
     onError: () =>
       dispatch({
@@ -45,11 +71,10 @@ function Authorization() {
       }),
     flow: "auth-code",
   });
+
   return (
     <div className="authorization">
-      <div className="authoryzation__header">
-        <img src={logo} alt="Curriculum Vitea" title="Curriculum Vitea" />
-      </div>
+      <Logo />
       {isRegister ? (
         <>
           <Registration />
@@ -59,9 +84,9 @@ function Authorization() {
         </>
       ) : (
         <>
-          <Login dispatch={dispatch} />
+          <Login />
           <div className="authoryzation__links">
-            <Link to="#">Zapomniałeś hasła?</Link>
+            <Link to="/forgot-password">Zapomniałeś hasła?</Link>
             <span onClick={registerTrue}>Nie masz konta? Zarejestruj się!</span>
           </div>
           <div className="authorization__googleLogin">

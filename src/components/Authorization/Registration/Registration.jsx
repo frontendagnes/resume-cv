@@ -1,6 +1,6 @@
 import { useState } from "react";
 import "./Registration.css";
-
+import { ALERT_SUCCESS, UNSET_IS_REGISTER } from "../../../state/actionTypes";
 import { useStateValue } from "../../../state/StateProvider";
 import { validateRegister } from "../validate";
 import { registerUser } from "../../../api/authFunctions";
@@ -44,7 +44,6 @@ function Registration() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     setMessage("");
 
     const validationErrors = validateRegister(formData);
@@ -52,7 +51,20 @@ function Registration() {
       setErrors(validationErrors);
       return;
     }
-    await registerUser(formData, dispatch, setMessage);
+    try {
+      const data = await registerUser(formData);
+
+      dispatch({
+        type: ALERT_SUCCESS,
+        item:
+          data.message ||
+          "Rejestracja przebiegła pomyślnie! Teraz możesz się zalogować",
+      });
+      dispatch({ type: UNSET_IS_REGISTER });
+    } catch (error) {
+      console.log("Błąd rejestracji:", error);
+      setMessage(`Błąd rejestracji: ${error.message}`);
+    }
   };
   return (
     <div className="registration">

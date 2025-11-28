@@ -1,0 +1,10 @@
+   .logo {
+       position: absolute;
+       top: 10px;
+       left: 20px;
+       cursor: pointer;
+   }
+
+   .logo img {
+       width: 150px;
+   }

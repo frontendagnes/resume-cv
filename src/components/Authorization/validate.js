@@ -52,3 +52,32 @@ export const validateRegister = (formData) => {
 
   return Object.keys(errors).length ? errors : null;
 };
+// for ForgotPassword component
+export const validateEmail = (email) => {
+  if (!email) {
+    return "Email jest wymagany";
+  }
+  if (!/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/.test(email)) {
+    return "Nieprawidłowy format email";
+  }
+  return null;
+};
+
+// for ResetPassword component
+export const validatePassword = (formData) => {
+  const errors = {};
+  if (!formData.newPassword) {
+    errors.newPassword = "Pole z hasłem jest wymagane";
+  } else if (formData.newPassword.length < 6) {
+    errors.newPassword = "Hasło powinno składać się conajmniej z 6 znaków";
+  }
+  if (!formData.confirmPassword) {
+    errors.confirmPassword = "Hasło musi zostać powtórzone";
+  } else if (formData.newPassword.length < 6) {
+    errors.confirmPassword = "Hasło powinno składać się conajmniej z 6 znaków";
+  }
+  if (formData.newPassword !== formData.confirmPassword) {
+    errors.confirmPassword = "Hasła nie są takie same";
+  }
+  return Object.keys(errors).length ? errors : null;
+};

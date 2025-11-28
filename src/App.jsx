@@ -1,8 +1,12 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useCallback } from "react";
 import "./App.css";
 
 import { fetchUserData } from "./api/authFunctions";
-import { SET_GLOBAL_LOADING } from "./state/actionTypes";
+import {
+  SET_GLOBAL_LOADING,
+  UNSET_GLOBAL_LOADING,
+  SET_USER,
+} from "./state/actionTypes";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { useStateValue } from "./state/StateProvider";
 import { renderLoader } from "./utility/renderLoader/renderLoader";
@@ -16,20 +20,48 @@ function App() {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    // 1. Spróbuj odzyskać token z lokalnego magazynu
+  // 1. Zdefiniuj funkcję do obsługi autologowania
+  const handleAutoLogin = useCallback(async () => {
     const token = localStorage.getItem("token");
 
-    if (token) {
-      dispatch({ type: SET_GLOBAL_LOADING });
-      // Token istnieje. Teraz musimy zweryfikować, kto to jest i czy token jest ważny.
+    if (!token) return;
 
-      // --- Opcja A: Ograniczona (Zalecana jako pierwszy krok) ---
-      // Użyjemy tokenu, aby odczytać dane użytkownika i załadować je do stanu Redux.
+    dispatch({ type: SET_GLOBAL_LOADING });
 
-      fetchUserData(token, dispatch, navigate);
+    try {
+      const data = await fetchUserData(token);
+
+      if (!data || !data.userId) {
+        throw new Error("Pomyślna weryfikacja, ale brak danych użytkownika.");
+      }
+
+      dispatch({
+        type: SET_USER,
+        email: data.email,
+        username: data.username,
+        userId: data.userId,
+      });
+      console.log("Użytkownik zalogowany automatycznie.");
+    } catch (error) {
+      console.error("Błąd autologowania:", error);
+
+      if (error.status === 401 || error.status === 403) {
+        localStorage.removeItem("token");
+
+        dispatch({
+          type: ALERT_ERROR,
+          item: `Sesja wygasła. Proszę zalogować się ponownie.`,
+        });
+        navigate("/login");
+      }
+    } finally {
+      dispatch({ type: UNSET_GLOBAL_LOADING });
     }
-  }, [dispatch]);
+  }, [dispatch, navigate]);
+
+  useEffect(() => {
+    handleAutoLogin();
+  }, [handleAutoLogin]);
 
   return (
     <div className="app">

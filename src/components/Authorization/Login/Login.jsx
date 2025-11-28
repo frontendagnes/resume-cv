@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import "./Login.css";
+import { SET_USER, ALERT_SUCCESS } from "../../../state/actionTypes";
 import { useStateValue } from "../../../state/StateProvider";
 import { loginUser } from "../../../api/authFunctions";
 import { useNavigate } from "react-router-dom";
@@ -11,8 +12,8 @@ import KeyIcon from "@mui/icons-material/Key";
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 
-function Login({ dispatch }) {
-  const [{ user }] = useStateValue();
+function Login() {
+  const [, dispatch] = useStateValue();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -48,7 +49,23 @@ function Login({ dispatch }) {
       setErrors(validationErrors);
       return;
     }
-    await loginUser(formData, setFormData, dispatch, setMessage, navigate);
+    try {
+      const data = await loginUser(formData);
+      const { email: responseEmail, username, userId } = data;
+      dispatch({
+        type: SET_USER,
+        email: responseEmail,
+        username: username,
+        userId: userId,
+      });
+      dispatch({
+        type: ALERT_SUCCESS,
+        item: `Logowanie udane! Witaj ${username}`,
+      });
+      navigate("/resume");
+    } catch (error) {
+      setMessage(error.message);
+    }
   };
   return (
     <div className="login">

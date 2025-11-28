@@ -6,17 +6,6 @@
     align-items: center;
     flex-direction: column;
 }
-
-.authoryzation__header {
-    position: absolute;
-    top: 10px;
-    left: 20px;
-}
-
-.authoryzation__header>img {
-    width: 150px;
-}
-
 .authoryzation__links {
     width: 45%;
     display: flex;

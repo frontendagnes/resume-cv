@@ -11,13 +11,7 @@ import {
 
 const API_URL = import.meta.env.VITE_APP_BASE_URL;
 
-export const loginUser = async (
-  formData,
-  setFormData,
-  dispatch,
-  setMessage,
-  navigate
-) => {
+export const loginUser = async (formData) => {
   const dataToSend = {
     email: formData.email,
     password: formData.password,
@@ -43,21 +37,7 @@ export const loginUser = async (
 
     if (email && username && token && userId) {
       localStorage.setItem("token", token);
-      setFormData({ email: "", password: "" });
-
-      dispatch({
-        type: SET_USER,
-        email: email,
-        username: username,
-        userId: userId,
-        // Jeśli rola jest w odpowiedzi, dodaj ją
-        // role: data.role,
-      });
-      dispatch({
-        type: ALERT_SUCCESS,
-        item: `Logowanie udane! Witaj ${username}`,
-      });
-      navigate("/resume");
+      return data;
     } else {
       // Nieoczekiwany sukces, ale bez wymaganych danych (prawdopodobnie nigdy się nie zdarzy)
       throw new Error(
@@ -65,14 +45,12 @@ export const loginUser = async (
       );
     }
   } catch (error) {
-    // 3. OBSŁUGA BŁĘDÓW (zarówno rzuconych powyżej, jak i błędów sieci/fetch)
     console.error("Błąd logowania:", error);
-    // Ustawiamy komunikat dla użytkownika na podstawie błędu
-    setMessage(error.message);
+    throw new Error("Błąd Logowania", error.message);
   }
 };
 
-export const registerUser = async (formData, dispatch, setMessage) => {
+export const registerUser = async (formData) => {
   const dataToSend = {
     username: formData.username,
     email: formData.email,
@@ -92,17 +70,9 @@ export const registerUser = async (formData, dispatch, setMessage) => {
     if (!response.ok) {
       throw new Error(data.message || "Wystąpił nieznany błąd.");
     }
-
-    dispatch({
-      type: ALERT_SUCCESS,
-      item:
-        data.message ||
-        "Rejestracja przebiegła pomyślnie! Teraz możesz się zalogować",
-    });
-    dispatch({ type: UNSET_IS_REGISTER });
+    return data;
   } catch (error) {
-    console.log("Błąd rejestracji:", error);
-    setMessage(`Błąd rejestracji: ${error.message}`);
+    throw new Error("Błąd rejestracji:", error);
   }
 };
 
@@ -127,38 +97,25 @@ export const fetchUserData = async (token, dispatch, navigate) => {
     });
 
     const data = await response.json();
-    const { email, username, userId } = data;
-    if (response.ok) {
-      // Jeśli serwer zweryfikował token i zwrócił dane
-      dispatch({
-        type: SET_USER,
-        email: email,
-        username: username,
-        userId: userId,
-      });
-      console.log("Użytkownik zalogowany automatycznie na podstawie tokenu.");
-    } else {
-      // Token nieważny (np. wygasł, status 401)
-      localStorage.removeItem("token"); // Usuń nieważny token
-      dispatch({
-        type: ALERT_ERROR,
-        item: `Sesja wygasła. Proszę zalogować się ponownie.`,
-      });
-      navigate("/");
+    if (!response.ok) {
+      // 💡 KLUCZOWE: Rzucamy błąd, który zawiera status HTTP!
+      // To pozwala na identyfikację błędu w bloku catch App.jsx.
+      const error = new Error(data.message || "Błąd weryfikacji tokenu.");
+      error.status = response.status; // Dodajemy status do obiektu błędu
+      throw error;
     }
+    return data;
   } catch (error) {
-    console.error("Błąd autologowania:", error);
-    localStorage.removeItem("token");
-  } finally {
-    // ZAWSZE wyłącz loader po zakończeniu operacji sieciowej
-    dispatch({ type: UNSET_GLOBAL_LOADING });
+    console.error("Błąd sieci lub parsowania w fetchUserData:", error);
+    throw error;
   }
 };
-
-export const googleLogin = async (token, dispatch, navigate, setMessage) => {
-  // Ta funkcja wywołuje Twój backend
-  setMessage("");
-  const code = token.code;
+/**
+ * Wymienia kod autoryzacyjny Google na token JWT i dane użytkownika z backendu.
+ * @param {string} code - Kod autoryzacyjny otrzymany z frontendu Google.
+ * @returns {Promise<Object>} Dane użytkownika i token JWT.
+ */
+export const googleLogin = async (code) => {
   try {
     const response = await fetch(`${API_URL}/api/auth/google`, {
       method: "POST",
@@ -167,24 +124,67 @@ export const googleLogin = async (token, dispatch, navigate, setMessage) => {
     });
 
     const data = await response.json();
-    const { username, email, userId } = data;
+
     if (!response.ok) {
       throw new Error(data.message || "Błąd logowania przez Google.");
     }
 
-    localStorage.setItem("token", data.token);
-    dispatch({
-      type: SET_USER,
-      email: email,
-      username: username,
-      userId: userId,
-    });
-    dispatch({
-      type: ALERT_SUCCESS,
-      item: `Logowanie udane! Witaj ${username}`,
-    });
-    navigate("/resume");
+    return data;
   } catch (error) {
-    setMessage(error.message);
+    throw error;
+  }
+};
+
+export const sendResetPasswordEmail = async (email) => {
+  try {
+    const response = await fetch(`${API_URL}/api/auth/forgot-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      // Rzuć błąd z wiadomością serwera (np. 500)
+      throw new Error(data.message || "Błąd serwera. Spróbuj ponownie.");
+    }
+    // Zwróć dane (które zawierają bezpieczny komunikat sukcesu)
+    return data;
+  } catch (error) {
+    console.error("Błąd wysyłania e-maila resetującego hasło:", error);
+    // Rzuć błąd sieci/parsowania
+    throw new Error(error.message || "Błąd sieci. Sprawdź połączenie.");
+  }
+};
+export const resetPassword = async (token, newPassword) => {
+  try {
+    const response = await fetch(`${API_URL}/api/auth/reset-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token, newPassword }),
+    });
+    let data = {}
+    // 💡 KLUCZOWA POPRAWKA: Parsuj tylko, jeśli jest treść (status != 204)
+    if (response.status !== 204) {
+      try {
+        data = await response.json();
+      } catch (e) {
+        // Obsługa błędu, jeśli serwer zwrócił inny status niż 204 i niepoprawny JSON
+        console.error("Błąd parsowania JSON:", e);
+        throw new Error("Otrzymano niepoprawną odpowiedź z serwera.");
+      }
+    }
+    if (!response.ok) {
+      throw new Error(data.message || "Błąd serwera. Spróbuj ponownie.");
+    }
+    return data;
+  } catch (error) {
+    console.error("Błąd resetowania hasła:", error);
+    throw new Error(error.message || "Błąd serwera. Spróbuj ponownie.");
   }
 };
