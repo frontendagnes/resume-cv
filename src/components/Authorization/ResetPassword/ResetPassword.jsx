@@ -6,6 +6,8 @@ import { useStateValue } from "../../../state/StateProvider";
 import { resetPassword } from "../../../api/authFunctions";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { validatePassword } from "../validate";
+//mui
+import KeyIcon from "@mui/icons-material/Key";
 //components
 import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
@@ -80,7 +82,7 @@ function ResetPassword() {
 
   return (
     <div className="resetPassword">
-      <Logo />
+      <Logo position="absolute"/>
       <form onSubmit={handleSubmit} noValidate>
         <h3>Resetowanie hasła</h3>
         <div className="resetPassword__input">
@@ -91,6 +93,7 @@ function ResetPassword() {
             onChange={handleChange}
             placeholder="Wpisz nowe hasło"
             error={errors.newPassword}
+            icon={<KeyIcon />}
           />
         </div>
         <div className="resetPassword__input">
@@ -101,6 +104,7 @@ function ResetPassword() {
             onChange={handleChange}
             placeholder="Potwierdź nowe hasło"
             error={errors.confirmPassword}
+            icon={<KeyIcon />}
           />
         </div>
         <ButtonApp type="submit" text="Zresetuj hasło" />

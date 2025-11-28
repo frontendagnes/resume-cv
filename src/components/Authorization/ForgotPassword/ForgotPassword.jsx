@@ -65,7 +65,7 @@ function ForgotPassword() {
   };
   return (
     <div className="forgotPassword">
-      <Logo />
+      <Logo position="absolute"/>
       <form onSubmit={handleSubmit} noValidate>
         <h3>Zapomniałeś hasła?</h3>
         <div className="forgotPassword__input">
