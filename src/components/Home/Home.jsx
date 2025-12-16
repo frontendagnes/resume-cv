@@ -2,10 +2,12 @@ import { useState, useEffect } from "react";
 import "./Home.css";
 import { useStateValue } from "../../state/StateProvider";
 import { ALERT_ERROR } from "../../state/actionTypes";
+import { renderLoader } from "../../utility/renderLoader/renderLoader";
 // components
 import Resume from "../Resume/Resume";
 import Authorization from "../Authorization/Authorization";
 import DatabaseConfig from "../DatabaseConfig/DatabaseConfig";
+import Layout from "../Layout/Layout";
 
 function Home() {
   const [{ user }, dispatch] = useStateValue();
@@ -25,7 +27,10 @@ function Home() {
         "Błąd podczas sprawdzania konfiguracji bazy danych:",
         error
       );
-      dispatch({ type: ALERT_ERROR, item: `Nie można połączyć się z serwerem. ${error}` });
+      dispatch({
+        type: ALERT_ERROR,
+        item: `Nie można połączyć się z serwerem. ${error}`,
+      });
       setLoading(false);
     }
   };
@@ -34,24 +39,19 @@ function Home() {
     checkDbStatus();
   }, []);
 
-  if (loading) {
-    return <div>Ładowanie...</div>;
-  }
+  if (loading) return renderLoader();
 
   if (!isDbConfigured) {
     return <DatabaseConfig onConfigured={checkDbStatus} />;
   }
+  if (!user.userId) {
+    return <Authorization />;
+  }
 
   return (
-    <>
-      {user.user ? (
-        <>
-          <Resume />
-        </>
-      ) : (
-        <Authorization />
-      )}
-    </>
+    <Layout>
+      <Resume />
+    </Layout>
   );
 }
 

@@ -1,11 +1,10 @@
-import { useState } from "react";
 import "./Login.css";
 import { SET_USER, ALERT_SUCCESS } from "../../../state/actionTypes";
+import useForm from "../../../hooks/useForm";
 import { useStateValue } from "../../../state/StateProvider";
-import { useAntySpam } from "../../../hooks/useAntySpam";
 import { loginUser } from "../../../api/authFunctions";
 import { useNavigate } from "react-router-dom";
-import { validateLogin } from "../validate";
+import { validateEmailAndPassword } from "../validate";
 //mui
 import EmailIcon from "@mui/icons-material/Email";
 import KeyIcon from "@mui/icons-material/Key";
@@ -15,48 +14,31 @@ import ButtonApp from "../../ButtonApp/ButtonApp";
 import AntySpam from "../../AntySpam/AntySpam";
 import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
 
+const initialState = {
+  email: "",
+  password: "",
+};
+
 function Login() {
   const [, dispatch] = useStateValue();
-  const [formData, setFormData] = useState({
-    email: "",
-    password: "",
-  });
-  const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState("");
-
-  const { testValue, setTestValue, antySpamError, validateAntySpam } =
-    useAntySpam();
-
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setErrors((prev) => {
-      const newErrors = validateLogin({ ...formData, [name]: value });
-      return {
-        ...prev,
-        [name]: newErrors?.[name] || "",
-      };
-    });
-  };
+  const {
+    formData,
+    errors,
+    message,
+    setServerMessage,
+    handleChange,
+    validateForm,
+    testValue,
+    setTestValue,
+    antySpamError,
+  } = useForm(initialState, validateEmailAndPassword);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setErrors({});
-    setMessage("");
-
-    if (!validateAntySpam()) {
-      return; // Walidacja nieudana, komunikat błędu jest już w stanie hooka
-    }
-
-    const validationErrors = validateLogin(formData);
-    if (validationErrors) {
-      setErrors(validationErrors);
+    setServerMessage("");
+    if (!validateForm()) {
       return;
     }
     try {
@@ -72,9 +54,10 @@ function Login() {
         type: ALERT_SUCCESS,
         item: `Logowanie udane! Witaj ${username}`,
       });
+
       navigate("/resume");
     } catch (error) {
-      setMessage(error.message);
+      setServerMessage(error.message);
     }
   };
   return (

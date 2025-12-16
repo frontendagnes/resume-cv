@@ -17,3 +17,6 @@ export const UNSET_GLOBAL_LOADING = "UNSET_GLOBAL_LOADING";
 //isRegister
 export const SET_IS_REGISTER = "SET_IS_REGISTER";
 export const UNSET_IS_REGISTER = "UNSET_IS_REGISTER";
+
+//isReady
+export const SET_APP_INITIALIZED = "SET_APP_INITIALIZED";

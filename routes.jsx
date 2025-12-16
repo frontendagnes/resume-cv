@@ -1,18 +1,18 @@
 import Home from "./src/components/Home/Home";
 import Resume from "./src/components/Resume/Resume";
-import Authorization from "./src/components/Authorization/Authorization";
 import Registration from "./src/components/Authorization/Registration/Registration";
 import ForgotPassword from "./src/components/Authorization/ForgotPassword/ForgotPassword";
 import ResetPassword from "./src/components/Authorization/ResetPassword/ResetPassword";
+// import Settings from "./src/components/Menu/Settings/Settings";
+import Layout from "./src/components/Layout/Layout";
+import MyResume from "./src/components/MyResume/MyResume";
+import ResetEmail from "./src/components/Authorization/ResetEmail/ResetEmail";
+import ChangePassword from "./src/components/Authorization/ChangePassword/ChangePassword";
 export const routesConfig = {
   home: {
     index: true,
     path: "/",
     element: <Home />,
-  },
-  authorization: {
-    path: "/authorization",
-    element: <Authorization />,
   },
   registration: {
     path: "/registration",
@@ -20,7 +20,11 @@ export const routesConfig = {
   },
   resume: {
     path: "/resume",
-    element: <Resume />,
+    element: (
+      <Layout>
+        <Resume />
+      </Layout>
+    ),
   },
   forgotPassword: {
     path: "/forgot-password",
@@ -29,6 +33,30 @@ export const routesConfig = {
   resetPassword: {
     path: "/reset-password",
     element: <ResetPassword />,
+  },
+  resetEmail: {
+    path: "/reset-email",
+    element: (
+      <Layout>
+        <ResetEmail />
+      </Layout>
+    ),
+  },
+  changePassword: {
+    path: "/change-password",
+    element: (
+      <Layout>
+        <ChangePassword />
+      </Layout>
+    ),
+  },
+  myResume: {
+    path: "/my-resume",
+    element: (
+      <Layout>
+        <MyResume />
+      </Layout>
+    ),
   },
 
   // element: ({ invoices }) => (

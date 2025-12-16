@@ -7,22 +7,22 @@ function RenderLoader() {
   if (!globalLoading) return null;
 
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        zIndex: 9999,
-        width: "100vw",
-        height: "100vh",
-        background: "rgba(255, 255, 255, 0.7)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-      }}
-    >
-      <CircularProgress color="success" />
-    </div>
+      <div
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          zIndex: 9999,
+          width: "100vw",
+          height: "100vh",
+          background: "rgba(255, 255, 255, 0.7)",
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <CircularProgress color="success" />
+      </div>
   );
 }
 

@@ -1,12 +1,8 @@
-import { Suspense, useEffect, useCallback } from "react";
+import { Suspense, useEffect, useCallback, useState } from "react";
 import "./App.css";
 
 import { fetchUserData } from "./api/authFunctions";
-import {
-  SET_GLOBAL_LOADING,
-  UNSET_GLOBAL_LOADING,
-  SET_USER,
-} from "./state/actionTypes";
+import { SET_USER, ALERT_ERROR } from "./state/actionTypes";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { useStateValue } from "./state/StateProvider";
 import { renderLoader } from "./utility/renderLoader/renderLoader";
@@ -14,19 +10,20 @@ import { routesConfig } from "../routes";
 
 //components
 import Snackbar from "./components/Snackbar/Snackbar";
-import RenderLoader from "./components/RenderLoader/RenderLoader";
+
 function App() {
   const [, dispatch] = useStateValue();
-
+  const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
   const navigate = useNavigate();
 
   // 1. Zdefiniuj funkcję do obsługi autologowania
   const handleAutoLogin = useCallback(async () => {
     const token = localStorage.getItem("token");
 
-    if (!token) return;
-
-    dispatch({ type: SET_GLOBAL_LOADING });
+    if (!token) {
+      setIsAuthCheckFinished(true);
+      return;
+    }
 
     try {
       const data = await fetchUserData(token);
@@ -41,7 +38,7 @@ function App() {
         username: data.username,
         userId: data.userId,
       });
-      console.log("Użytkownik zalogowany automatycznie.");
+      // console.log("Użytkownik zalogowany automatycznie.");
     } catch (error) {
       console.error("Błąd autologowania:", error);
 
@@ -52,16 +49,18 @@ function App() {
           type: ALERT_ERROR,
           item: `Sesja wygasła. Proszę zalogować się ponownie.`,
         });
-        navigate("/login");
+        navigate("/");
       }
     } finally {
-      dispatch({ type: UNSET_GLOBAL_LOADING });
+      setIsAuthCheckFinished(true);
     }
   }, [dispatch, navigate]);
 
   useEffect(() => {
     handleAutoLogin();
   }, [handleAutoLogin]);
+
+  if (!isAuthCheckFinished) return renderLoader();
 
   return (
     <div className="app">
@@ -72,21 +71,12 @@ function App() {
               key={route.path}
               path={route.path}
               index={route.index}
-              element={
-                typeof route.element === "function"
-                  ? route.element({
-                      // invoices: invoicesData,
-                      // correctionInvoices: correctionsData,
-                      // allInvoices: allDocuments,
-                    })
-                  : route.element
-              }
+              element={route.element}
             />
           ))}
         </Routes>
       </Suspense>
       <Snackbar />
-      <RenderLoader />
     </div>
   );
 }

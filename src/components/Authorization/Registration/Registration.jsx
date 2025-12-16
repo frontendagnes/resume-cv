@@ -1,6 +1,8 @@
 import { useState } from "react";
 import "./Registration.css";
+
 import { ALERT_SUCCESS, UNSET_IS_REGISTER } from "../../../state/actionTypes";
+import useForm from "../../../hooks/useForm";
 import { useStateValue } from "../../../state/StateProvider";
 import { useAntySpam } from "../../../hooks/useAntySpam";
 import { validateRegister } from "../validate";
@@ -15,51 +17,35 @@ import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 import AntySpam from "../../AntySpam/AntySpam";
 import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
-
+const initialState = {
+  email: "",
+  username: "",
+  password: "",
+  confirmPassword: "",
+};
 function Registration() {
   const [, dispatch] = useStateValue();
-
-  const [formData, setFormData] = useState({
-    email: "",
-    username: "",
-    password: "",
-    confirmPassword: "",
-  });
-
-  const [errors, setErrors] = useState({});
-  const [message, setMessage] = useState("");
-  const { testValue, setTestValue, antySpamError, validateAntySpam } =
-    useAntySpam();
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-
-    // Aktualizujemy wartości inputów
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    setErrors((prev) => {
-      const newErrors = validateRegister({ ...formData, [name]: value });
-      return {
-        ...prev,
-        [name]: newErrors?.[name] || "",
-      };
-    });
-  };
+const {
+  formData,
+  errors,
+  message,
+  setServerMessage,
+  handleChange,
+  validateForm,
+  resetForm,
+  testValue,
+  setTestValue,
+  antySpamError,
+} = useForm(initialState, validateRegister);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage("");
+    setServerMessage("");
 
-    if (!validateAntySpam()) {
-      return; // Walidacja nieudana, komunikat błędu jest już w stanie hooka
-    }
-    const validationErrors = validateRegister(formData);
-    if (validationErrors) {
-      setErrors(validationErrors);
+    if (!validateForm()) {
       return;
     }
+
     try {
       const data = await registerUser(formData);
 
@@ -69,10 +55,11 @@ function Registration() {
           data.message ||
           "Rejestracja przebiegła pomyślnie! Teraz możesz się zalogować",
       });
+      resetForm();
       dispatch({ type: UNSET_IS_REGISTER });
     } catch (error) {
       console.log("Błąd rejestracji:", error);
-      setMessage(`Błąd rejestracji: ${error.message}`);
+      setServerMessage(`Błąd rejestracji: ${error.message}`);
     }
   };
   return (

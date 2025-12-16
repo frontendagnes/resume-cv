@@ -1,7 +1,7 @@
+import "./Logo.css"
 import { useNavigate } from "react-router-dom";
 import logo from "@/assets/cv-logo.webp";
 
-// Dodaj nowe propsy, np. width, margin, i rozszerz istniejący position
 function Logo({
   position = "inherit",
   top = "10px",
@@ -18,36 +18,28 @@ function Logo({
     navigate("/");
   };
 
-  // Użyj obiektu style do przekazania stylów
   const logoStyle = {
     position: position,
     top: top,
     left: left,
     right: right,
+    margin: margin,
     bottom: bottom,
   };
 
   const imageStyle = {
-    // Przekazywanie width bezpośrednio do elementu <img>
     width: width,
-    // Dodatkowo możesz ustawić height: 'auto' dla zachowania proporcji
     height: "auto",
   };
 
   return (
-    <div
-      // Zamiast klasy 'logo' możesz użyć ogólnej nazwy i przekazać style inline
-      // Możesz też dodać klasę z propsa, jeśli potrzebne są style niezwiązane z wielkością/pozycją
-      className={`logo ${className}`}
-      style={logoStyle}
-    >
-      <imgaq
-
+    <div className={`logo ${className}`} style={logoStyle}>
+      <img
         className="app__logo"
         src={logo}
         alt="CV Generator Logo"
         onClick={handleClick}
-        style={imageStyle} // Dodanie stylów dla obrazka
+        style={imageStyle}
       />
     </div>
   );

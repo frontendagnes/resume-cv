@@ -1,4 +1,4 @@
-export const validateLogin = (formData) => {
+export const validateEmailAndPassword = (formData) => {
   let errors = {};
 
   if (!formData.email) {
@@ -70,6 +70,30 @@ export const validatePassword = (formData) => {
   }
   if (formData.newPassword !== formData.confirmPassword) {
     errors.confirmPassword = "Hasła nie są takie same";
+  }
+  return Object.keys(errors).length ? errors : null;
+};
+
+export const validationChangingPassword = (formData) => {
+  const errors = {};
+  if (!formData.currentPassword) {
+    errors.currentPassword = "Pole z aktualnym hasłem jest wymagane";
+  } else if (formData.currentPassword.length < 6) {
+    errors.currentPassword = "Hasło powinno składać się conajmniej z 6 znaków";
+  }
+  if (!formData.newPassword) {
+    errors.newPassword = "Pole z nowym hasłem jest wymagane";
+  } else if (formData.newPassword.length < 6) {
+    errors.newPassword = "Hasło powinno składać się conajmniej z 6 znaków";
+  }
+  if (!formData.confirmNewPassword) {
+    errors.confirmNewPassword = "Hasło musi zostać powtórzone";
+  } else if (formData.confirmNewPassword.length < 6) {
+    errors.confirmNewPassword =
+      "Hasło powinno składać się conajmniej z 6 znaków";
+  }
+  if (formData.newPassword !== formData.confirmNewPassword) {
+    errors.confirmNewPassword = "Hasła nie są takie same";
   }
   return Object.keys(errors).length ? errors : null;
 };

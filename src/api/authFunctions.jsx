@@ -159,6 +159,7 @@ export const sendResetPasswordEmail = async (email) => {
     throw new Error(error.message || "Błąd sieci. Sprawdź połączenie.");
   }
 };
+// Funkcja resetująca hasło użytkownika za pomocą tokenu
 export const resetPassword = async (token, newPassword) => {
   try {
     const response = await fetch(`${API_URL}/api/auth/reset-password`, {
@@ -168,7 +169,7 @@ export const resetPassword = async (token, newPassword) => {
       },
       body: JSON.stringify({ token, newPassword }),
     });
-    let data = {}
+    let data = {};
     // 💡 KLUCZOWA POPRAWKA: Parsuj tylko, jeśli jest treść (status != 204)
     if (response.status !== 204) {
       try {
@@ -185,6 +186,58 @@ export const resetPassword = async (token, newPassword) => {
     return data;
   } catch (error) {
     console.error("Błąd resetowania hasła:", error);
+    throw new Error(error.message || "Błąd serwera. Spróbuj ponownie.");
+  }
+};
+// Funkcja zmieniająca email użytkownika za pomocą tokenu
+export const resetEmail = async (token, email, password) => {
+  try {
+    const response = await fetch(`${API_URL}/api/auth/reset-email`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ token, email, password }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.message || "Błąd serwera. Spróbuj ponownie.");
+    }
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+    }
+    return data;
+  } catch (error) {
+    console.error("Błąd zmiany emaila:", error);
+    throw new Error(error.message || "Błąd serwera. Spróbuj ponownie.");
+  }
+};
+// Funkcja zmieniająca hasło zalogowanego użytkownika
+export const changePassword = async (currentPassword, newPassword) => {
+  try {
+    const token = localStorage.getItem("token");
+
+    const response = await fetch(`${API_URL}/api/auth/change-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ currentPassword, newPassword }),
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.message || "Błąd serwera. Spróbuj ponownie.");
+    }
+
+    if (data.token) {
+      localStorage.setItem("token", data.token);
+    }
+    return data;
+  } catch (error) {
+    console.error("Błąd zmiany hasła:", error);
     throw new Error(error.message || "Błąd serwera. Spróbuj ponownie.");
   }
 };

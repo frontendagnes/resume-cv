@@ -1,0 +1,24 @@
+.logo{
+    cursor: pointer;
+    display: inline-block;
+    width: fit-content;
+    height: fit-content;
+}
+
+/* * Klasa dla elementu <img>
+ * Dodajemy przejście i stan hover!
+ */
+.logo .app__logo {
+    /* Umożliwia płynną zmianę wyglądu, np. przy najechaniu myszą */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    /* Upewnij się, że inne, NIEINLINE style są tutaj, np. display: block; */
+}
+
+/* * Efekt po najechaniu myszą
+ */
+.logo .app__logo:hover {
+    opacity: 0.8;
+    /* Przyciemnienie logo na hover */
+    transform: scale(1.05);
+    /* Delikatne powiększenie */
+}

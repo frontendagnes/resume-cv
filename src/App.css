@@ -23,3 +23,7 @@ h3{
   width: 100%;
   text-align: center;
 }
+
+.shadow{
+  box-shadow: 4px 4px 12px 0px rgba(66, 68, 90, 1);
+}
