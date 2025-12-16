@@ -241,3 +241,30 @@ export const changePassword = async (currentPassword, newPassword) => {
     throw new Error(error.message || "Błąd serwera. Spróbuj ponownie.");
   }
 };
+
+// authFunctions.js
+export const refreshSession = async () => {
+    const token = localStorage.getItem("token");
+    if (!token) throw new Error("Brak tokenu do odświeżenia.");
+
+    const response = await fetch(`${API_URL}/api/auth/refresh-token`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Błąd serwera. Sesja wygasła.");
+    }
+
+    // Zapisz nowy token, jeśli operacja się powiodła
+    localStorage.setItem("token", data.token);
+    // Możesz też zaktualizować stan użytkownika, jeśli token zawiera nowe dane
+    // dispatch({ type: SET_USER, user: data.user });
+
+    return data;
+};

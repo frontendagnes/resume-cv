@@ -1,0 +1,17 @@
+.sessionTimer{
+    /* position: fixed; */
+    /* left: 0; */
+    width: 100%;
+    background-color: #ff0000;
+    color: black;
+    letter-spacing: 2px;
+    text-align: center;
+    padding: 10px;
+    z-index: 1000;
+}
+
+.sessionTimer button{
+    margin-left: 15px;
+    padding: 5px;
+    cursor: pointer;
+}
