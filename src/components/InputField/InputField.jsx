@@ -31,7 +31,32 @@ function InputField({
       }
       variant="outlined"
       fullWidth
-      sx={{ ...style }}
+      sx={{
+        "& .MuiOutlinedInput-root": {
+          backgroundColor: "var(--input-bg)", // Domyślne jasnofioletowe tło
+          transition: "all 0.2s ease-in-out",
+
+          "& fieldset": {
+            borderColor: "var(--border-light)",
+          },
+          "&:hover fieldset": {
+            borderColor: "var(--primary)",
+          },
+          "&.Mui-focused": {
+            backgroundColor: "var(--white)", // Zmiana tła na białe po kliknięciu
+          },
+          "&.Mui-focused fieldset": {
+            borderColor: "var(--primary)",
+          },
+        },
+        "& .MuiInputLabel-root.Mui-focused": {
+          color: "var(--primary)",
+        },
+        "& .MuiInputAdornment-root svg": {
+          color: "var(--primary)",
+        },
+        ...style,
+      }}
       {...rest}
     />
   );

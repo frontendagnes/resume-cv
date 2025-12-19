@@ -1,0 +1,21 @@
+/* ButtonApp.css */
+.button-app-base {
+    /* Tylko kształt i typografia */
+    padding: 10px 25px !important;
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    transition: all 0.3s ease !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+.button-app-base:hover {
+    /* Uniwersalny efekt dla każdego koloru (lekko ciemniejszy) */
+    filter: brightness(0.9);
+    transform: translateY(-2px);
+}
+
+/* Jeśli chcesz specyficzny cień dla fioletu */
+.button-app-base:hover {
+    box-shadow: 0 5px 15px rgba(123, 31, 162, 0.2) !important;
+}

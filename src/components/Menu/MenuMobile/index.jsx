@@ -30,7 +30,12 @@ function MenuMobile() {
         className="menu__list--mobile"
         style={{
           transform: isView ? "scaleY(1)" : "scaleY(0)",
-          transition: "transform 0.3s ease",
+          opacity: isView ? 1 : 0, // Dodaj opacity dla lepszego efektu
+          transformOrigin: "top right", // To naprawi znikanie elementów
+          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          // pointerEvents: isView ? "auto" : "none", // Zapobiega klikaniu w ukryte menu
+          // transform: isView ? "scaleY(1)" : "scaleY(0)",
+          // transition: "transform 0.3s ease",
         }}
         role="menubar"
       >

@@ -65,7 +65,7 @@ const {
   return (
     <div className="registration">
       <h3>Rejestracja</h3>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="shadow">
         <div className="registration__row">
           <InputField
             name="username"

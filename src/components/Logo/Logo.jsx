@@ -8,7 +8,7 @@ function Logo({
   left = "20px",
   right = "0px",
   bottom = "0px",
-  width = "150px",
+  width = "60px",
   margin = "0",
   className = "",
 }) {

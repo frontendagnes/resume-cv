@@ -16,7 +16,7 @@ function MenuItem({
     <NavLink
       to={!submenu ? href : "" || link}
       onClick={onClick}
-      className={`shadow ${className}`}
+      className={className}
     >
       {Icon && !isMobile ? (
         <Tooltip text={name} fontSize="12px">

@@ -1,6 +1,24 @@
+@import "../../styles/variables.css";
+
 .header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding-right: 1rem;
+    justify-content: space-between;
+    /* Logo z lewej, Menu środek, UserZone z prawej */
+    padding: 0 5%;
+    height: 70px;
+    background-color: #fdfbff;
+    background-color: var(--header-bg);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+    /* Subtelne rozmycie tła pod headerem */
+}
+
+@media screen and (max-width: 800px) {
+    .header {
+        padding: 0 20px;
+    }
 }

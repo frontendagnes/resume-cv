@@ -1,4 +1,53 @@
+    :root {
+        --primary-purple: #7b1fa2;
+        --light-purple: #f3e5f5;
+        --text-dark: #2d3436;
+    }
+
     .submenu__mobile {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        background-color: #fafafa;
+        /* Delikatnie inne tło dla odróżnienia od głównej listy */
+        padding-left: 15px;
+        /* UX: Wcięcie dla elementów podrzędnych */
+    }
+
+    /* Klasa .open dodawana przez Twój stan isOpen */
+    .submenu__mobile.open {
+        max-height: 500px;
+        /* Wartość wyższa niż przewidywana treść */
+        opacity: 1;
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+
+    /* Styl dla MenuItem wewnątrz submenu mobilnego */
+    .submenu__mobile-link {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        color: var(--text-dark) !important;
+        text-decoration: none;
+        font-size: 14px;
+        border-radius: 6px;
+        margin: 2px 5px;
+        transition: background 0.2s;
+    }
+
+    .submenu__mobile-link:hover {
+        background-color: var(--light-purple);
+        color: var(--primary-purple) !important;
+    }
+
+    .submenu__mobile-link.active {
+        color: var(--primary-purple) !important;
+        font-weight: 600;
+    }
+
+    /* .submenu__mobile {
         display: flex;
         align-items: center;
         flex-direction: column;
@@ -64,4 +113,4 @@
     .menu__item--mobile {
         padding: 10px;
         color: #ffffff;
-    }
+    } */

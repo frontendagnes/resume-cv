@@ -216,6 +216,7 @@ export const resetEmail = async (token, email, password) => {
 export const changePassword = async (currentPassword, newPassword) => {
   try {
     const token = localStorage.getItem("token");
+    if (!token) throw new Error("Brak tokenu. Autoryzacja nie powiodłą się.");
 
     const response = await fetch(`${API_URL}/api/auth/change-password`, {
       method: "POST",
@@ -242,29 +243,26 @@ export const changePassword = async (currentPassword, newPassword) => {
   }
 };
 
-// authFunctions.js
 export const refreshSession = async () => {
-    const token = localStorage.getItem("token");
-    if (!token) throw new Error("Brak tokenu do odświeżenia.");
+  const token = localStorage.getItem("token");
 
-    const response = await fetch(`${API_URL}/api/auth/refresh-token`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "Authorization": `Bearer ${token}`,
-        },
-    });
+  if (!token) throw new Error("Brak tokenu do odświeżenia.");
 
-    const data = await response.json();
+  const response = await fetch(`${API_URL}/api/auth/refresh-token`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  });
 
-    if (!response.ok) {
-        throw new Error(data.message || "Błąd serwera. Sesja wygasła.");
-    }
+  const data = await response.json();
 
-    // Zapisz nowy token, jeśli operacja się powiodła
-    localStorage.setItem("token", data.token);
-    // Możesz też zaktualizować stan użytkownika, jeśli token zawiera nowe dane
-    // dispatch({ type: SET_USER, user: data.user });
+  if (!response.ok) {
+    throw new Error(data.message || "Błąd serwera. Sesja wygasła.");
+  }
 
-    return data;
+  localStorage.setItem("token", data.token);
+
+  return data;
 };

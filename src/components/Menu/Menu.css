@@ -1,97 +1,53 @@
-.menu {
-    position: relative;
-    /* width: 100%; */
+@import "../../styles/variables.css";
 
-}
-
+/* --- DESKTOP --- */
 .menu__wrapper--deskopt {
-    position: relative;
-    box-sizing: border-box;
     display: flex;
-    /* justify-content: left; */
+    align-items: center;
     gap: 10px;
-    flex-wrap: wrap;
-    padding-inline-start: 0px;
-    /* width: 100%; */
-    /* margin-left: 30px; */
+    height: 100%;
 }
-
 
 .menu__item--deskopt {
-    display: block;
-
-    height: 40px;
-    font-size: 1rem;
-    cursor: pointer;
-    /* border-bottom: 3px solid #a4b0cc; */
-    /* padding-bottom: 10px; */
-    border-top: 3px solid transparent;
-    /* height: 35px; */
-
-}
-
-.menu__item--deskopt::before {
-    content: "";
-    display: block;
-    border-top: 3px solid #6f2648;
-    margin-bottom: 5px;
-    padding-top: 5px;
-    transition: transform 0.75s ease-in-out;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-
-}
-
-.menu__item--deskopt:hover::before {
-    transform: scaleX(1);
-}
-
-#menu__item--icon {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
-    transform: scale(1);
-    transition: transform 0.3s ease-in-out;
-    border: none;
-    display: flex;
-    justify-content: flex-end;
-    margin-right: auto;
-    margin-left: 50px;
-    margin-top: 10px;
+    height: 100%;
 }
 
-#menu__item--icon:hover {
-    transform: scale(1.2);
-}
-
+/* Stylizujemy MenuItem wewnątrz */
 .menu__wrapper--items {
-    display: flex;
-   align-items: center;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
     cursor: pointer;
-    width: 100%;
-    height: 100%;
-
 }
 
-.menu__wrapper--items a {
-    box-sizing: border-box;
-    text-decoration: none;
-    color: #6f2648;
+.menu__wrapper--items:hover {
+    background-color: var(--primary-light);
+}
 
-    letter-spacing: 2px;
+.menu__item--link,
+.menu__wrapper--items a {
+    color: var(--text-main);
+    /* Fix: czarny tekst */
+    text-decoration: none;
+    font-weight: 500;
     display: flex;
     align-items: center;
-    height: 100%;
-    width: 100%;
-    margin-top: -18px;
-    padding: 5px 10px;
-    transition: border-top 0.75s ease-in;
+    gap: 5px;
 }
 
-.menu__item--deskopt-active {
-    border-top: 3px solid #6f2648;
+/* Klasa aktywna z JS */
+.menu__item--deskopt-active .menu__wrapper--items {
+    background-color: var(--primary-light);
 }
 
+.menu__item--deskopt-active .menu__item--link {
+    color: var(--primary);
+}
+
+/* --- MOBILE --- */
 .menu__wrapper--mobile {
     display: none;
 }
@@ -99,58 +55,55 @@
 @media screen and (max-width: 800px) {
     .menu__wrapper--deskopt {
         display: none;
-
     }
 
     .menu__wrapper--mobile {
-        position: relative;
-        /* z-index: 1010 !important; */
-        transition: all 0.75s ease;
         display: flex;
-        justify-content: center;
-        width: 100%;
-    }
-
-    .menu__mobileIcon {
-        cursor: pointer;
+        align-items: center;
+        position: static;
     }
 
     .menu__list--mobile {
-        position: absolute;
-        top: 60px;
-        min-width: 90vw;
         display: flex;
         flex-direction: column;
-        gap: 10px;
-        background: #3f4d70;
-        list-style-type: none;
-        transition: transform 0.3s ease;
-        transform-origin: 0 top;
-        overflow: hidden;
+        position: absolute;
+        top: 100%;
+        /* Tuż pod headerem */
+        right: 5%;
+        left: 5%;
+        width: 90%;
+        background: var(--white);
+        border: 1px solid var(--primary-light);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        z-index: 9999;
+        transform-origin: top right;
+        /* Kluczowe dla scaleY */
+        padding: 10px;
     }
 
     .menu__item--mobile {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #667995;
-        min-height: 50px;
-        transition: background 0.75s ease-in;
+        padding: 12px 15px;
+        border-radius: 8px;
+        color: var(--text-main);
+        text-decoration: none;
         cursor: pointer;
-        width: 100%;
-        box-sizing: border-box;
+        transition: background 0.2s;
     }
 
     .menu__item--mobile:hover {
-        background: #475880;
+        background-color: var(--primary-light);
+        color: var(--primary) !important;
     }
 
-    .menu__wrapper--mobile a {
-        box-sizing: border-box;
+    /* Naprawa dla MenuItem w wersji mobile */
+    .menu__item--mobile a {
+        color: var(--text-main) !important;
         text-decoration: none;
-        color: #ffffff;
-        padding-left: 10px;
         width: 100%;
-        height: 100%;
+        display: block;
     }
 }

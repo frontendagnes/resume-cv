@@ -11,9 +11,11 @@
 }
 
 h3{
-  letter-spacing: 2px;
-  margin: 0;
-  padding: 0;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 2px;
 }
 
 .resume-error-message {
@@ -25,5 +27,10 @@ h3{
 }
 
 .shadow{
-  box-shadow: 4px 4px 12px 0px rgba(66, 68, 90, 1);
+  /* box-shadow: 4px 4px 12px 0px rgba(66, 68, 90, 1); */
+      background: var(--white);
+      padding: 30px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
 }

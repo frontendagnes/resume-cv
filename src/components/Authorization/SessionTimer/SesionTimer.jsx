@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import "./SessionTimer.css";
 
-import { ALERT_SUCCESS, DELETE_USER } from "../../../state/actionTypes";
+import { ALERT_ERROR, DELETE_USER } from "../../../state/actionTypes";
 import { useSessionTimer } from "../../../hooks/useSessionTimer";
 import { refreshSession } from "../../../api/authFunctions";
 import { useStateValue } from "../../../state/StateProvider";
@@ -12,7 +12,7 @@ function SessionTimer() {
 
   const logoutUser = (dispatch, navigate) => {
     dispatch({
-      type: ALERT_SUCCESS,
+      type: ALERT_ERROR,
       item: "Zostałeś wylogowany z powodu braku aktywności.",
     });
 

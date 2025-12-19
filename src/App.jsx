@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useCallback, useState } from "react";
 import "./App.css";
-
+import "./styles/variables.css";
 import { fetchUserData } from "./api/authFunctions";
 import { SET_USER, ALERT_ERROR } from "./state/actionTypes";
 import { Routes, Route, useNavigate } from "react-router-dom";

@@ -1,0 +1,22 @@
+:root {
+    /* Kolorystyka bazowa */
+    --primary: #7b1fa2;
+    --primary-hover: #9c27b0;
+    --primary-light: #f3e5f5;
+    --header-bg: #fdfbff;
+    /* Bardzo jasny liliowy */
+
+    /* Tekst */
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+
+    /* Elementy UI */
+    --white: #ffffff;
+    --border-light: #f1e1f7;
+    --shadow-sm: 0 4px 12px rgba(123, 31, 162, 0.08);
+    --shadow-lg: 0 12px 30px rgba(0, 0, 0, 0.12);
+    --radius: 10px;
+
+    /* input */
+    --input-bg: #fdf8ff;
+}

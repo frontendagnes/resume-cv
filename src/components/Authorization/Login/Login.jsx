@@ -63,7 +63,7 @@ function Login() {
   return (
     <div className="login">
       <h3>Logowanie</h3>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="shadow">
         <div className="login__row">
           <InputField
             name="email"

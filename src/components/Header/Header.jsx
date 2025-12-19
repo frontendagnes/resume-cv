@@ -2,7 +2,7 @@ import "./Header.css";
 //components
 import Logo from "../Logo/Logo";
 import Menu from "../Menu/Menu";
-import UserZone from "./UserZone/UserZone";
+import UserZone from "../UserZone/UserZone";
 
 function Header() {
   return (

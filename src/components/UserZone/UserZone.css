@@ -1,0 +1,85 @@
+/* :root {
+    --primary: #7b1fa2;
+    --primary-light: #f3e5f5;
+    --text-main: #2d3436;
+    --text-muted: #636e72;
+} */
+@import "../../styles/variables.css";
+.userZone {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Odstęp między powitaniem a przyciskiem */
+}
+
+/* Styl dla "Witaj! Nazwa" */
+.userZone__user {
+    font-size: 14px;
+    color: var(--text-dark);
+    font-weight: 500;
+    padding: 6px 12px;
+    background: var(--primary-light);
+    border-radius: 20px;
+    /* Styl "pigułki" */
+    color: var(--primary);
+}
+
+/* Styl dla przycisku wyloguj */
+.userZone__logout {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: all 0.2s ease;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Efekt najechania na wyloguj */
+.userZone__logout:hover {
+    background-color: #fff0f0;
+    color: #d32f2f;
+}
+
+/* Styl dla ikony MUI (LogoutIcon) */
+.userZone__logout svg {
+    font-size: 20px;
+    transition: transform 0.2s ease;
+}
+
+.userZone__logout:hover svg {
+    transform: translateX(3px);
+}
+.user-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    margin-right: 8px;
+    font-size: 12px;
+}
+/* Responsywność dla Mobile */
+@media screen and (max-width: 800px) {
+    .userZone {
+        gap: 10px;
+    }
+
+    .userZone__user {
+        display: none;
+    }
+
+    .userZone__logout span {
+        display: none;
+    }
+
+    .userZone__logout {
+        padding: 8px;
+    }
+}
