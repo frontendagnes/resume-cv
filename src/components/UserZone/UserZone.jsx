@@ -10,13 +10,14 @@ function UserZone() {
   const [{ user }, dispatch] = useStateValue();
   const navigate = useNavigate();
 
+  if (!user.userId) return null;
   return (
     <div className="userZone">
       <div className="userZone__user">
         <span className="user-avatar">
-          {user.username.charAt(0).toUpperCase()}
+          {user?.username ? user.username.charAt(0).toUpperCase() : ""}
         </span>
-        Witaj! {user.username}
+        Witaj! {user?.username}
       </div>
       <div
         className="userZone__logout"

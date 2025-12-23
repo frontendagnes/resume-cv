@@ -1,13 +1,5 @@
 // authFunctions.js
-import {
-  ALERT_SUCCESS,
-  SET_USER,
-  UNSET_IS_REGISTER,
-  ALERT_LOGOUT,
-  DELETE_USER,
-  UNSET_GLOBAL_LOADING,
-  ALERT_ERROR,
-} from "../state/actionTypes";
+import { ALERT_LOGOUT, DELETE_USER } from "../state/actionTypes";
 
 const API_URL = import.meta.env.VITE_APP_BASE_URL;
 
@@ -77,10 +69,11 @@ export const registerUser = async (formData) => {
 };
 
 export const logoutUser = (dispatch, navigate, user) => {
-  dispatch({ type: ALERT_LOGOUT, item: user.username });
+  navigate("/");
+  dispatch({ type: ALERT_LOGOUT, item: user?.username });
   dispatch({ type: DELETE_USER });
   localStorage.removeItem("token");
-  navigate("/");
+
 };
 
 // Funkcja pobierająca dane użytkownika (email i username) na podstawie tokenu
@@ -262,7 +255,12 @@ export const refreshSession = async () => {
     throw new Error(data.message || "Błąd serwera. Sesja wygasła.");
   }
 
-  localStorage.setItem("token", data.token);
+  if (data.token) {
+    localStorage.setItem("token", data.token); // Kluczowe: nowy token do pamięci
+    console.log("Token został pomyślnie odświeżony w localStorage.");
+  } else {
+    throw new Error("Serwer nie zwrócił nowego tokenu.");
+  }
 
   return data;
 };
