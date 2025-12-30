@@ -10,7 +10,7 @@ import { routesConfig } from "../routes";
 
 //components
 import Snackbar from "./components/Snackbar/Snackbar";
-
+import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
 function App() {
   const [, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
@@ -77,6 +77,7 @@ function App() {
         </Routes>
       </Suspense>
       <Snackbar />
+      <AlertDialogSlide />
     </div>
   );
 }

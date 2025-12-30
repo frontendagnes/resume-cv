@@ -20,3 +20,8 @@ export const UNSET_IS_REGISTER = "UNSET_IS_REGISTER";
 
 //isReady
 export const SET_APP_INITIALIZED = "SET_APP_INITIALIZED";
+
+//dialog
+export const OPEN_DIALOG = "OPEN_DIALOG";
+export const CLOSE_DIALOG = "CLOSE_DIALOG";
+export const DELETE_DIALOG = "DELETE_DIALOG";

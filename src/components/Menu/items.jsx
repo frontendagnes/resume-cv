@@ -11,6 +11,11 @@ export const menuItems = [
   },
   {
     id: 3,
+    name: "Moja Galeria",
+    href: "/my-gallery",
+  },
+  {
+    id: 10,
     name: "Ustawienia",
     href: "#",
     submenu: [

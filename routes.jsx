@@ -8,6 +8,7 @@ import Layout from "./src/components/Layout/Layout";
 import MyResume from "./src/components/MyResume/MyResume";
 import ResetEmail from "./src/components/Authorization/ResetEmail/ResetEmail";
 import ChangePassword from "./src/components/Authorization/ChangePassword/ChangePassword";
+import UserGallery from "./src/components/UserGallery/UserGallery";
 export const routesConfig = {
   home: {
     index: true,
@@ -58,7 +59,14 @@ export const routesConfig = {
       </Layout>
     ),
   },
-
+  myGallery: {
+    path: "/my-gallery",
+    element: (
+      <Layout>
+        <UserGallery />
+      </Layout>
+    ),
+  },
   // element: ({ invoices }) => (
   //   <Layout>
   //     <SelectYearHeader />
