@@ -29,10 +29,10 @@ export const getUserImages = async () => {
       Authorization: `Bearer ${token}`,
     },
   });
-
+  const data = await response.json();
   if (!response.ok)
     throw new Error(data.message || "Nie udało się pobrać zdjęć");
-  const data = await response.json();
+
   return data;
 };
 
@@ -44,8 +44,8 @@ export const deleteImage = async (imageId) => {
       Authorization: `Bearer ${token}`,
     },
   });
-
-  if (!response.ok) throw new Error(data.message || "Błąd podczas usuwania");
   const data = await response.json();
+  if (!response.ok) throw new Error(data.message || "Błąd podczas usuwania");
+
   return data;
 };

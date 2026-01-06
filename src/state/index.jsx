@@ -5,13 +5,14 @@ import { initialUserState, userReducer } from "./reducers/user";
 import { initialGlobalLoadingState, globalLoadingReducer } from "./reducers/globalLoading";
 import { initialIsRegisterState, isRegisterReducer } from "./reducers/isRegister";
 import { dialogReducer, initialDialogState } from "./reducers/dialog";
-
+import {initialPersonalData, personalDataReducer } from "./reducers/personalData"
 export const initialState = {
   user: initialUserState,
   alert: initialAlertState,
   globalLoading: initialGlobalLoadingState,
   isRegister: initialIsRegisterState,
   dialog: initialDialogState,
+  personalData: initialPersonalData
 };
 
 export const rootReducer = combineReducers({
@@ -20,4 +21,5 @@ export const rootReducer = combineReducers({
   globalLoading: globalLoadingReducer,
   isRegister: isRegisterReducer,
   dialog: dialogReducer,
+  personalData: personalDataReducer
 });

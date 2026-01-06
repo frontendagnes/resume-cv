@@ -4,11 +4,11 @@ export const menuItems = [
     name: "Stwórz CV",
     href: "/resume",
   },
-  {
-    id: 2,
-    name: "Moje CV",
-    href: "/my-resume",
-  },
+  // {
+  //   id: 2,
+  //   name: "Moje CV",
+  //   href: "/my-resume",
+  // },
   {
     id: 3,
     name: "Moja Galeria",
@@ -28,6 +28,11 @@ export const menuItems = [
         id: 2,
         name: "Zmień adres email",
         href: "/reset-email",
+      },
+      {
+        id: 3,
+        name: "Dane personalene",
+        href: "/personal-data",
       },
     ],
   },

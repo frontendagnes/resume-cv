@@ -9,6 +9,7 @@ import MyResume from "./src/components/MyResume/MyResume";
 import ResetEmail from "./src/components/Authorization/ResetEmail/ResetEmail";
 import ChangePassword from "./src/components/Authorization/ChangePassword/ChangePassword";
 import UserGallery from "./src/components/UserGallery/UserGallery";
+import PersonalData from "./src/components/PersonalData/PersonalData";
 export const routesConfig = {
   home: {
     index: true,
@@ -64,6 +65,14 @@ export const routesConfig = {
     element: (
       <Layout>
         <UserGallery />
+      </Layout>
+    ),
+  },
+  personalData: {
+    path: "/personal-data",
+    element: (
+      <Layout>
+        <PersonalData />
       </Layout>
     ),
   },

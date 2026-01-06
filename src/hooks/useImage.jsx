@@ -90,12 +90,11 @@ function useImage() {
   return {
     images,
     preview,
-    setPreview,
+    setPreview, // Przydatne do ręcznego resetu
     loading,
     handleImageChange,
     handleSubmit,
     handleConfirmDelete,
-    setPreview, // Przydatne do ręcznego resetu
     setRawFile,
   };
 }

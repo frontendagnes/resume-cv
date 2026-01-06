@@ -17,9 +17,9 @@ function ButtonApp({
       sx={{
         // Jeśli kolor to primary, użyj naszych zmiennych fioletu
         ...(color === "primary" && {
-          backgroundColor: "var(--primary) !important",
+          backgroundColor: "var(--primary)",
           "&:hover": {
-            backgroundColor: "var(--primary-hover) !important",
+            backgroundColor: "var(--primary-hover)",
           },
         }),
         // Jeśli kolor to error (np. czerwony), MUI użyje swojego,

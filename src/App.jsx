@@ -11,6 +11,8 @@ import { routesConfig } from "../routes";
 //components
 import Snackbar from "./components/Snackbar/Snackbar";
 import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
+import { fetchPersonalData } from "./api/fetchFunctions";
+
 function App() {
   const [, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
@@ -60,6 +62,19 @@ function App() {
     handleAutoLogin();
   }, [handleAutoLogin]);
 
+  // useEffect(() => {
+  //   fetchPersonalData(dispatch);
+  // }, [fetchPersonalData]);
+  useEffect(() => {
+    // Pobieraj dane TYLKO, gdy autoryzacja się zakończyła
+    // i mamy pewność, że użytkownik jest zalogowany
+    if (isAuthCheckFinished) {
+      const token = localStorage.getItem("token");
+      if (token) {
+        fetchPersonalData(dispatch);
+      }
+    }
+  }, [isAuthCheckFinished, dispatch]);
   if (!isAuthCheckFinished) return renderLoader();
 
   return (

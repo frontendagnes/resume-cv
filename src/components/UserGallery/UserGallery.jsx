@@ -1,10 +1,10 @@
 import "./UserGallery.css";
-import UploadImage from "../UploadImage/UploadImage";
+
 import useImage from "../../hooks/useImage";
-//mui
-import EmptyContainer from "./EmptyContainer";
-import ImageItem from "./ImageItem";
-function UserGallery() {
+//components
+import GalleryList from "./GalleryList";
+import UploadImage from "../UploadImage/UploadImage";
+function UserGallery({ isSelect, selectImage }) {
   const {
     handleImageChange,
     handleSubmit,
@@ -14,7 +14,7 @@ function UserGallery() {
     loading,
     setPreview,
   } = useImage();
-// console.log(images);
+  // console.log(images);
 
   if (loading) return <p>Ładowanie zdjęć...</p>;
 
@@ -27,20 +27,10 @@ function UserGallery() {
         onRemove={() => setPreview(null)}
         loading={loading}
       />
-      {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}
-      <div className="gallery__grid">
-        {images.length > 0 ? (
-          images.map((image) => (
-            <ImageItem
-              key={image.id}
-              image={image}
-              handleDelete={handleDelete}
-            />
-          ))
-        ) : (
-          <EmptyContainer />
-        )}
-      </div>
+      <GalleryList
+        images={images}
+        handleDelete={handleDelete}
+      />
     </div>
   );
 }

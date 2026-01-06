@@ -1,0 +1,71 @@
+.personalDataList {
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* Lista */
+.personalDataList ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Pojedynczy rekord */
+.personalDataList li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 14px 16px;
+    background-color: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.personalDataList li:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+/* Dane osobowe */
+.personalDataList li>div:first-child {
+    color: var(--text-main);
+    font-size: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Akcje */
+.personalDataList__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Ikony MUI */
+.personalDataList__actions svg {
+    cursor: pointer;
+    color: var(--primary);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.personalDataList__actions svg:hover {
+    color: var(--primary-hover);
+    transform: scale(1.15);
+}
+
+/* Delete – delikatne ostrzeżenie */
+.personalDataList__actions svg:last-child {
+    color: #d32f2f;
+}
+
+.personalDataList__actions svg:last-child:hover {
+    color: #b71c1c;
+}

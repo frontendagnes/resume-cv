@@ -1,0 +1,32 @@
+.personalData {
+    padding: 1rem;
+    padding-top: 3rem;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 10px;
+}
+.personalData form{
+    min-width: 500px;
+}
+.personlData__row {
+    width: 90%;
+
+}
+
+.personlData__actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0px 20px;
+}
+
+.personalData button {
+    text-transform: none;
+    letter-spacing: 2px;
+    width: 100%;
+    font-size: 1.1rem;
+}
