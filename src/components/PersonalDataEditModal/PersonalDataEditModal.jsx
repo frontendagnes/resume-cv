@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "./PersonalDataEditModal.css";
 import "../../styles/modalStyles.css";
 
 import useForm from "../../hooks/useForm";
@@ -8,14 +9,9 @@ import { fetchPersonalData } from "../../api/fetchFunctions";
 import { useStateValue } from "../../state/StateProvider";
 
 // components
-import InputField from "../InputField/InputField";
 import ButtonApp from "../ButtonApp/ButtonApp";
-
+import PersonalDataInputs from "../PersonaDataInputs/PersonalDataInputs";
 // icons
-import PersonIcon from "@mui/icons-material/Person";
-import EmailIcon from "@mui/icons-material/Email";
-import LocalPhoneIcon from "@mui/icons-material/LocalPhone";
-import LocationCityIcon from "@mui/icons-material/LocationCity";
 import CloseIcon from "@mui/icons-material/Close";
 function PersonalDataEditModal({ data, onClose }) {
   const [, dispatch] = useStateValue();
@@ -48,6 +44,17 @@ function PersonalDataEditModal({ data, onClose }) {
     }
   };
 
+  // const isChanged =
+  //   data.firstName !== formData.firstName ||
+  //   data.lastName !== formData.lastName ||
+  //   data.email !== formData.email ||
+  //   data.phone !== formData.phone ||
+  //   data.city !== formData.city;
+
+  const isChanged = Object.keys(formData).some(
+    (key) => formData[key] !== data[key]
+  );
+
   return (
     <div className="modal__backdrop" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
@@ -57,53 +64,24 @@ function PersonalDataEditModal({ data, onClose }) {
         </header>
 
         <form onSubmit={handleSubmit} className="modal__form">
-          <InputField
-            name="firstName"
-            label="Imię"
-            value={formData.firstName}
-            onChange={handleChange}
-            icon={<PersonIcon />}
-            error={errors.firstName}
-          />
-
-          <InputField
-            name="lastName"
-            label="Nazwisko"
-            value={formData.lastName}
-            onChange={handleChange}
-            icon={<PersonIcon />}
-            error={errors.lastName}
-          />
-
-          <InputField
-            name="email"
-            label="Email"
-            value={formData.email}
-            onChange={handleChange}
-            icon={<EmailIcon />}
-            error={errors.email}
-          />
-
-          <InputField
-            name="phone"
-            label="Telefon"
-            value={formData.phone}
-            onChange={handleChange}
-            icon={<LocalPhoneIcon />}
-            error={errors.phone}
-          />
-
-          <InputField
-            name="city"
-            label="Miasto"
-            value={formData.city}
-            onChange={handleChange}
-            icon={<LocationCityIcon />}
-            error={errors.city}
+          <PersonalDataInputs
+            formData={formData}
+            handleChange={handleChange}
+            errors={errors}
           />
 
           <div className="modal__actions">
-            <ButtonApp text="Zapisz zmiany" type="submit" />
+            <ButtonApp
+              sx={{
+                "&.Mui-disabled": {
+                  pointerEvents: "auto",
+                  cursor: "not-allowed",
+                },
+              }}
+              text="Zapisz zmiany"
+              type="submit"
+              disabled={!isChanged}
+            />
             <ButtonApp
               text="Anuluj"
               type="button"

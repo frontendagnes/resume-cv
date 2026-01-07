@@ -1,5 +1,4 @@
 // Step1 - image selection
-
 import "./Step.css";
 
 import useImage from "../../hooks/useImage";

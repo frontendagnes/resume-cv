@@ -72,7 +72,8 @@ function ResumeAddModal({ closeModal }) {
   };
 
   const canGoNext = {
-    0: !!selectedImage,
+    // 0: !!selectedImage,
+    0: true,
     1: true,
     2: true,
   };
