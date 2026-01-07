@@ -31,3 +31,8 @@ export const DELETE_DIALOG = "DELETE_DIALOG";
 export const SET_PERSONAL_DATA = "SET_PERSONAL_DATA";
 export const DELETE_PERSONAL_DATA = "DELETE_PERSONAL_DATA";
 export const REMOVE_PERSONAL_DATA = "REMOVE_PERSONAL_DATA";
+
+// images
+export const SET_IMAGES = "SET_IMAGES";
+export const ADD_IMAGE = "ADD_IMAGE";
+export const REMOVE_IMAGE = "REMOVE_IMAGE";

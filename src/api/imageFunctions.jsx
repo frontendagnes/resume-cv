@@ -15,6 +15,7 @@ export const handleFileUpload = async (file) => {
   });
 
   const data = await response.json();
+
   if (!response.ok)
     throw new Error(data.message || "Nie udało się wgrać zdjęcia");
 

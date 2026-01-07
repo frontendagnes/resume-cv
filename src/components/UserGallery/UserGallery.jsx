@@ -4,19 +4,20 @@ import useImage from "../../hooks/useImage";
 //components
 import GalleryList from "./GalleryList";
 import UploadImage from "../UploadImage/UploadImage";
-function UserGallery({ isSelect, selectImage }) {
+
+function UserGallery() {
   const {
     handleImageChange,
     handleSubmit,
     handleConfirmDelete: handleDelete,
     images,
     preview,
-    loading,
+    uploadLoading, // Zmienione
+    listLoading,
     setPreview,
   } = useImage();
-  // console.log(images);
 
-  if (loading) return <p>Ładowanie zdjęć...</p>;
+  if (listLoading) return <p>Ładowanie zdjęć...</p>;
 
   return (
     <div className="gallery">
@@ -25,12 +26,9 @@ function UserGallery({ isSelect, selectImage }) {
         handleImageChange={handleImageChange}
         preview={preview}
         onRemove={() => setPreview(null)}
-        loading={loading}
+        loading={uploadLoading}
       />
-      <GalleryList
-        images={images}
-        handleDelete={handleDelete}
-      />
+      <GalleryList images={images} handleDelete={handleDelete} />
     </div>
   );
 }

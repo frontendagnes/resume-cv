@@ -63,9 +63,9 @@
 
 /* Delete – delikatne ostrzeżenie */
 .personalDataList__actions svg:last-child {
-    color: #d32f2f;
+    color: var(--error);
 }
 
 .personalDataList__actions svg:last-child:hover {
-    color: #b71c1c;
+    color: var(--error-hover);
 }

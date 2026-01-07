@@ -223,7 +223,7 @@
 }
 
 .imageItem__actions >svg:hover{
-    color: #af0101;
+    color: var(--error-hover);
 }
 /* Animacja bounce - teraz na całym elemencie .arrow-indicator */
 @keyframes bounce {

@@ -1,4 +1,3 @@
-import React from "react";
 import ImageItem from "./ImageItem";
 import EmptyContainer from "./EmptyContainer";
 
@@ -9,6 +8,7 @@ function GalleryList({
   selectImage,
   selectedImageId,
 }) {
+
   return (
     <>
       {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}

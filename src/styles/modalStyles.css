@@ -35,12 +35,16 @@
 }
 
 .modal__header {
+    /* position: sticky; */
+    /* top: 0; */
+    z-index: 2;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 16px 20px;
     background: var(--primary-light);
     border-bottom: 1px solid var(--border-light);
+    margin-bottom: 20px;
 }
 
 .modal__header h3 {

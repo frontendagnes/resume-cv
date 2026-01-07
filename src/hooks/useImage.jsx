@@ -5,26 +5,49 @@ import {
   handleFileUpload,
 } from "../api/imageFunctions";
 import { useStateValue } from "../state/StateProvider";
-import { DELETE_DIALOG, CLOSE_DIALOG, ALERT_ERROR } from "../state/actionTypes";
+import {
+  DELETE_DIALOG,
+  CLOSE_DIALOG,
+  ALERT_ERROR,
+  SET_IMAGES,
+  ADD_IMAGE,
+  REMOVE_IMAGE,
+} from "../state/actionTypes";
 
 function useImage() {
-  const [images, setImages] = useState([]);
+  const [{ images }, dispatch] = useStateValue();
   const [preview, setPreview] = useState(null);
   const [rawFile, setRawFile] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [{}, dispatch] = useStateValue();
+  const [uploadLoading, setUploadLoading] = useState(false); // Upload pojedynczego
+  const [listLoading, setListLoading] = useState(false); // Ładowanie listy
 
   const loadImages = useCallback(async () => {
+    setListLoading(true);
     try {
       const data = await getUserImages();
-      setImages(Array.isArray(data) ? data : data ? [data] : []);
+      // DEBUGOWANIE - sprawdź co przychodzi z API
+         const imagesList = Array.isArray(data) ? data : data ? [data] : [];
+
+
+      dispatch({
+        type: SET_IMAGES,
+        images: imagesList,
+      });
     } catch (err) {
       console.error("Błąd pobierania zdjęć:", err);
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Nie udało się pobrać zdjęć.",
+      });
+    } finally {
+      setListLoading(false);
     }
-  }, []);
+  }, [dispatch]);
 
   useEffect(() => {
-    loadImages();
+    if (images.length === 0) {
+      loadImages();
+    }
   }, [loadImages]);
 
   const handleImageChange = (e) => {
@@ -38,10 +61,10 @@ function useImage() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // e może być opcjonalne
+    if (e) e.preventDefault();
     if (!rawFile) return;
 
-    setLoading(true);
+    setUploadLoading(true);
     try {
       const data = await handleFileUpload(rawFile);
       if (data && data.url) {
@@ -50,9 +73,16 @@ function useImage() {
           image_path: data.url,
           uploaded_at: new Date().toISOString(),
         };
-        setImages((prev) => [newImage, ...prev]);
+
+        dispatch({
+          type: ADD_IMAGE,
+          image: newImage,
+        });
+
         setPreview(null);
         setRawFile(null);
+
+        return newImage;
       }
     } catch (err) {
       dispatch({
@@ -60,7 +90,7 @@ function useImage() {
         item: "Nie udało się wgrać zdjęcia.",
       });
     } finally {
-      setLoading(false);
+      setUploadLoading(false);
     }
   };
 
@@ -72,26 +102,30 @@ function useImage() {
       actions: () => handleDelete(imageId),
     });
   };
+
   const handleDelete = async (imageId) => {
     try {
       await deleteImage(imageId);
-      setImages((prev) => prev.filter((img) => img.id !== imageId));
+      dispatch({
+        type: REMOVE_IMAGE,
+        imageId: imageId,
+      });
     } catch (err) {
       dispatch({
         type: ALERT_ERROR,
         item: "Nie udało się usunąć zdjęcia.",
       });
     }
-
     dispatch({ type: CLOSE_DIALOG });
   };
 
-  // Zwracamy wszystko, co może się przydać w komponencie
   return {
+    loadImages,
     images,
     preview,
-    setPreview, // Przydatne do ręcznego resetu
-    loading,
+    setPreview,
+    uploadLoading, // Loading dla uploadu
+    listLoading, // Loading dla listy
     handleImageChange,
     handleSubmit,
     handleConfirmDelete,
@@ -100,3 +134,107 @@ function useImage() {
 }
 
 export default useImage;
+
+// import { useState, useEffect, useCallback } from "react";
+// import {
+//   deleteImage,
+//   getUserImages,
+//   handleFileUpload,
+// } from "../api/imageFunctions";
+// import { useStateValue } from "../state/StateProvider";
+// import { DELETE_DIALOG, CLOSE_DIALOG, ALERT_ERROR } from "../state/actionTypes";
+
+// function useImage() {
+//   const [images, setImages] = useState([]);
+//   const [preview, setPreview] = useState(null);
+//   const [rawFile, setRawFile] = useState(null);
+//   const [loading, setLoading] = useState(false);
+//   const [{}, dispatch] = useStateValue();
+
+//   const loadImages = useCallback(async () => {
+//     try {
+//       const data = await getUserImages();
+//       setImages(Array.isArray(data) ? data : data ? [data] : []);
+//     } catch (err) {
+//       console.error("Błąd pobierania zdjęć:", err);
+//     }
+//   }, []);
+
+//   useEffect(() => {
+//     loadImages();
+//   }, [loadImages]);
+
+//   const handleImageChange = (e) => {
+//     const file = e.target.files[0];
+//     if (file) {
+//       setRawFile(file);
+//       const reader = new FileReader();
+//       reader.onloadend = () => setPreview(reader.result);
+//       reader.readAsDataURL(file);
+//     }
+//   };
+
+//   const handleSubmit = async (e) => {
+//     e.preventDefault(); // e może być opcjonalne
+//     if (!rawFile) return;
+
+//     setLoading(true);
+//     try {
+//       const data = await handleFileUpload(rawFile);
+//       if (data && data.url) {
+//         const newImage = {
+//           id: data.imageId,
+//           image_path: data.url,
+//           uploaded_at: new Date().toISOString(),
+//         };
+//         setImages((prev) => [newImage, ...prev]);
+//         setPreview(null);
+//         setRawFile(null);
+//       }
+//     } catch (err) {
+//       dispatch({
+//         type: ALERT_ERROR,
+//         item: "Nie udało się wgrać zdjęcia.",
+//       });
+//     } finally {
+//       setLoading(false);
+//     }
+//   };
+
+//   const handleConfirmDelete = async (imageId) => {
+//     dispatch({
+//       type: DELETE_DIALOG,
+//       title: "zdjęcia",
+//       item: "zdjęcie",
+//       actions: () => handleDelete(imageId),
+//     });
+//   };
+//   const handleDelete = async (imageId) => {
+//     try {
+//       await deleteImage(imageId);
+//       setImages((prev) => prev.filter((img) => img.id !== imageId));
+//     } catch (err) {
+//       dispatch({
+//         type: ALERT_ERROR,
+//         item: "Nie udało się usunąć zdjęcia.",
+//       });
+//     }
+
+//     dispatch({ type: CLOSE_DIALOG });
+//   };
+
+//   // Zwracamy wszystko, co może się przydać w komponencie
+//   return {
+//     images,
+//     setImages,
+//     preview,
+//     setPreview, // Przydatne do ręcznego resetu
+//     loading,
+//     handleImageChange,
+//     handleSubmit,
+//     handleConfirmDelete,
+//     setRawFile,
+//   };
+// }
+
+// export default useImage;

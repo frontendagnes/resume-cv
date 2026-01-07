@@ -38,6 +38,7 @@ function ResumeAddModal({ closeModal }) {
         <Step1
           onSelectImage={handleSelectImage}
           selectedImage={selectedImage}
+          onSelectedImage={setSelectedImage}
         />
       ),
     },

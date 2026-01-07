@@ -1,0 +1,6 @@
+.setp__des{
+    color: var(--primary-hover);
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 1rem;
+}

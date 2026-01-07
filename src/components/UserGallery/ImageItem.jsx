@@ -29,7 +29,7 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
           </button>
         )}
         <DeleteIcon
-          color="error"
+          sx={{ color: "var(--error)", cursor: "pointer" }}
           onClick={(e) => {
             e.stopPropagation();
             handleDelete(image.id);
