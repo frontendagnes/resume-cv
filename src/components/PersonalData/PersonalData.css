@@ -10,6 +10,7 @@
 }
 .personalData form{
     min-width: 500px;
+    z-index: 0;
 }
 .personlData__row {
     width: 90%;

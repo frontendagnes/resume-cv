@@ -32,7 +32,7 @@ function InputField({
       variant="outlined"
       fullWidth
       sx={{
-        "& .MuiOutlinedInput-root": {
+         "& .MuiOutlinedInput-root": {
           backgroundColor: "var(--input-bg)", // Domyślne jasnofioletowe tło
           transition: "all 0.2s ease-in-out",
 

@@ -2,7 +2,7 @@ import "./UploadImageCompact.css";
 import useImage from "../../hooks/useImage";
 //componenta
 import CheckIcon from "@mui/icons-material/Check";
-import DeleteIcon from "@mui/icons-material/Delete";
+
 function UploadImageCompact({ onUploaded }) {
   const { handleImageChange, handleSubmit, preview, loading } = useImage();
 
@@ -31,14 +31,13 @@ function UploadImageCompact({ onUploaded }) {
       )}
 
       {preview && (
-     
+
           <button
             type="button"
             onClick={submitAndSelect}
             disabled={loading}
             className="compact-confirm"
           >
-            {/* ✔ */}
             <CheckIcon />
           </button>
 
