@@ -1,10 +1,8 @@
-import { useState } from "react";
 import "./Registration.css";
 
 import { ALERT_SUCCESS, UNSET_IS_REGISTER } from "../../../state/actionTypes";
 import useForm from "../../../hooks/useForm";
 import { useStateValue } from "../../../state/StateProvider";
-import { useAntySpam } from "../../../hooks/useAntySpam";
 import { validateRegister } from "../validate";
 import { registerUser } from "../../../api/authFunctions";
 

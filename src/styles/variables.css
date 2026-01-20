@@ -7,6 +7,7 @@
     --error: #d32f2f;
     --success: #388e3c;
     --error-hover: #b71c1c;
+    --error-bg: rgba(255, 0, 0, 0.02);
     --success-hover: #2e7d32;
     --info: #1976d2;
     /* Bardzo jasny liliowy */

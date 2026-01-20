@@ -1,0 +1,54 @@
+/* =========================
+   PERSONAL DATA TIPS – WRAPPER
+   ========================= */
+
+.personal-data-tips-wrapper {
+    position: relative;
+    margin-top: 10px;
+    margin-bottom: 20px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+
+    padding: 12px;
+    animation: fadeInTips 0.2s ease;
+}
+
+/* Przycisk zamknięcia */
+.personal-data-tips-close {
+    all: unset;
+    cursor: pointer;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+
+    padding: 14px 16px;
+    border-radius: 6px;
+
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.personal-data-tips-close:hover {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Delikatna animacja */
+@keyframes fadeInTips {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

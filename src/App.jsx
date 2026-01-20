@@ -14,7 +14,7 @@ import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
 import { fetchPersonalData } from "./api/fetchFunctions";
 
 function App() {
-  const [, dispatch] = useStateValue();
+  const [{ user }, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
   const navigate = useNavigate();
 
@@ -62,19 +62,15 @@ function App() {
     handleAutoLogin();
   }, [handleAutoLogin]);
 
-  // useEffect(() => {
-  //   fetchPersonalData(dispatch);
-  // }, [fetchPersonalData]);
   useEffect(() => {
-    // Pobieraj dane TYLKO, gdy autoryzacja się zakończyła
-    // i mamy pewność, że użytkownik jest zalogowany
-    if (isAuthCheckFinished) {
+    // Pobierz dane TYLKO gdy użytkownik jest zalogowany
+    if (isAuthCheckFinished && user && user.userId) {
       const token = localStorage.getItem("token");
       if (token) {
         fetchPersonalData(dispatch);
       }
     }
-  }, [isAuthCheckFinished, dispatch]);
+  }, [isAuthCheckFinished, user, dispatch]);
   if (!isAuthCheckFinished) return renderLoader();
 
   return (

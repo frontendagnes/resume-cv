@@ -1,0 +1,89 @@
+/* =========================
+   PERSONAL DATA – TIPS LIST
+   ========================= */
+
+.personalDataTipsList {
+    position: relative;
+    width: 100%;
+    margin: 10px 0 20px;
+    max-height: 150px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Lista */
+.personalDataTipsList ul {
+    list-style: none;
+    margin: 0;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    background-color: var(--white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Pojedyncza podpowiedź */
+.personalDataTipsList li {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: default;
+    overflow: hidden;
+    color: var(--text-main);
+    font-size: 13px;
+    line-height: 1.4;
+
+    background-color: var(--input-bg);
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    cursor: pointer;
+}
+
+/* Hover – delikatny, nie agresywny */
+.personalDataTipsList li:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-1px);
+}
+
+/* Dane w jednym wierszu, ale elastyczne */
+.personalDataTipsList li>div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Imię + nazwisko jako akcent */
+.personalDataTipsList li>div span:first-child {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+/* Jeśli lista jest pusta (opcjonalnie) */
+.personalDataTipsList--empty {
+    padding: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+/* .personalDataTipsList__item--active {
+    background-color: red;
+} */
+.personalDataTipsList__item {
+    padding: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.personalDataTipsList__item:hover {
+    background-color: #f0f0f0;
+}
+
+.personalDataTipsList__item--active {
+    background-color: var(--primary-light);
+    /* Jasnoniebieski */
+    border-left: 3px solid var(--primary);
+    /* Niebieski akcent */
+}

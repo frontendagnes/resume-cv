@@ -8,7 +8,8 @@ export const validatePersonalData = (formData) => {
   const lastName = formData.lastName?.trim();
   const email = formData.email?.trim();
   const city = formData.city?.trim();
-  const phone = formData.phone
+  const phone = formData.phone;
+  const genericSkill = formData.genericSkill
     ?.replace(/\s|-/g, "") // usuwa spacje i myślniki
     .trim();
 
@@ -66,6 +67,9 @@ export const validatePersonalData = (formData) => {
   ====================== */
   if (!city) {
     errors.city = "Podaj miejscowość";
+  }
+  if (!genericSkill) {
+    errors.genericSkill = "Wpisz umiejętność";
   }
 
   return Object.keys(errors).length ? errors : null;

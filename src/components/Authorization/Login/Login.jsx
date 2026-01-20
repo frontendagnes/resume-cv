@@ -13,6 +13,7 @@ import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 import AntySpam from "../../AntySpam/AntySpam";
 import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
+import { fetchPersonalData } from "../../../api/fetchFunctions";
 
 const initialState = {
   email: "",
@@ -54,7 +55,7 @@ function Login() {
         type: ALERT_SUCCESS,
         item: `Logowanie udane! Witaj ${username}`,
       });
-
+    // await fetchPersonalData(dispatch);
       navigate("/resume");
     } catch (error) {
       setServerMessage(error.message);

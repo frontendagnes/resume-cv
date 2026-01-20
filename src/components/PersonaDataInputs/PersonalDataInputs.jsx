@@ -1,59 +1,70 @@
+// import "./PersonalDataInputs.css";
 import "./PersonalDataInputs.css";
-// icons
+//mui
 import PersonIcon from "@mui/icons-material/Person";
 import EmailIcon from "@mui/icons-material/Email";
 import LocalPhoneIcon from "@mui/icons-material/LocalPhone";
 import LocationCityIcon from "@mui/icons-material/LocationCity";
-//components
+import ClearIcon from "@mui/icons-material/Clear";
+import IconButton from "@mui/material/IconButton";
+
+// //components
 import InputField from "../InputField/InputField";
 function PersonalDataInputs({ formData, handleChange, errors }) {
+  // Konfiguracja pól
+  const fields = [
+    { name: "firstName", label: "Podaj imię", icon: <PersonIcon /> },
+    { name: "lastName", label: "Podaj nazwisko", icon: <PersonIcon /> },
+    { name: "email", label: "Podaj email", icon: <EmailIcon /> },
+    { name: "phone", label: "Podaj numer telefonu", icon: <LocalPhoneIcon /> },
+    {
+      name: "city",
+      label: "Podaj miejscowość",
+      icon: <LocationCityIcon />,
+    },
+  ];
+
   return (
-    <>
-      <InputField
-        name="firstName"
-        label="Imię"
-        value={formData.firstName}
-        onChange={handleChange}
-        icon={<PersonIcon />}
-        error={errors.firstName}
-      />
+    <div className="personalDataInputs">
+      {fields.map((field) => (
+        <div
+          key={field.name}
+          className={`personalDataInputs__row ${
+            errors[field.name] ? "error" : ""
+          }`}
+        >
+          <InputField
+            name={field.name}
+            label={field.label}
+            value={formData[field.name]}
+            onChange={handleChange}
+            icon={field.icon}
+            error={errors[field.name]}
+            noBorder={true}
+          />
 
-      <InputField
-        name="lastName"
-        label="Nazwisko"
-        value={formData.lastName}
-        onChange={handleChange}
-        icon={<PersonIcon />}
-        error={errors.lastName}
-      />
-
-      <InputField
-        name="email"
-        label="Email"
-        value={formData.email}
-        onChange={handleChange}
-        icon={<EmailIcon />}
-        error={errors.email}
-      />
-
-      <InputField
-        name="phone"
-        label="Telefon"
-        value={formData.phone}
-        onChange={handleChange}
-        icon={<LocalPhoneIcon />}
-        error={errors.phone}
-      />
-
-      <InputField
-        name="city"
-        label="Miasto"
-        value={formData.city}
-        onChange={handleChange}
-        icon={<LocationCityIcon />}
-        error={errors.city}
-      />
-    </>
+          {formData[field.name] && (
+            <IconButton
+              className="personalDataInputs__clearBtn"
+              size="small"
+              onClick={() =>
+                handleChange({ target: { name: field.name, value: "" } })
+              }
+              sx={{
+                color: "var(--text-muted)",
+                borderColor: "transparent",
+                "&:hover": {
+                  color: "var(--error)",
+                  backgroundColor: "var(--error-bg)",
+                },
+              }}
+            >
+              <ClearIcon fontSize="small" />
+            </IconButton>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 

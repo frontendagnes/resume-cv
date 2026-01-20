@@ -19,29 +19,25 @@ export const loginUser = async (formData) => {
     });
 
     const data = await response.json();
-    // 1. OBSŁUGA BŁĘDÓW ODPOWIEDZI SERWERA
     if (!response.ok) {
       throw new Error(data.message || "Błąd serwera. Spróbuj ponownie.");
     }
 
-    // 2. LOGIKA SUKCESU
     const { email, username, token, message, userId } = data;
 
     if (email && username && token && userId) {
       localStorage.setItem("token", token);
       return data;
     } else {
-      // Nieoczekiwany sukces, ale bez wymaganych danych (prawdopodobnie nigdy się nie zdarzy)
       throw new Error(
         message || "Nieoczekiwana odpowiedź serwera: brak danych użytkownika."
       );
     }
   } catch (error) {
-    console.error("Błąd logowania:", error);
-    throw new Error("Błąd Logowania", error.message);
+    console.error("❌ Błąd logowania:", error);
+    throw error;
   }
 };
-
 export const registerUser = async (formData) => {
   const dataToSend = {
     username: formData.username,
@@ -73,7 +69,6 @@ export const logoutUser = (dispatch, navigate, user) => {
   dispatch({ type: ALERT_LOGOUT, item: user?.username });
   dispatch({ type: DELETE_USER });
   localStorage.removeItem("token");
-
 };
 
 // Funkcja pobierająca dane użytkownika (email i username) na podstawie tokenu

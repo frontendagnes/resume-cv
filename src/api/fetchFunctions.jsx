@@ -1,6 +1,7 @@
 import { SET_PERSONAL_DATA} from "../state/actionTypes";
 import { getPersonalData } from "./cvFunction";
 
+
 // personal data fetching
 export const fetchPersonalData = async (dispatch) => {
   try {

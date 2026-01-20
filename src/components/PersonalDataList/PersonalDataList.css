@@ -50,22 +50,23 @@
 }
 
 /* Ikony MUI */
-.personalDataList__actions svg {
+.personalDataList__icon svg {
     cursor: pointer;
     color: var(--primary);
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.personalDataList__actions svg:hover {
+.personalDataList__icon svg:hover {
     color: var(--primary-hover);
     transform: scale(1.15);
 }
 
 /* Delete – delikatne ostrzeżenie */
-.personalDataList__actions svg:last-child {
-    color: var(--error);
+.personalDataList__icon--error svg {
+    color: var(--error) ;
 }
 
-.personalDataList__actions svg:last-child:hover {
+.personalDataList__icon--error svg:hover {
     color: var(--error-hover);
 }
+

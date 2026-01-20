@@ -65,7 +65,7 @@ export const savePersonalData = async (formData) => {
     const data = await response.json();
 
     if (!response.ok) {
-      if (res.status === 409) {
+      if (response.status === 409) {
         throw new Error(result.message);
       }
       throw new Error("Błąd zapisu danych personalnych");
@@ -78,9 +78,11 @@ export const savePersonalData = async (formData) => {
 };
 
 export const getPersonalData = async () => {
+  const token = localStorage.getItem("token");
   const response = await fetch(`${API_URL}/personal-data`, {
     method: "GET",
     headers: {
+      "Content-Type": "application/json",
       Authorization: token ? `Bearer ${token}` : "",
     },
   });
@@ -89,7 +91,7 @@ export const getPersonalData = async () => {
     throw new Error(data.message || "Błąd odczytu danych");
   }
 
-  return data.data; // 👈 TYLKO dane
+  return data.data;
 };
 
 export const deletePersonalData = async (personalId) => {

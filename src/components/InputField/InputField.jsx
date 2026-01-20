@@ -1,5 +1,6 @@
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
+
 function InputField({
   name,
   value,
@@ -9,6 +10,7 @@ function InputField({
   placeholder,
   error,
   type = "text",
+  noBorder = false,
   style,
   ...rest
 }) {
@@ -18,7 +20,7 @@ function InputField({
       value={value}
       onChange={onChange}
       label={label}
-      placeholder={placeholder}
+      placeholder={placeholder || label}
       error={!!error}
       helperText={error || " "}
       type={type}
@@ -32,21 +34,20 @@ function InputField({
       variant="outlined"
       fullWidth
       sx={{
-         "& .MuiOutlinedInput-root": {
-          backgroundColor: "var(--input-bg)", // Domyślne jasnofioletowe tło
+        "& .MuiOutlinedInput-root": {
+          backgroundColor: noBorder ? "transparent" : "var(--input-bg)",
           transition: "all 0.2s ease-in-out",
-
           "& fieldset": {
-            borderColor: "var(--border-light)",
+            borderColor: noBorder ? "transparent" : "var(--border-light)",
           },
           "&:hover fieldset": {
-            borderColor: "var(--primary)",
+            borderColor: noBorder ? "transparent" : "var(--primary)",
           },
           "&.Mui-focused": {
-            backgroundColor: "var(--white)", // Zmiana tła na białe po kliknięciu
+            backgroundColor: noBorder ? "transparent" : "var(--white)",
           },
           "&.Mui-focused fieldset": {
-            borderColor: "var(--primary)",
+            borderColor: noBorder ? "transparent" : "var(--primary)",
           },
         },
         "& .MuiInputLabel-root.Mui-focused": {
@@ -55,10 +56,31 @@ function InputField({
         "& .MuiInputAdornment-root svg": {
           color: "var(--primary)",
         },
+        "& .MuiInputLabel-root": {
+          zIndex: 1, // 👈 Nad divem
+          backgroundColor: "var(--white)", // 👈 Tło żeby zakrywał border
+          padding: "0 4px",
+          "&.Mui-focused": {
+            color: "var(--primary)",
+            zIndex: 1,
+          },
+        },
+        "& .MuiInputAdornment-root svg": {
+          color: "var(--primary)",
+        },
+        "& .MuiFormHelperText-root": {
+          position: "absolute",
+          bottom: "-23px",
+          left: "14px",
+          whiteSpace: "nowrap",
+          minHeight: "20px",
+          margin: "4px 0 0 0",
+        },
         ...style,
       }}
       {...rest}
     />
   );
 }
+
 export default InputField;

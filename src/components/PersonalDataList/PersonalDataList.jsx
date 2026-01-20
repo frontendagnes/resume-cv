@@ -13,8 +13,10 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import { fetchPersonalData } from "../../api/fetchFunctions";
 import PersonalDataEditModal from "../PersonalDataEditModal/PersonalDataEditModal";
+//components
+import Tooltip from "../Tooltip/Tooltip";
 function PersonalDataList() {
-    const [editItem, setEditItem] = useState(null);
+  const [editItem, setEditItem] = useState(null);
   const [{ personalData }, dispatch] = useStateValue();
 
   const handleConfirmDelete = (personaId) => {
@@ -52,8 +54,16 @@ function PersonalDataList() {
               {item.city}
             </div>
             <div className="personalDataList__actions">
-              <EditIcon onClick={() => setEditItem(item)} />
-              <DeleteIcon onClick={() => handleConfirmDelete(item.id)} />
+              <Tooltip text="Edytuj dane">
+                <div className="personalDataList__icon">
+                  <EditIcon onClick={() => setEditItem(item)} />
+                </div>
+              </Tooltip>
+              <Tooltip text="Usuń dane">
+                <div className="personalDataList__icon personalDataList__icon--error">
+                  <DeleteIcon onClick={() => handleConfirmDelete(item.id)} />
+                </div>
+              </Tooltip>
             </div>
           </li>
         ))}

@@ -1,32 +1,55 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import useForm from "../../hooks/useForm";
 import "../../styles/modalStyles.css";
 import "./ResumeAddModal.css";
+import { useClickAway } from "react-use";
+import { validatePersonalData } from "../PersonalData/validationPerson";
 // icons
 import CloseIcon from "@mui/icons-material/Close";
 //components
+
 import ButtonApp from "../ButtonApp/ButtonApp";
+import AntySpam from "../AntySpam/AntySpam";
+import ValidationErrorMessage from "../ValidationError/ValidationErrorMessage";
 //steps
 import Step1 from "../AddResumeSteps/Step1";
 import Step2 from "../AddResumeSteps/Step2";
 import Step3 from "../AddResumeSteps/Step3";
+import Step4 from "../AddResumeSteps/Step4";
+
 const initialState = {
   firstName: "",
   lastName: "",
+  email: "",
+  phone: "",
+  city: "",
+  genericSkill: "",
 };
 function ResumeAddModal({ closeModal }) {
   const [step, setStep] = useState(0);
   const [selectedImage, setSelectedImage] = useState(null);
+  const [skillsAll, setSkillsAll] = useState([]);
   // { id, imagePath }
 
   const {
     formData,
     errors,
     handleChange,
+    testValue,
+    setTestValue,
+    isViewTips,
+    setIsViewTips,
+    handleChangeTip,
     validateForm,
     setFormData,
     setServerMessage,
-  } = useForm(initialState, null);
+    setFormDataWithValidation,
+  } = useForm(initialState, validatePersonalData);
+
+  const closeRef = useRef(null);
+  useClickAway(closeRef, () => {
+    setIsViewTips(false);
+  });
 
   const handleSelectImage = (image) => {
     setSelectedImage(image);
@@ -42,12 +65,41 @@ function ResumeAddModal({ closeModal }) {
         />
       ),
     },
-    { id: 2, component: <Step2 /> },
-    { id: 3, component: <Step3 /> },
+    {
+      id: 2,
+      component: (
+        <Step2
+          formData={formData}
+          handleChange={handleChangeTip}
+          errors={errors}
+          isViewTips={isViewTips}
+          onFormDataWithValidation={setFormDataWithValidation}
+          onIsViewTips={setIsViewTips}
+        />
+      ),
+    },
+    {
+      id: 3,
+      component: (
+        <Step3
+          skills={skillsAll}
+          onSkills={setSkillsAll}
+          formData={formData}
+          onFormData={setFormData}
+          handleChange={handleChange}
+          errors={errors}
+        />
+      ),
+    },
+    {
+      id: 4,
+      component: <Step4 />,
+    },
   ];
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log("Submited... CvsModal");
+    console.log("formData:", formData, selectedImage, skillsAll);
   };
   const next = () => {
     // Jeśli to ostatni element (length - 1), wróć do 0, w przeciwnym razie +1
@@ -71,13 +123,17 @@ function ResumeAddModal({ closeModal }) {
     return steps[step]?.component || null;
   };
 
+  const canGoNextStep2 = Object.values(formData).every(
+    (value) => value?.toString().trim() !== ""
+  );
   const canGoNext = {
     // 0: !!selectedImage,
     0: true,
+    // 1: canGoNextStep2,
     1: true,
     2: true,
   };
-  console.log("Wybrane zdjęcie:", selectedImage);
+
   return (
     <div className="modal__backdrop ">
       <div className="modal resumeAddModal">
@@ -94,7 +150,7 @@ function ResumeAddModal({ closeModal }) {
             />
           ))}
         </div>
-        <form className="modal__form" onSubmit={handleSubmit}>
+        <form className="modal__form" onSubmit={handleSubmit} ref={closeRef}>
           {viewStep()}
           <div className="modal__actions">
             {step > 0 && (
@@ -128,6 +184,7 @@ function ResumeAddModal({ closeModal }) {
               <ButtonApp type="submit" text="Zapisz dane" />
             )}
           </div>
+          <AntySpam test={testValue} setTest={setTestValue} />
         </form>
       </div>
     </div>

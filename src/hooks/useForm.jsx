@@ -10,7 +10,7 @@ const useForm = (initialValues, validateFunction) => {
   const [formData, setFormData] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
-
+  const [isViewTips, setIsViewTips] = useState(false);
   // Anty-spam logic
   const { testValue, setTestValue, antySpamError, validateAntySpam } =
     useAntySpam();
@@ -40,7 +40,27 @@ const useForm = (initialValues, validateFunction) => {
       };
     });
   };
+  const handleChangeTip = (e) => {
+    const { name, value } = e.target;
+    const newValue = e.target.value;
+    // Aktualizacja danych formularza
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (newValue.trim() !== "" && (name === "firstName" || name === "lastName") ) {
+      setIsViewTips(true);
+    } else {
+      setIsViewTips(false);
+    }
+    // Aktualizacja błędów w locie (tylko dla danego pola)
+    setErrors((prev) => {
+      // Walidacja całego formularza z aktualną wartością
+      const newErrors = validateFunction({ ...formData, [name]: value });
 
+      return {
+        ...prev,
+        [name]: newErrors?.[name] || "",
+      };
+    });
+  };
   // 2. Obsługa Błędów Serwera
   const setServerMessage = (msg) => {
     setMessage(msg);
@@ -63,7 +83,13 @@ const useForm = (initialValues, validateFunction) => {
     setErrors({}); // Wyczyść błędy, jeśli walidacja pomyślna
     return true;
   };
+  const setFormDataWithValidation = (newData) => {
+    setFormData(newData);
 
+    // Waliduj WSZYSTKIE pola z nowych danych
+    const newErrors = validateFunction(newData);
+    setErrors(newErrors || {});
+  };
   // Zwrócenie stanu i funkcji potrzebnych komponentowi
   return {
     formData,
@@ -75,6 +101,10 @@ const useForm = (initialValues, validateFunction) => {
     handleChange,
     validateForm,
     resetForm,
+    isViewTips,
+    setIsViewTips,
+    handleChangeTip,
+    setFormDataWithValidation,
     // Anty-spam
     testValue,
     setTestValue,
