@@ -118,11 +118,14 @@ function useImage() {
     }
     dispatch({ type: CLOSE_DIALOG });
   };
-
+const clearPreview = () =>{
+  setPreview("")
+}
   return {
     loadImages,
     images,
     preview,
+    clearPreview,
     setPreview,
     uploadLoading, // Loading dla uploadu
     listLoading, // Loading dla listy

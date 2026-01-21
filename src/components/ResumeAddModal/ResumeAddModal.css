@@ -1,7 +1,10 @@
 /* =========================
    PERSONAL DATA TIPS – WRAPPER
    ========================= */
-
+.resumeAddModal{
+    max-width: 80%;
+    max-height: 80%;
+}
 .personal-data-tips-wrapper {
     position: relative;
     margin-top: 10px;

@@ -65,9 +65,6 @@ function InputField({
             zIndex: 1,
           },
         },
-        "& .MuiInputAdornment-root svg": {
-          color: "var(--primary)",
-        },
         "& .MuiFormHelperText-root": {
           position: "absolute",
           bottom: "-23px",

@@ -32,4 +32,8 @@
     width: 32px;
     height: 32px;
     cursor: pointer;
+    transition: background 0.5s;
+}
+.compact-confirm:hover{
+    background: var(--primary-hover);
 }

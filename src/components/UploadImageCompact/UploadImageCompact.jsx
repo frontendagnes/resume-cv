@@ -1,10 +1,12 @@
 import "./UploadImageCompact.css";
 import useImage from "../../hooks/useImage";
-//componenta
+//mui
 import CheckIcon from "@mui/icons-material/Check";
-
+import CloseIcon from "@mui/icons-material/Close";
+import { IconButton } from "@mui/material";
 function UploadImageCompact({ onUploaded }) {
-  const { handleImageChange, handleSubmit, preview, loading } = useImage();
+  const { handleImageChange, handleSubmit, preview, clearPreview, loading } =
+    useImage();
 
   const submitAndSelect = async (e) => {
     const image = await handleSubmit(e); // zwróć id + path
@@ -31,7 +33,7 @@ function UploadImageCompact({ onUploaded }) {
       )}
 
       {preview && (
-
+        <>
           <button
             type="button"
             onClick={submitAndSelect}
@@ -40,7 +42,21 @@ function UploadImageCompact({ onUploaded }) {
           >
             <CheckIcon />
           </button>
+          <IconButton
+            type="button"
+            onClick={clearPreview}
+            disabled={loading}
+            sx={{
+              color: "var(--error)",
+              "&:hover": {
+                backgroundColor: "var(--error-bg)",
+              },
 
+            }}
+          >
+            <CloseIcon />
+          </IconButton>
+        </>
       )}
     </div>
   );

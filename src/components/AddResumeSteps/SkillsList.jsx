@@ -34,7 +34,7 @@ function SkillsList({ skills, onSkills }) {
   return (
     <ul className="step__list">
       <AnimatePresence mode="popLayout">
-        {skills.map((item, index) => (
+        {skills?.map((item, index) => (
           <motion.li
             key={`${item}-${index}`}
             className="step__item"
