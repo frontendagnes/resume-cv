@@ -24,7 +24,7 @@ const useForm = (initialValues, validateFunction) => {
   }, [initialValues]); // initialValues jako zależność
   // 1. Obsługa Zmian w Polach
   const handleChange = (e) => {
-    const { name, value } = e.target;
+     const { name, value } = e.target;
 
     // Aktualizacja danych formularza
     setFormData((prev) => ({ ...prev, [name]: value }));

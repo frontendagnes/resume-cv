@@ -85,7 +85,7 @@ function PersonalDataTipsList({ formData, onFormData, onIsViewTips }) {
               key={item.id}
               layout
 
-              onClick={() => handleClick(item, index)}
+              onClick={() => {handleClick(item, index)}}
               className={`personalDataTipsList__item ${
                 selectedIndex === index
                   ? "personalDataTipsList__item--active"

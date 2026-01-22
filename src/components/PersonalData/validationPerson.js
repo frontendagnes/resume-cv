@@ -72,5 +72,6 @@ export const validatePersonalData = (formData) => {
     errors.genericSkill = "Wpisz umiejętność";
   }
 
-  return Object.keys(errors).length ? errors : null;
+  // return Object.keys(errors).length ? errors : null;
+  return errors
 };

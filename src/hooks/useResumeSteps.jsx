@@ -7,8 +7,8 @@ import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
 import Step1 from "../components/AddResumeSteps/Step1";
 import Step2 from "../components/AddResumeSteps/Step2";
 import Step3 from "../components/AddResumeSteps/Step3";
-import Step4 from "../components/AddResumeSteps/Step4";
 import StepGenericEntry from "../components/AddResumeSteps/StepGenericEntry";
+
 export const useResumeSteps = (props) => {
   const {
     formData,

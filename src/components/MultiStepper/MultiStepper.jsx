@@ -4,7 +4,6 @@ import Step from "@mui/material/Step";
 import StepLabel from "@mui/material/StepLabel";
 
 function MultiStepper({ steps, oneStep, onOneStep, canGoNext }) {
-
   const handleStepClick = (targetIndex) => {
     // 1. Pozwól wrócić do poprzednich kroków bez walidacji
     if (targetIndex < oneStep) {

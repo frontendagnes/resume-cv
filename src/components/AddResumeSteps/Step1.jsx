@@ -17,7 +17,7 @@ function Step1({ onSelectedImage, formData }) {
   const clearSelection = () => {
     onSelectedImage({
       ...formData,
-      selectedImage: {}, // Resetujemy do pustego obiektu
+      selectedImage: {}, 
     });
   };
   return (
@@ -51,7 +51,6 @@ function Step1({ onSelectedImage, formData }) {
       <GalleryList
         isSelect
         images={images}
-        // selectImage={onSelectedImage}
         selectImage={handleImagePick}
         handleDelete={handleDelete}
         selectedImageId={formData.selectedImage?.id}
