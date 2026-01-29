@@ -1,12 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import useForm from "../../hooks/useForm";
 import "../../styles/modalStyles.css";
 import "./ResumeAddModal.css";
-// import { getResumeSteps } from "../ResumeAddModal/getResumeSteps";
-import {
-  RESUME_STEPS,
-  // canLeaveStep,
-} from "./resumeSteps.config";
+import { ALERT_ERROR } from "../../state/actionTypes.js";
+import { useStateValue } from "../../state/StateProvider.jsx";
+
+import { saveCV, getFullCV } from "../../api/cvFunction.js";
+import { RESUME_STEPS } from "./resumeSteps.config.jsx";
+import { validateWizardSteps } from "./resumeAddModal.utils.jsx";
 import { validatePersonalData } from "../PersonalData/validationPerson";
 // mui
 import CloseIcon from "@mui/icons-material/Close";
@@ -17,54 +18,123 @@ import ValidationErrorMessage from "../ValidationError/ValidationErrorMessage";
 import MultiStepper from "../MultiStepper/MultiStepper";
 import StepRenderer from "./StepRenderer.jsx";
 import StepActions from "./StepActions.jsx";
+
 const initialState = {
+  title: "",
+  targetPosition: "",
   firstName: "",
   lastName: "",
   email: "",
   phone: "",
   city: "",
   skillsAll: [],
-  education: [], // Tablica obiektów { school, period, skills: [] }
-  experience: [], // Tablica obiektów { company, position, period, skills: [] }
+  education: [],
+  experience: [],
   courses: [],
   selectedImage: {},
 };
 
-function ResumeAddModal({ closeModal }) {
+function ResumeAddModal({ closeModal, cvId = null }) {
+  const [, dispatch] = useStateValue();
+  const isEditMode = cvId !== null;
   const [step, setStep] = useState(0);
-
+  const [stepsErrors, setStepsErrors] = useState({});
+  const [loading, setLoading] = useState(false);
   const formHelper = useForm(initialState, validatePersonalData);
-  const { formData, errors, testValue, setTestValue, antySpamError, message } =
-    formHelper;
+  const {
+    formData,
+    setFormData,
+    testValue,
+    setTestValue,
+    antySpamError,
+    message,
+    setServerMessage,
+    setErrors,
+  } = formHelper;
+
+  const fetchCVData = useCallback(async () => {
+    if (!cvId) return;
+
+    try {
+      setLoading(true);
+      const response = await getFullCV(cvId);
+      setFormData(response);
+    } catch (error) {
+      dispatch({ type: ALERT_ERROR, item: error.message });
+    } finally {
+      setLoading(false);
+    }
+  }, [cvId, setFormData, dispatch]);
+
+  useEffect(() => {
+    if (isEditMode) {
+      fetchCVData();
+    }
+  }, [isEditMode, cvId, fetchCVData]);
 
   const steps = RESUME_STEPS;
   const currentStep = steps[step];
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submited... CvsModal");
-    console.log("formData:", formData);
+    const allStepsErrors = {};
+    steps.forEach((stepItem) => {
+      if (stepItem.validate) {
+        const stepErr = stepItem.validate(formData);
+        if (stepErr && Object.keys(stepErr).length > 0) {
+          allStepsErrors[stepItem.key] = stepErr; // ✅ do nowego obiektu
+        }
+      }
+    });
+
+    // ✅ Ustawia błędy dla steppera
+    setStepsErrors(allStepsErrors);
+    const result = validateWizardSteps(steps, formData);
+
+    if (!result.isValid) {
+      setStep(result.stepIndex);
+      setErrors(result.errors);
+      setStepsErrors({ [steps[result.stepIndex].key]: result.errors });
+      setServerMessage(
+        `Uzupełnij wymagane pola w sekcji: ${steps[result.stepIndex].label}`,
+      );
+      return;
+    }
+    setStepsErrors({});
+    try {
+      console.log("Submited... CvsModal");
+      console.log("formData:", formData);
+      const payload = isEditMode ? { ...formData, id: cvId } : formData;
+
+      await saveCV(payload);
+      closeModal();
+    } catch (error) {
+      console.error("SubmitResume >>>", error);
+      setServerMessage(error.message);
+    }
   };
 
-  const next = () => setStep((s) => Math.min(s + 1, steps.length - 1));
+  const next = () => {
+    setStep((s) => Math.min(s + 1, steps.length - 1));
+    setStepsErrors((prev) => ({ ...prev, [currentStep.key]: {} }));
+  };
   const prev = () => setStep((s) => Math.max(s - 1, 0));
 
-  const canGoNextStep2 = Object.values(formData).every(
-    (value) => value?.toString().trim() !== "",
-  );
-  const canGoNext = {
-    0: true, // Krok 1: Zdjęcie (opcjonalne)
-    1: canGoNextStep2,
-    2: true, // Krok 3: Umiejętności (opcjonalne)
-    3: true, // Krok 4: Edukacja (opcjonalna)
-    4: true, // Krok 5: Doświadczenie (opcjonalne)
-  };
+  const canGoNext = steps.reduce((acc, stepConfig, index) => {
+    acc[index] = stepConfig.canProceed(formData);
+    return acc;
+  }, {});
+
+  if (loading) return <div className="loader">Ładowanie danych...</div>;
 
   return (
     <div className="modal__backdrop">
       <div className="modal resumeAddModal">
         <header className="modal__header">
-          <h3>Dodawanie nowego dokumentu</h3>
+          {/* <h3>Dodawanie nowego dokumentu</h3> */}
+          <h3>
+            {isEditMode ? "Edycja dokumentu" : "Dodawanie nowego dokumentu"}
+          </h3>
           <CloseIcon onClick={closeModal} />
         </header>
 
@@ -73,10 +143,10 @@ function ResumeAddModal({ closeModal }) {
           oneStep={step}
           onOneStep={setStep}
           canGoNext={canGoNext}
+          stepsErrors={stepsErrors}
         />
-
         <form className="modal__form" onSubmit={handleSubmit}>
-          <StepRenderer stepKey={currentStep.key} formHelper={formHelper} />
+          <StepRenderer stepConfig={currentStep} formHelper={formHelper} />
 
           <StepActions
             step={step}
@@ -84,6 +154,7 @@ function ResumeAddModal({ closeModal }) {
             onPrev={prev}
             onNext={next}
             canNext={canGoNext}
+            isEdit={isEditMode}
           />
 
           <AntySpam test={testValue} setTest={setTestValue} />
@@ -96,123 +167,3 @@ function ResumeAddModal({ closeModal }) {
   );
 }
 export default ResumeAddModal;
-// import { useState } from "react";
-// import useForm from "../../hooks/useForm";
-// import "../../styles/modalStyles.css";
-// import "./ResumeAddModal.css";
-// import { getResumeSteps } from "../ResumeAddModal/getResumeSteps";
-// import { validatePersonalData } from "../PersonalData/validationPerson";
-// // mui
-// import CloseIcon from "@mui/icons-material/Close";
-
-// //components
-// import ButtonApp from "../ButtonApp/ButtonApp";
-// import AntySpam from "../AntySpam/AntySpam";
-// import ValidationErrorMessage from "../ValidationError/ValidationErrorMessage";
-// import MultiStepper from "../MultiStepper/MultiStepper";
-
-// const initialState = {
-//   firstName: "",
-//   lastName: "",
-//   email: "",
-//   phone: "",
-//   city: "",
-//   skillsAll: [],
-//   education: [], // Tablica obiektów { school, period, skills: [] }
-//   experience: [], // Tablica obiektów { company, position, period, skills: [] }
-//   courses: [],
-//   selectedImage: {},
-// };
-// function ResumeAddModal({ closeModal }) {
-//   const [step, setStep] = useState(0);
-
-//   const formHelper = useForm(initialState, validatePersonalData);
-//   const {
-//     formData,
-//     testValue,
-//     setTestValue,
-//     antySpamError,
-//     message,
-//   } = formHelper;
-
-//   // Wywołujemy hooka przekazując wszystko, czego potrzebują sub-komponenty
-//   const steps = getResumeSteps({ ...formHelper });
-
-//   const handleSubmit = (e) => {
-//     e.preventDefault();
-//     console.log("Submited... CvsModal");
-//     console.log("formData:", formData);
-//   };
-
-//   const next = () =>
-//     setStep((prev) => (prev < steps.length - 1 ? prev + 1 : 0));
-//   const prev = () =>
-//     setStep((prev) => (prev > 0 ? prev - 1 : steps.length - 1));
-
-//   const canGoNextStep2 = Object.values(formData).every(
-//     (value) => value?.toString().trim() !== "",
-//   );
-// const canGoNext = {
-//   0: true,
-//   1: canGoNextStep2,
-//   2: true,
-//   3: true,
-//   4: true,
-// };
-
-//   return (
-//     <div className="modal__backdrop">
-//       <div className="modal resumeAddModal">
-//         <header className="modal__header">
-//           <h3>Dodawanie nowego dokumentu</h3>
-//           <CloseIcon onClick={closeModal} />
-//         </header>
-
-//         <MultiStepper
-//           steps={steps}
-//           oneStep={step}
-//           onOneStep={setStep}
-//           canGoNext={canGoNext}
-//         />
-
-//         <form className="modal__form" onSubmit={handleSubmit}>
-//           {steps[step].component}
-
-//           <div className="modal__actions">
-//             {step > 0 && (
-//               <ButtonApp
-//                 type="button"
-//                 onClick={prev}
-//                 text="Wstecz"
-//                 style={{
-//                   backgroundColor: "var(--border-light)",
-//                   color: "var(--text-muted)",
-//                   border: "1px solid var(--border-light)",
-//                   boxShadow: "none",
-//                   "&:hover": {
-//                     backgroundColor: "var(--input-bg)",
-//                     transform: "translateY(-2px)",
-//                     filter: "brightness(0.9)",
-//                   },
-//                 }}
-//               />
-//             )}
-//             {step < steps.length - 1 ? (
-//               <ButtonApp
-//                 onClick={next}
-//                 text="Następny"
-//                 disabled={!canGoNext[step]}
-//               />
-//             ) : (
-//               <ButtonApp type="submit" text="Zapisz dane" />
-//             )}
-//           </div>
-//           <AntySpam test={testValue} setTest={setTestValue} />
-//         </form>
-//         <div className="resume-error-message">{message}</div>
-//         {antySpamError && <ValidationErrorMessage text={antySpamError} />}
-//       </div>
-//     </div>
-//   );
-// }
-// export default ResumeAddModal;

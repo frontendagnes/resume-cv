@@ -7,7 +7,7 @@ import {
   ALERT_SUCCESS,
 } from "../../state/actionTypes";
 import { useStateValue } from "../../state/StateProvider";
-import { deletePersonalData } from "../../api/cvFunction";
+import { deletePersonalData } from "../../api/personalFunctions";
 //mui
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -23,7 +23,7 @@ function PersonalDataList() {
     dispatch({
       type: DELETE_DIALOG,
       title: "Danych Personalnych",
-      item: "dane",
+      item: "dane wraz z powiązanymi CV",
       actions: () => handleDelete(personaId),
     });
   };

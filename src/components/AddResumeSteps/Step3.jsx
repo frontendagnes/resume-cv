@@ -20,13 +20,18 @@ function Step3({ formData, onFormData }) {
       dispatch({ type: ALERT_ERROR, item: "Nie wpisałeś umiejętności" });
       return;
     }
-    onFormData({
-      ...formData,
-      skillsAll: [...formData.skillsAll, genericSkill.trim()],
+    onFormData((prev) => {
+      // Zabezpieczenie: jeśli skillsAll z jakiegoś powodu nie istnieje, zrób pustą tablicę
+      const currentSkills = Array.isArray(prev.skillsAll) ? prev.skillsAll : [];
+
+      return {
+        ...prev,
+        skillsAll: [...currentSkills, genericSkill.trim()],
+      };
     });
+
     setGenericSkill("");
   };
-
   return (
     <div className="step3">
       <div className="step3__input">
@@ -46,10 +51,10 @@ function Step3({ formData, onFormData }) {
       <SkillsList
         skills={formData.skillsAll}
         onSkills={(newSkillsArray) =>
-          onFormData({
-            ...formData,
+          onFormData((prev) => ({
+            ...prev,
             skillsAll: newSkillsArray,
-          })
+          }))
         }
       />
     </div>

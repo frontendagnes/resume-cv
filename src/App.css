@@ -1,10 +1,12 @@
 #root {
   font-family: tahoma,  sans-serif;
   font-size: 14px;
-  max-width: 1280px;
+  /* max-width: 1280px; */
   height: 100%;
 }
-
+body{
+  margin: 0 auto;
+}
 .app {
   height: 100%;
 

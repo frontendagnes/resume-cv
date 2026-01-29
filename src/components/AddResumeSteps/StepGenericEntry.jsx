@@ -13,7 +13,6 @@ import ButtonApp from "../ButtonApp/ButtonApp";
 import SkillsList from "../AddResumeSteps/SkillsList";
 import GenericEntryList from "./GenericEntryList";
 
-
 function StepGenericEntry({ title, onAdd, entries, labelPlaceholder, icon }) {
   // Dostosowujemy stan do pól z bazy SQL
   const [entry, setEntry] = useState({
@@ -31,11 +30,12 @@ function StepGenericEntry({ title, onAdd, entries, labelPlaceholder, icon }) {
       setTempSkill("");
     }
   };
-
   const saveFullEntry = () => {
     if (entry.title.trim()) {
-      onAdd([...entries, entry]);
-      // Resetowanie do początkowego stanu
+      // Dodajemy zabezpieczenie: jeśli entries jest undefined, użyj pustej tablicy
+      const currentEntries = Array.isArray(entries) ? entries : [];
+      onAdd([...currentEntries, entry]);
+
       setEntry({
         title: "",
         startDate: "",

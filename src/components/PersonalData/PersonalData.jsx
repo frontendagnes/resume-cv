@@ -2,7 +2,7 @@ import "./PersonalData.css";
 import { useStateValue } from "../../state/StateProvider";
 import useForm from "../../hooks/useForm";
 import { validatePersonalData } from "./validationPerson";
-import { savePersonalData } from "../../api/cvFunction";
+import { savePersonalData } from "../../api/personalFunctions";
 
 //components
 import ButtonApp from "../ButtonApp/ButtonApp";

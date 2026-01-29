@@ -2,8 +2,7 @@ import ButtonApp from "../ButtonApp/ButtonApp";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import SaveIcon from "@mui/icons-material/Save";
-function StepActions({ step, stepsLength, onPrev, onNext, canNext }) {
-
+function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
   const handlePrev = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -21,7 +20,6 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext }) {
         <ButtonApp
           startIcon={<ArrowBackIosNewIcon />}
           type="button"
-          // onClick={onPrev}
           onClick={handlePrev}
           text="Wstecz"
           style={{
@@ -42,13 +40,16 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext }) {
         <ButtonApp
           endIcon={<NavigateNextIcon />}
           type="button"
-          // onClick={onNext}
           onClick={handleNext}
           disabled={!canNext[step]}
           text="Następny"
         />
       ) : (
-        <ButtonApp startIcon={<SaveIcon />} type="submit" text="Zapisz dane" />
+        <ButtonApp
+          startIcon={<SaveIcon />}
+          type="submit"
+          text={isEdit ? "Edytuj" : "Zapisz dane"}
+        />
       )}
     </div>
   );

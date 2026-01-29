@@ -1,34 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { skillItemVariants } from "./animationVariants";
 //mui
 import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";
-
-const skillItemVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.8,
-    y: 10,
-  },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: {
-      type: "spring",
-      stiffness: 500,
-      damping: 30,
-      mass: 1,
-    },
-  },
-  exit: {
-    opacity: 0,
-    scale: 0.5,
-    x: 20,
-    transition: {
-      duration: 0.2,
-    },
-  },
-};
 
 function SkillsList({ skills, onSkills }) {
   return (

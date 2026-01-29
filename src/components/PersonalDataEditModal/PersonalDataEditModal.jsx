@@ -5,7 +5,7 @@ import "../../styles/modalStyles.css";
 import { ALERT_SUCCESS } from "../../state/actionTypes";
 import useForm from "../../hooks/useForm";
 import { validatePersonalData } from "../PersonalData/validationPerson";
-import { updatePersonalData } from "../../api/cvFunction";
+import { updatePersonalData } from "../../api/personalFunctions";
 import { fetchPersonalData } from "../../api/fetchFunctions";
 import { useStateValue } from "../../state/StateProvider";
 // icons
