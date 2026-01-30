@@ -75,6 +75,9 @@
     border-left: 1px solid #eee;
 
 }
+.content-col h3{
+    margin-left: -70px;
+}
 .content-wrap{
     display: flex;
     justify-content: space-between;

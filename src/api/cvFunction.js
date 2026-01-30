@@ -1,22 +1,5 @@
 import { getHeaders, API_URL } from "./helpers";
 
-// // 1. Pobierz ustawienia użytkownika (do autouzupełniania formularza)
-// export const fetchUserSettings = async () => {
-//   const res = await fetch(`${API_URL}/settings`, { headers: getHeaders() });
-//   return await res.json();
-// };
-
-// // 2. Pobierz listę wszystkich CV (Dashboard)
-// export const fetchMyCvs = async () => {
-//   const res = await fetch(`${API_URL}/`, { headers: getHeaders() });
-//   return await res.json();
-// };
-
-// // 3. Pobierz jedno CV do edycji
-// export const fetchFullCv = async (id) => {
-//   const res = await fetch(`${API_URL}/${id}`, { headers: getHeaders() });
-//   return await res.json();
-// };
 // POBIERZ CV
 export const getCVS = async () => {
   try {
@@ -38,10 +21,14 @@ export const getCVS = async () => {
 };
 // ZAPISZ CV
 export const saveCV = async (cvData) => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${API_URL}/save-cv`, {
       method: "POST",
-      headers: getHeaders(), // Zakładam, że zwraca też "Content-Type": "application/json"
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      }, // Zakładam, że zwraca też "Content-Type": "application/json"
       body: JSON.stringify(cvData),
     });
 

@@ -31,8 +31,35 @@ const initialState = {
   clause: DEFAULT_CLAUSE,
   skillsAll: [],
   education: [],
+  //pomocniczo nie zapisujemy do bazy
+  educationDraft: {
+    title: "",
+    degree: "",
+    startDate: "",
+    endDate: "",
+    description: "",
+    skills: [],
+  },
   experience: [],
+  //pomocniczo nie zapisujemy do bazy
+  experienceDraft: {
+    title: "",
+    position: "",
+    startDate: "",
+    endDate: "",
+    description: "",
+    skills: [],
+  },
   courses: [],
+  //pomocniczo nie zapisujemy do bazy
+  coursesDraft: {
+    title: "",
+    provider: "",
+    startDate: "",
+    endDate: "",
+    description: "",
+    skills: [],
+  },
   selectedImage: {},
 };
 

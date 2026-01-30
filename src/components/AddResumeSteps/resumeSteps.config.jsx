@@ -67,69 +67,6 @@ export const RESUME_STEPS = [
     canProceed: () => true,
     validate: null,
   },
-  // {
-  //   id: 4,
-  //   key: "education",
-  //   label: "Edukacja",
-  //   component: StepGenericEntry,
-  //   getProps: (formHelper) => ({
-  //     title: "Edukacja",
-  //     labelPlaceholder: "Nazwa szkoły / uczelni",
-  //     secondaryLabelPlaceholder: "Kierunek",
-  //     icon: <SchoolIcon />,
-  //     entries: formHelper.formData.education,
-  //     onAdd: (newData) => {
-  //       formHelper.setFormData((prev) => ({
-  //         ...prev,
-  //         education: newData,
-  //       }));
-  //     },
-  //   }),
-  //   canProceed: () => true,
-  //   validate: null,
-  // },
-  // {
-  //   id: 5,
-  //   key: "experience",
-  //   label: "Doświadczenie",
-  //   component: StepGenericEntry,
-  //   getProps: (formHelper) => ({
-  //     title: "Doświadczenie",
-  //     labelPlaceholder: "Firma",
-  //     secondaryLabelPlaceholder: "Stanowisko",
-  //     icon: <HomeWorkIcon />,
-  //     entries: formHelper.formData.experience,
-  //     onAdd: (newData) => {
-  //       formHelper.setFormData((prev) => ({
-  //         ...prev,
-  //         experience: newData,
-  //       }));
-  //     },
-  //   }),
-  //   canProceed: () => true,
-  //   validate: null,
-  // },
-  // {
-  //   id: 6,
-  //   key: "courses",
-  //   label: "Kursy",
-  //   component: StepGenericEntry,
-  //   getProps: (formHelper) => ({
-  //     title: "Kursy",
-  //     labelPlaceholder: "Nazwa kursu",
-  //     secondaryLabelPlaceholder: "Firma w której odbywał się kurs",
-  //     icon: <PsychologyAltIcon />,
-  //     entries: formHelper.formData.courses,
-  //     onAdd: (newData) => {
-  //       formHelper.setFormData((prev) => ({
-  //         ...prev,
-  //         courses: newData,
-  //       }));
-  //     },
-  //   }),
-  //   canProceed: () => true,
-  //   validate: null,
-  // },
   {
     id: 4,
     key: "education",
@@ -142,10 +79,14 @@ export const RESUME_STEPS = [
       primaryFieldName: "title", // Mapuje na 'school' (w SQL) - na froncie trzymasz jako title
       secondaryFieldName: "degree", // Mapuje na 'degree'
       icon: <SchoolIcon />,
+      formData: formHelper.formData,
+      setFormData: formHelper.setFormData,
       entries: formHelper.formData.education,
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, education: newData })),
+      draftKey: "educationDraft",
     }),
+
     canProceed: () => true,
     validate: null,
   },
@@ -161,10 +102,14 @@ export const RESUME_STEPS = [
       primaryFieldName: "title", // Mapuje na 'company'
       secondaryFieldName: "position", // Mapuje na 'position'
       icon: <HomeWorkIcon />,
+      formData: formHelper.formData,
+      setFormData: formHelper.setFormData,
       entries: formHelper.formData.experience,
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, experience: newData })),
+      draftKey: "experienceDraft",
     }),
+
     canProceed: () => true,
     validate: null,
   },
@@ -180,9 +125,12 @@ export const RESUME_STEPS = [
       primaryFieldName: "title", // Mapuje na 'title'
       secondaryFieldName: "provider", // Mapuje na 'provider' (Twoja nowa kolumna!)
       icon: <PsychologyAltIcon />,
+      formData: formHelper.formData,
+      setFormData: formHelper.setFormData,
       entries: formHelper.formData.courses,
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, courses: newData })),
+      draftKey: "coursesDraft",
     }),
     canProceed: () => true,
     validate: null,
