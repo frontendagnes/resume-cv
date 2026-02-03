@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import "./Step.css";
 
 // mui icons
@@ -7,7 +7,6 @@ import AddIcon from "@mui/icons-material/Add";
 import DateRangeIcon from "@mui/icons-material/DateRange";
 import PsychologyIcon from "@mui/icons-material/Psychology";
 import BusinessCenterIcon from "@mui/icons-material/BusinessCenter";
-import PlaceIcon from "@mui/icons-material/Place";
 
 // components
 import InputField from "../InputField/InputField";
@@ -44,6 +43,7 @@ function StepGenericEntry({
 
   if (!draft) return null;
 
+  // onChange inouts
   const updateDraft = (patch) => {
     setFormData((prev) => ({
       ...prev,

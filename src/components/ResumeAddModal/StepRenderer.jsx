@@ -1,5 +1,5 @@
 // components/AddResumeSteps/StepRenderer.jsx
-import { animate, AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 
 const animateVariants = {
   initial: { opacity: 0, x: 20 },

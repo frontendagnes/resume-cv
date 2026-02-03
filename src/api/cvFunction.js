@@ -1,11 +1,15 @@
-import { getHeaders, API_URL } from "./helpers";
+const API_URL = import.meta.env.VITE_APP_BASE_URL + "/api";
 
 // POBIERZ CV
 export const getCVS = async () => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${API_URL}/cv-list`, {
       method: "GET",
-      headers: getHeaders(),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     const data = await response.json();
@@ -28,7 +32,7 @@ export const saveCV = async (cvData) => {
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${token}`,
-      }, // Zakładam, że zwraca też "Content-Type": "application/json"
+      },
       body: JSON.stringify(cvData),
     });
 
@@ -51,10 +55,14 @@ export const saveCV = async (cvData) => {
 
 // USUŃ CV
 export const deleteCv = async (id) => {
+  const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${API_URL}/${id}`, {
       method: "DELETE",
-      headers: getHeaders(),
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
     });
     if (!response.ok) {
       throw new Error(errorData.message || `Błąd serwera: ${response.message}`);
