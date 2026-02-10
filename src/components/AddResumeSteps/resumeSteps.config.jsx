@@ -82,7 +82,7 @@ export const RESUME_STEPS = [
       icon: <SchoolIcon />,
       formData: formHelper.formData,
       setFormData: formHelper.setFormData,
-      entries: formHelper.formData.education,
+      entries: formHelper.formData.education || [], // Zabezpieczenie przed undefined
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, education: newData })),
       draftKey: "educationDraft",
@@ -105,7 +105,7 @@ export const RESUME_STEPS = [
       icon: <HomeWorkIcon />,
       formData: formHelper.formData,
       setFormData: formHelper.setFormData,
-      entries: formHelper.formData.experience,
+      entries: formHelper.formData.experience || [], // Zabezpieczenie przed undefined
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, experience: newData })),
       draftKey: "experienceDraft",
@@ -128,7 +128,7 @@ export const RESUME_STEPS = [
       icon: <PsychologyAltIcon />,
       formData: formHelper.formData,
       setFormData: formHelper.setFormData,
-      entries: formHelper.formData.courses,
+      entries: formHelper.formData.courses || [], // Zabezpieczenie przed undefined
       onAdd: (newData) =>
         formHelper.setFormData((prev) => ({ ...prev, courses: newData })),
       draftKey: "coursesDraft",

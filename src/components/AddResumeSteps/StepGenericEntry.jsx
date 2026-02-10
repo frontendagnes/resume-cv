@@ -41,7 +41,15 @@ function StepGenericEntry({
 
   const draft = formData[draftKey];
 
-  if (!draft) return null;
+  // if (!draft) return null;
+  if (!draft) {
+    console.error(`Błąd: Brak klucza ${draftKey} w formData!`);
+    return (
+      <div className="step__error">
+        Błąd konfiguracji: Klucz "draftKey" nie istnieje.
+      </div>
+    );
+  }
 
   // onChange inouts
   const updateDraft = (patch) => {

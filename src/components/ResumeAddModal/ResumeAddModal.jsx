@@ -5,7 +5,7 @@ import "./ResumeAddModal.css";
 import { ALERT_ERROR } from "../../state/actionTypes.js";
 import { useStateValue } from "../../state/StateProvider.jsx";
 
-import { saveCV, getFullCV } from "../../api/cvFunction.js";
+import { saveCV, getFullCV } from "../../api/cvFunction.jsx";
 import { RESUME_STEPS } from "../AddResumeSteps/resumeSteps.config.jsx";
 import { validateWizardSteps } from "./resumeAddModal.utils.jsx";
 import { validatePersonalData } from "../PersonalData/validationPerson";
@@ -18,6 +18,7 @@ import ValidationErrorMessage from "../ValidationError/ValidationErrorMessage";
 import MultiStepper from "../MultiStepper/MultiStepper";
 import StepRenderer from "./StepRenderer.jsx";
 import StepActions from "./StepActions.jsx";
+import { interpolate } from "framer-motion";
 const DEFAULT_CLAUSE =
   "Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z ustawą z dnia 10 maja 2018 roku o ochronie danych osobowych (Dz. Ustaw z 2018, poz. 1000) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 z dnia 27 kwietnia 2016 r. w sprawie ochrony osób fizycznych w związku z przetwarzaniem danych osobowych i w sprawie swobodnego przepływu takich danych oraz uchylenia dyrektywy 95/46/WE (RODO)).";
 const initialState = {
@@ -81,13 +82,17 @@ function ResumeAddModal({ closeModal, cvId = null }) {
     setErrors,
   } = formHelper;
 
+  // console.log("Render ResumeAddModal >>>", formData);
   const fetchCVData = useCallback(async () => {
     if (!cvId) return;
 
     try {
       setLoading(true);
       const response = await getFullCV(cvId);
-      setFormData(response);
+      setFormData({
+        ...initialState,
+        ...response,
+      });
     } catch (error) {
       dispatch({ type: ALERT_ERROR, item: error.message });
     } finally {

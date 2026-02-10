@@ -1,10 +1,13 @@
 import "./ResumeCard.css";
+//mui
 import { IconButton } from "@mui/material";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+//componenrs
 import Tooltip from "../Tooltip/Tooltip";
-const ResumeCard = ({ cv, onPreview, onEdit, onDelete }) => {
+const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
   return (
     <div className="resumeCard">
       <div className="resumeCard__info">
@@ -50,6 +53,15 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete }) => {
             title="Edytuj"
           >
             <EditIcon />
+          </IconButton>
+        </Tooltip>
+        <Tooltip text="Kopiuj">
+          <IconButton
+            className="action-btn view"
+            onClick={onCopy}
+            title="Utwórz kopię"
+          >
+            <ContentCopyIcon />
           </IconButton>
         </Tooltip>
         <Tooltip text="Usuń">

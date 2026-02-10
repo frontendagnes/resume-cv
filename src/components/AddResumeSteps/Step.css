@@ -218,3 +218,11 @@ gap: 1.5rem;
     height: 150px;
     margin: 0 auto;
 }
+
+.step__error{
+    color: var(--error);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px dashed var(--error);
+    padding: 1rem;
+}

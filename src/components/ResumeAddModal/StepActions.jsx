@@ -3,6 +3,8 @@ import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import SaveIcon from "@mui/icons-material/Save";
 function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
+  const isLastStep = step === stepsLength - 1;
+
   const handlePrev = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -16,6 +18,7 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
   };
   return (
     <div className="modal__actions">
+      {/* WSTECZ */}
       {step > 0 && (
         <ButtonApp
           startIcon={<ArrowBackIosNewIcon />}
@@ -36,7 +39,8 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
         />
       )}
 
-      {step < stepsLength - 1 ? (
+      {/* NASTĘPNY – ZAWSZE jeśli nie ostatni */}
+      {!isLastStep && (
         <ButtonApp
           endIcon={<NavigateNextIcon />}
           type="button"
@@ -44,15 +48,23 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
           disabled={!canNext[step]}
           text="Następny"
         />
-      ) : (
+      )}
+
+      {/* SAVE – CREATE */}
+      {!isEdit && isLastStep && (
+        <ButtonApp startIcon={<SaveIcon />} type="submit" text="Zapisz dane" />
+      )}
+
+      {/* SAVE – EDIT (na KAŻDYM kroku) */}
+      {isEdit && (
         <ButtonApp
           startIcon={<SaveIcon />}
           type="submit"
-          text={isEdit ? "Edytuj" : "Zapisz dane"}
+          text="Edytuj"
+          style={{ backgroundColor: "var(--info)" }}
         />
       )}
     </div>
   );
 }
-
 export default StepActions;

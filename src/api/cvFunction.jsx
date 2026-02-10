@@ -97,3 +97,24 @@ export const getFullCV = async (id) => {
     throw error;
   }
 };
+
+export const copyCV = async (id) => {
+  const token = localStorage.getItem("token");
+  try {
+    const response = await fetch(`${API_URL}/duplicate/${id}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    });
+    if (!response.ok) {
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.message || `Błąd serwera: ${response.message}`);
+    }
+    return await response.json();
+  } catch (error) {
+    console.error("Błąd podczas kopiowania CV:", error.message);
+    throw error;
+  }
+};

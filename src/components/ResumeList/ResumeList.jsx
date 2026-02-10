@@ -7,7 +7,7 @@ import {
   CLOSE_DIALOG,
   ALERT_ERROR,
 } from "../../state/actionTypes";
-import { deleteCv, getCVS } from "../../api/cvFunction";
+import { deleteCv, getCVS, copyCV } from "../../api/cvFunction";
 import ResumeCard from "../ResumeCard/ResumeCard";
 import { useNavigate } from "react-router-dom";
 
@@ -57,7 +57,22 @@ const ResumeList = ({ onEdit, refreshTrigger }) => {
       });
     }
   };
-
+  const handleCopy = async (id) => {
+    try {
+      await copyCV(id);
+      dispatch({
+        type: ALERT_SUCCESS,
+        item: "CV zostało skopiowane poprawnie",
+      });
+      getResume();
+    } catch (error) {
+      console.error("Błąd podczas kopiowania CV:", error.message);
+      dispatch({
+        type: ALERT_ERROR,
+        item: error.message || "Wystąpił błąd podczas komunikacji z serwerem.",
+      });
+    }
+  };
   if (loading) return <p>Ładowanie CV...</p>;
 
   if (!cvs.length) return <p>Nie masz jeszcze żadnego CV</p>;
@@ -74,6 +89,7 @@ const ResumeList = ({ onEdit, refreshTrigger }) => {
             onPreview={() => navigate(`/preview/${cv.id}`)}
             onEdit={() => onEdit(cv.id)}
             onDelete={() => handleConfirmDelete(cv.id)}
+            onCopy={() => handleCopy(cv.id)}
           />
         ))}
       </div>

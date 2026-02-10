@@ -2,6 +2,7 @@
     max-width: 1000px;
     margin: 2rem auto;
     padding: 0 1rem;
+    padding-bottom:2.5rem;
 }
 
 .resumeList__title {
@@ -14,8 +15,10 @@
 
 .resumeList__flex {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .resumeList__card {
