@@ -3,7 +3,7 @@ import { Button } from "@mui/material";
 function ButtonApp({
   type = "button",
   text,
-  color="secondary" ,
+  color = "secondary",
   className,
   style,
   ...rest
@@ -22,8 +22,6 @@ function ButtonApp({
             backgroundColor: "var(--primary-hover)",
           },
         }),
-        // Jeśli kolor to error (np. czerwony), MUI użyje swojego,
-        // ale my dodamy mu nasz styl przycisku przez klasę .button-app-base
         ...style,
       }}
       {...rest}

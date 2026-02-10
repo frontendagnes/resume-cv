@@ -49,7 +49,7 @@ function ChangePassword() {
         formData.newPassword
       );
 
-      const { email: responseEmail, username, userId } = response.user;
+      const { email: responseEmail, username, id: userId } = response.user;
       dispatch({
         type: SET_USER,
         email: responseEmail,

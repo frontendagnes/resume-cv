@@ -7,8 +7,9 @@ function GalleryList({
   isSelect,
   selectImage,
   selectedImageId,
+  onSetDefault,
+  defaultImageId,
 }) {
-
   return (
     <>
       {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}
@@ -22,6 +23,8 @@ function GalleryList({
               isSelect={isSelect}
               selectImage={selectImage}
               isSelected={image.id === selectedImageId}
+              onSetDefault={onSetDefault}
+              isDefault={image.id === defaultImageId}
             />
           ))
         ) : (

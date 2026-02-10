@@ -12,10 +12,10 @@
     padding-left: 1rem;
 }
 
-.resumeList__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 1.5rem;
+.resumeList__flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .resumeList__card {

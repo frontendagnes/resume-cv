@@ -132,7 +132,7 @@ function ResumeAddModal({ closeModal, cvId = null }) {
     setStepsErrors({});
     try {
       console.log("Submited... CvsModal");
-      console.log("formData:", formData);
+      // console.log("formData:", formData);
       const payload = isEditMode ? { ...formData, id: cvId } : formData;
 
       await saveCV(payload);
@@ -142,7 +142,6 @@ function ResumeAddModal({ closeModal, cvId = null }) {
       setServerMessage(error.message);
     }
   };
-
   const next = () => {
     setStep((s) => Math.min(s + 1, steps.length - 1));
     setStepsErrors((prev) => ({ ...prev, [currentStep.key]: {} }));

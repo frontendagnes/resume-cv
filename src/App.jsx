@@ -2,7 +2,8 @@ import { Suspense, useEffect, useCallback, useState } from "react";
 import "./App.css";
 import "./styles/variables.css";
 import { fetchUserData } from "./api/authFunctions";
-import { SET_USER, ALERT_ERROR } from "./state/actionTypes";
+import { fetchPreferences } from "./api/preferencesFunctions";
+import { SET_USER, ALERT_ERROR, SET_PREFERENCES } from "./state/actionTypes";
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { useStateValue } from "./state/StateProvider";
 import { renderLoader } from "./utility/renderLoader/renderLoader";
@@ -17,6 +18,9 @@ function App() {
   const [{ user }, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
   const navigate = useNavigate();
+  // useEffect(() => {
+  //   console.log("User state changed:", user);
+  // }, [user]);
 
   // 1. Zdefiniuj funkcję do obsługi autologowania
   const handleAutoLogin = useCallback(async () => {
@@ -33,14 +37,31 @@ function App() {
       if (!data || !data.userId) {
         throw new Error("Pomyślna weryfikacja, ale brak danych użytkownika.");
       }
-
       dispatch({
         type: SET_USER,
         email: data.email,
         username: data.username,
         userId: data.userId,
+        avatarUrl: data.avatarUrl,
       });
-      // console.log("Użytkownik zalogowany automatycznie.");
+      // 2. NOWOŚĆ: Pobieramy preferencje zaraz po userze
+      try {
+        const prefsData = await fetchPreferences(); // funkcja z api/preferencesFunctions
+
+        dispatch({
+          type: SET_PREFERENCES,
+          payload: prefsData, // przesyłamy cały obiekt z JOINa
+        });
+
+        // console.log("Preferencje załadowane do Reduxa");
+      } catch (prefError) {
+        console.error(
+          "Nie udało się pobrać preferencji przy starcie:",
+          prefError,
+        );
+        // Nie wyrzucamy błędu wyżej, żeby user mógł być zalogowany
+        // nawet jeśli preferencje się nie wczytają
+      }
     } catch (error) {
       console.error("Błąd autologowania:", error);
 

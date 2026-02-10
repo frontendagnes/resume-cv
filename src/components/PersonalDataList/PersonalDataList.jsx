@@ -5,19 +5,23 @@ import {
   CLOSE_DIALOG,
   ALERT_ERROR,
   ALERT_SUCCESS,
+  SET_PREFERENCES,
 } from "../../state/actionTypes";
 import { useStateValue } from "../../state/StateProvider";
 import { deletePersonalData } from "../../api/personalFunctions";
-//mui
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
 import { fetchPersonalData } from "../../api/fetchFunctions";
-import PersonalDataEditModal from "../PersonalDataEditModal/PersonalDataEditModal";
+
+import {
+  updateDefaultPersonal,
+  fetchPreferences,
+} from "../../api/preferencesFunctions";
 //components
-import Tooltip from "../Tooltip/Tooltip";
+import PersonalDataEditModal from "../PersonalDataEditModal/PersonalDataEditModal";
+import PersonalDataItem from "./PersonalDataItem";
+
 function PersonalDataList() {
   const [editItem, setEditItem] = useState(null);
-  const [{ personalData }, dispatch] = useStateValue();
+  const [{ personalData, preferences }, dispatch] = useStateValue();
 
   const handleConfirmDelete = (personaId) => {
     dispatch({
@@ -31,7 +35,7 @@ function PersonalDataList() {
   const handleDelete = async (personalId) => {
     try {
       await deletePersonalData(personalId);
-      fetchPersonalData(dispatch);
+      fetchPersonalData();
       dispatch({
         type: ALERT_SUCCESS,
         item: "Dane osobowe zostały pomyslnie usunięte",
@@ -44,28 +48,39 @@ function PersonalDataList() {
     }
     dispatch({ type: CLOSE_DIALOG });
   };
+
+  const handleSetDefault = async (personalId) => {
+    try {
+      await updateDefaultPersonal(personalId);
+      const freshPrefs = await fetchPreferences();
+      dispatch({
+        type: SET_PREFERENCES,
+        payload: freshPrefs,
+      });
+
+      dispatch({
+        type: ALERT_SUCCESS,
+        item: "Ustawiono jako dane domyślne",
+      });
+    } catch (error) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Nie udało się ustawić danych domyślnych.",
+      });
+    }
+  };
   return (
     <div className="personalDataList">
       <ul>
         {personalData.map((item) => (
-          <li key={item.id}>
-            <div>
-              {item.firstName} {item.lastName} {item.phone} {item.email}{" "}
-              {item.city}
-            </div>
-            <div className="personalDataList__actions">
-              <Tooltip text="Edytuj dane">
-                <div className="personalDataList__icon">
-                  <EditIcon onClick={() => setEditItem(item)} />
-                </div>
-              </Tooltip>
-              <Tooltip text="Usuń dane">
-                <div className="personalDataList__icon personalDataList__icon--error">
-                  <DeleteIcon onClick={() => handleConfirmDelete(item.id)} />
-                </div>
-              </Tooltip>
-            </div>
-          </li>
+          <PersonalDataItem
+            key={item.id}
+            item={item}
+            isDefault={preferences.defaultPersonalId === item.id}
+            onSetDefault={handleSetDefault}
+            onEdit={setEditItem}
+            onDelete={handleConfirmDelete}
+          />
         ))}
       </ul>
       {editItem && (

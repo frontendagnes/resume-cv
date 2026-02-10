@@ -10,18 +10,26 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete }) => {
       <div className="resumeCard__info">
         <div className="resumeCard__header">
           <h3>{cv.title || "Bez tytułu"}</h3>
-          <span className="resumeCard__name">
-            {cv.firstName} {cv.lastName}
-          </span>
         </div>
+        <span className="resumeCard__name">
+          {cv.firstName} {cv.lastName}
+        </span>
 
         <div className="resumeCard__details">
-          <p>
-            <strong>Stanowisko: </strong> {cv.targetPosition || "Nie określono"}
-          </p>
-          <p className="resumeCard__date">
-            Dodano: {new Date(cv.createdAt).toLocaleDateString()}
-          </p>
+          <div>
+            <p>
+              <strong>Stanowisko: </strong>{" "}
+              {cv.targetPosition || "Nie określono"}
+            </p>
+            <p className="resumeCard__date">
+              Dodano: {new Date(cv.createdAt).toLocaleDateString()}
+            </p>
+          </div>
+          <img
+            src={cv.imagePath}
+            alt="Zdjęcie z CV"
+            className="resumeCard__photo"
+          />
         </div>
       </div>
 

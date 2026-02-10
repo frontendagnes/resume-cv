@@ -70,3 +70,8 @@
     color: var(--error-hover);
 }
 
+.default-badge{
+    color: var(--primary);
+    font-weight: 600;
+    letter-spacing: 1px;
+}

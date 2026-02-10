@@ -1,7 +1,9 @@
+import { href } from "react-router-dom";
+
 export const menuItems = [
   {
     id: 1,
-    name: "Stwórz CV",
+    name: "Moje CV",
     href: "/resume",
   },
   // {
@@ -11,8 +13,13 @@ export const menuItems = [
   // },
   {
     id: 3,
-    name: "Moja Galeria",
+    name: "Galeria",
     href: "/my-gallery",
+  },
+  {
+    id: 4,
+    name: "Dane personalne",
+    href: "/personal-data",
   },
   {
     id: 10,
@@ -31,8 +38,13 @@ export const menuItems = [
       },
       {
         id: 3,
-        name: "Dane personalene",
-        href: "/personal-data",
+        name: "Zmień Avatar",
+        href: "/change-avatar",
+      },
+      {
+        id: 19,
+        name: "Usuń konto",
+        href: "/remove-account",
       },
     ],
   },

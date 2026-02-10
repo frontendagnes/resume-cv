@@ -66,7 +66,7 @@ const ResumeList = ({ onEdit, refreshTrigger }) => {
     <div className="resumeList">
       <h2 className="resumeList__title">Twoje Rezime</h2>
 
-      <div className="resumeList__grid">
+      <div className="resumeList__flex">
         {cvs.map((cv) => (
           <ResumeCard
             key={cv.id}

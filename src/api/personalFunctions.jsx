@@ -1,7 +1,9 @@
-export const API_URL = import.meta.env.VITE_APP_BASE_URL + "/api/personal";
+const API_URL = import.meta.env.VITE_APP_BASE_URL + "/api/personal";
 export const token = localStorage.getItem("token");
 
 export const savePersonalData = async (formData) => {
+  const token = localStorage.getItem("token");
+
   const dataToSend = {
     firstName: formData.firstName,
     lastName: formData.lastName,
@@ -71,6 +73,7 @@ export const deletePersonalData = async (personalId) => {
 };
 
 export const updatePersonalData = async (personalId, formData) => {
+  const token = localStorage.getItem("token");
   const response = await fetch(`${API_URL}/personal-data/${personalId}`, {
     method: "PUT",
     headers: {

@@ -45,7 +45,7 @@ function ResetEmail() {
     try {
       const data = await resetEmail(token, formData.email, formData.password);
 
-      const { email: responseEmail, username, userId } = data.user;
+      const { email: responseEmail, username,  id: userId } = data.user;
       dispatch({
         type: SET_USER,
         email: responseEmail,

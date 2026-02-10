@@ -1,5 +1,10 @@
 // reducer.js
-import { SET_IMAGES, ADD_IMAGE, REMOVE_IMAGE } from "../actionTypes";
+import {
+  SET_IMAGES,
+  ADD_IMAGE,
+  REMOVE_IMAGE,
+  DELETE_IMAGE,
+} from "../actionTypes";
 
 export const initialImagesState = [];
 
@@ -13,6 +18,9 @@ export const imagesReducer = (state = initialImagesState, action) => {
 
     case REMOVE_IMAGE:
       return state.filter((img) => img.id !== action.imageId); // POPRAWKA: state zamiast action.images
+
+    case DELETE_IMAGE:
+      return initialImagesState;
 
     default:
       return state;

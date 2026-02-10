@@ -36,7 +36,7 @@ function PersonalDataInputs({ formData, handleChange, errors }) {
           <InputField
             name={field.name}
             label={field.label}
-            value={formData[field.name]}
+            value={formData[field.name] || ""}
             onChange={handleChange}
             icon={field.icon}
             error={errors[field.name]}

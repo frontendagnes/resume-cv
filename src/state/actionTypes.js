@@ -9,7 +9,9 @@ export const ALERT_LOGIN = "ALERT_LOGIN";
 //user
 export const SET_USER = "SET_USER";
 export const DELETE_USER = "DELETE_USER";
-
+export const SET_PREFERENCES = "SET_PREFERENCES";
+export const DELETE_PREFERENCES = "DELETE_PREFERENCES";
+export const UPDATE_AVATAR = "UPDATE_AVATAR";
 //globalLoading
 export const SET_GLOBAL_LOADING = "SET_GLOBAL_LOADING";
 export const UNSET_GLOBAL_LOADING = "UNSET_GLOBAL_LOADING";
@@ -36,3 +38,4 @@ export const REMOVE_PERSONAL_DATA = "REMOVE_PERSONAL_DATA";
 export const SET_IMAGES = "SET_IMAGES";
 export const ADD_IMAGE = "ADD_IMAGE";
 export const REMOVE_IMAGE = "REMOVE_IMAGE";
+export const DELETE_IMAGE = "DELETE_IMAGE";

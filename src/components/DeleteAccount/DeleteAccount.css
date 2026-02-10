@@ -1,0 +1,70 @@
+.deleteAccount {
+    max-width: 500px;
+    margin: 20px auto;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.deleteAccount__header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: var(--text-main);
+}
+
+.deleteAccount__icon {
+    color: var(--error);
+    font-size: 2rem !important;
+}
+
+.deleteAccount__warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    background-color: var(--error-bg);
+    border: 1px solid rgba(211, 47, 47, 0.2);
+    padding: 15px;
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+    color: var(--error);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.deleteAccount__warning svg {
+    flex-shrink: 0;
+}
+
+.deleteAccount__form {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+}
+
+.deleteAccount__actions {
+    margin-top: 25px;
+}
+
+/* Specjalna stylizacja przycisku dla usuwania */
+.deleteAccount .btn-danger button {
+    background-color: var(--error) !important;
+    transition: background 0.3s ease;
+}
+
+.deleteAccount .btn-danger button:hover {
+    background-color: var(--error-hover) !important;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

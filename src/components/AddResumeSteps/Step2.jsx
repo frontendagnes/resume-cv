@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import "./Step.css";
 import PersonalDataInputs from "../PersonaDataInputs/PersonalDataInputs";
 import PersonalDataTips from "../PersonalDataList/PersonalDataTips";
+import ButtonApp from "../ButtonApp/ButtonApp";
 
 function Step2({
   formData,
@@ -11,8 +12,8 @@ function Step2({
   isViewTips,
   onFormDataWithValidation,
   onIsViewTips,
+  handleAutofill,
 }) {
-
   return (
     <motion.div
       className="step2"
@@ -25,6 +26,13 @@ function Step2({
         },
       }}
     >
+      <div style={{ marginBottom: "20px" }}>
+        <ButtonApp
+          text="Wypełnij moimi danymi profilowymi"
+          onClick={handleAutofill}
+          variant="secondary" // opcjonalnie inny kolor
+        />
+      </div>
       <AnimatePresence mode="wait">
         {isViewTips && (
           <PersonalDataTips
@@ -34,7 +42,6 @@ function Step2({
           />
         )}
       </AnimatePresence>
-
       <PersonalDataInputs
         formData={formData}
         handleChange={handleChange}

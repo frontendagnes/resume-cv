@@ -30,7 +30,7 @@ export const loginUser = async (formData) => {
       return data;
     } else {
       throw new Error(
-        message || "Nieoczekiwana odpowiedź serwera: brak danych użytkownika."
+        message || "Nieoczekiwana odpowiedź serwera: brak danych użytkownika.",
       );
     }
   } catch (error) {
@@ -64,15 +64,15 @@ export const registerUser = async (formData) => {
   }
 };
 
-export const logoutUser = (dispatch, navigate, user) => {
-  navigate("/");
-  dispatch({ type: ALERT_LOGOUT, item: user?.username });
-  dispatch({ type: DELETE_USER });
+export const logoutUser = (dispatch, user) => {
   localStorage.removeItem("token");
+  dispatch({ type: DELETE_USER });
+  dispatch({ type: ALERT_LOGOUT, item: user?.username });
+  window.location.href = "/";
 };
 
 // Funkcja pobierająca dane użytkownika (email i username) na podstawie tokenu
-export const fetchUserData = async (token, dispatch, navigate) => {
+export const fetchUserData = async (token) => {
   try {
     // Użyj dedykowanego endpointu do weryfikacji tokenu i zwrócenia danych
     const response = await fetch(`${API_URL}/api/auth/me`, {
@@ -258,4 +258,31 @@ export const refreshSession = async () => {
   }
 
   return data;
+};
+
+export const removeAccount = async (password) => {
+  const token = localStorage.getItem("token");
+
+  if (!token) throw new Error("Brak tokenu do odświeżenia.");
+
+  try {
+    const response = await fetch(`${API_URL}/api/auth/delete-account`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ password }),
+    });
+
+    const data = await response.json();
+    if (!response.ok)
+      throw new Error(
+        data.message || "Błąd podczas usuwania konta",
+      );
+
+    return data;
+  } catch (error) {
+    throw error;
+  }
 };

@@ -177,7 +177,7 @@
     border-radius: var(--radius);
     text-align: center;
 }
-.gallery__item {
+/* .gallery__item {
     position: relative;
     padding: 8px;
     border-radius: 12px;
@@ -190,10 +190,10 @@
     border-radius: 10px;
     display: block;
     transition: all 0.25s ease;
-}
+} */
 
 /* ✨ WYBRANE ZDJĘCIE */
-.gallery__item.selected {
+/* .gallery__item.selected {
     border: 2px solid var(--primary);
     background-color: var(--primary-light);
     box-shadow: 0 6px 18px rgba(123, 31, 162, 0.25);
@@ -201,10 +201,10 @@
 
 .gallery__item.selected img {
     filter: brightness(1.08) contrast(1.05);
-}
+} */
 
 /* subtelny badge */
-.gallery__item.selected::after {
+/* .gallery__item.selected::after {
     content: "Wybrane";
     position: absolute;
     top: 8px;
@@ -224,7 +224,7 @@
 
 .imageItem__actions >svg:hover{
     color: var(--error-hover);
-}
+} */
 /* Animacja bounce - teraz na całym elemencie .arrow-indicator */
 @keyframes bounce {
 

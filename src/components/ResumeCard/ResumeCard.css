@@ -10,6 +10,7 @@
     box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
+
 }
 
 .resumeCard:hover {
@@ -18,10 +19,24 @@
     border-color: var(--primary);
 }
 
+.resumeCard__header {
+    display: flex;
+    align-items: center;
+    /* gap: 1rem; */
+}
+
 .resumeCard__header h3 {
     margin: 0;
     color: var(--primary);
     font-size: 1.2rem;
+}
+
+.resumeCard__photo {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 1rem;
 }
 
 .resumeCard__name {
@@ -34,6 +49,14 @@
 
 .resumeCard__details {
     display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.resumeCard__details div {
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
@@ -45,6 +68,7 @@
     margin-block-end: 0em;
 
 }
+
 .resumeCard__details strong {
     color: var(--text-muted);
     font-weight: 600;

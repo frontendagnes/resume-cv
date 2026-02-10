@@ -48,6 +48,7 @@ export const RESUME_STEPS = [
       isViewTips: formHelper.isViewTips,
       onIsViewTips: formHelper.setIsViewTips,
       onFormDataWithValidation: formHelper.setFormDataWithValidation,
+      handleAutofill: formHelper.handleAutofill,
     }),
     canProceed: (formData) => {
       const errors = validatePersonalData(formData);
