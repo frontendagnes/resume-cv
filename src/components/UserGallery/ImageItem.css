@@ -30,10 +30,10 @@
 
 /* Kontener zdjęcia, jeśli jest avatarem */
 .gallery__item.is-avatar {
-    border: 2px solid var(--info);
-    background-color: var(--primary-light);
-    box-shadow: 0 0 15px rgba(123, 31, 162, 0.2);
-    position: relative;
+    /* border: 2px solid var(--info); */
+    /* background-color: var(--primary-light); */
+    /* box-shadow: 0 0 15px rgba(123, 31, 162, 0.2); */
+    /* position: relative; */
 }
 
 .imageItem__actions {
@@ -86,6 +86,7 @@
 
 .avatar-badge {
     left: 8px;
+    background-color: transparent;
 }
 
 /* Selected badge ląduje po prawej */
@@ -101,12 +102,11 @@
 }
 
 /* Ikona wewnątrz badge'a */
-.avatar-badge svg,
 .selected-badge svg {
     font-size: 1rem !important;
 }
 
-.gallery__item.selected.is-avatar {
+.gallery__item.selected {
     border-color: var(--primary);
     /* Możesz dodać podwójny efekt, np. inny cień */
     box-shadow: 0 0 0 4px var(--primary-light), 0 6px 18px rgba(123, 31, 162, 0.3);

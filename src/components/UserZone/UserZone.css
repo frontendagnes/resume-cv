@@ -49,18 +49,7 @@
 .userZone__logout:hover svg {
     transform: translateX(3px);
 }
-/* .user-avatar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    background-color: var(--primary);
-    color: var(--white);
-    border-radius: 50%;
-    margin-right: 8px;
-    font-size: 12px;
-} */
+
 /* Responsywność dla Mobile */
 @media screen and (max-width: 800px) {
     .userZone {

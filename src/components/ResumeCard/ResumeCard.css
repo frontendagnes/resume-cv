@@ -24,7 +24,6 @@
     display: flex;
     align-items: center;
     height: 3rem;
-    /* gap: 1rem; */
 }
 
 .resumeCard__header h3 {

@@ -70,7 +70,12 @@ function ImageItem({
       {isAvatar && (
         <div className="avatar-badge">
           <Tooltip text="Zdjęcie porfilowe">
-            <AccountCircleIcon fontSize="small" />
+            <AccountCircleIcon
+              fontSize="medium"
+              style={{
+                color: "var(--primary)",
+              }}
+            />
           </Tooltip>
         </div>
       )}

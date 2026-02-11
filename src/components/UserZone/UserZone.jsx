@@ -20,7 +20,7 @@ const avatarSyle = {
 };
 function UserZone() {
   const [{ user }, dispatch] = useStateValue();
-  // const navigate = useNavigate();
+
   if (!user || !user.userId) return null;
 
   return (

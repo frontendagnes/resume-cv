@@ -114,7 +114,7 @@ export const copyCV = async (id) => {
     }
     return await response.json();
   } catch (error) {
-    console.error("Błąd podczas kopiowania CV:", error.message);
+    console.error("Błąd podczas kopiowania CV:", error);
     throw error;
   }
 };
