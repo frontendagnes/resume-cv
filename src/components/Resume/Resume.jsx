@@ -1,14 +1,14 @@
 import { useState } from "react";
 import "./Resume.css";
 //components
-import ButtonApp from "../ButtonApp/ButtonApp";
 import ResumeAddModal from "../ResumeAddModal/ResumeAddModal";
 import ResumeList from "../ResumeList/ResumeList";
+import ResumeDashboardHeader from "./ResumeDashboardHeader.jsx";
 
 function Resume() {
   const [modalMode, setModalMode] = useState(null);
-  const [refreshTrigger, setRefreshTrigger] = useState(0); // ✅ Dodane
-
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [cvCount, setCvCount] = useState(0);
   const openAddModal = () => setModalMode("new");
   const openEditModal = (id) => setModalMode(id);
 
@@ -19,20 +19,16 @@ function Resume() {
 
   return (
     <div className="resume dashboard">
-      <div className="resume__header">
-        <h1>Aplikacja do tworzenia CV</h1>
-        <ButtonApp
-          text="Stwórz CV"
-          onClick={openAddModal}
-          style={{
-            width: "60%",
-            letterSpacing: "2px",
-          }}
+      <ResumeDashboardHeader cvCount={cvCount} openAddModal={openAddModal} />
+
+      <div className="resume__container">
+        <ResumeList
+          onEdit={openEditModal}
+          onModal={openAddModal}
+          refreshTrigger={refreshTrigger}
+          onCountUpdate={setCvCount}
         />
       </div>
-
-      <ResumeList onEdit={openEditModal} refreshTrigger={refreshTrigger} />
-
       {modalMode && (
         <ResumeAddModal
           closeModal={closeModal}

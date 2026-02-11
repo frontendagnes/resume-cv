@@ -1,6 +1,5 @@
 import { useState, useCallback } from "react";
 import { useAntySpam } from "./useAntySpam";
-import { fetchPreferences } from "../api/preferencesFunctions";
 import { useStateValue } from "../state/StateProvider";
 /**
  * hook do formularzy
@@ -8,7 +7,7 @@ import { useStateValue } from "../state/StateProvider";
  * @param {function} validateFunction - funkcja walidacyjna (np. validatePersonalData)
  */
 const useForm = (initialValues, validateFunction) => {
-  const [{ user, preferences }] = useStateValue();
+  const [{ preferences }] = useStateValue();
   const [formData, setFormData] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
@@ -114,9 +113,6 @@ const useForm = (initialValues, validateFunction) => {
   const setServerMessage = (msg) => setMessage(msg);
 
   const handleAutofill = () => {
-    // Usunięto async, bo dane są w stanie
-    console.log("start autofill z Reduxa");
-
     if (!preferences || !preferences.defaultPersonalId) {
       alert("Nie masz ustawionych żadnych domyślnych danych!");
       return;

@@ -178,7 +178,11 @@ function ResumeAddModal({ closeModal, cvId = null }) {
           canGoNext={canGoNext}
           stepsErrors={stepsErrors}
         />
-        <form className="modal__form" onSubmit={handleSubmit}>
+        <form
+          className="modal__form"
+          onSubmit={handleSubmit}
+          autoComplete="off"
+        >
           <StepRenderer stepConfig={currentStep} formHelper={formHelper} />
 
           <StepActions

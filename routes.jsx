@@ -5,7 +5,6 @@ import ForgotPassword from "./src/components/Authorization/ForgotPassword/Forgot
 import ResetPassword from "./src/components/Authorization/ResetPassword/ResetPassword";
 // import Settings from "./src/components/Menu/Settings/Settings";
 import Layout from "./src/components/Layout/Layout";
-import MyResume from "./src/components/MyResume/MyResume";
 import ResetEmail from "./src/components/Authorization/ResetEmail/ResetEmail";
 import ChangePassword from "./src/components/Authorization/ChangePassword/ChangePassword";
 import UserGallery from "./src/components/UserGallery/UserGallery";
@@ -52,14 +51,6 @@ export const routesConfig = {
     element: (
       <Layout>
         <ChangePassword />
-      </Layout>
-    ),
-  },
-  myResume: {
-    path: "/my-resume",
-    element: (
-      <Layout>
-        <MyResume />
       </Layout>
     ),
   },

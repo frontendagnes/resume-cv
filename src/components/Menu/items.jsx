@@ -1,16 +1,10 @@
-import { href } from "react-router-dom";
-
+import Divider from "@mui/material/Divider";
 export const menuItems = [
   {
     id: 1,
-    name: "Moje CV",
+    name: "Dashboard",
     href: "/resume",
   },
-  // {
-  //   id: 2,
-  //   name: "Moje CV",
-  //   href: "/my-resume",
-  // },
   {
     id: 3,
     name: "Galeria",
@@ -40,6 +34,11 @@ export const menuItems = [
         id: 3,
         name: "Zmień Avatar",
         href: "/change-avatar",
+      },
+      {
+        id: 18,
+        name: <Divider style={{ margin: "8px 0" }} />,
+        href: "#",
       },
       {
         id: 19,
