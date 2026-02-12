@@ -1,72 +1,294 @@
-@import "../../../styles/variables.css";
-/* Główny kontener <ul> */
+/* =======================================================
+    SUBMENU & DROPDOWNS (Zoptymalizowana siła selektorów)
+======================================================= */
+
 .subMenu {
     list-style: none;
     padding: 8px 0;
     margin: 10px 0 0 0;
     background-color: var(--white);
     border-radius: 12px;
-    min-width: 200px;
+    min-width: 220px;
     position: absolute;
-    top:100%;
-    /* Zakładając, że rodzic ma position: relative */
+    top: 100%;
     z-index: 1000;
     border: 1px solid var(--primary-light);
     overflow: hidden;
-    /* Ważne przy animacji scaleY */
+    display: flex;
+    flex-direction: column;
 }
 
-/* Klasa shadow z Twojego komponentu */
 .subMenu.shadow {
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-lg);
 }
 
-/* Kontener <li> */
-.subMenu__item {
+.subMenu__li-wrapper {
+    list-style: none;
     width: 100%;
 }
 
-/* Link wewnątrz <li> */
-.subMenu__link {
-    display: block;
+.subMenu__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     padding: 12px 20px;
     color: var(--text-main);
     text-decoration: none;
     font-size: 14px;
     font-weight: 500;
-    transition: all 0.2s ease-in-out;
     position: relative;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Efekt hover na linku */
-.subMenu__link:hover {
+/* Połączone stany hover i active */
+.subMenu__item:hover,
+.subMenu__item.active {
     background-color: var(--primary-light);
-    color: var(--primary-purple);
-    padding-left: 25px;
-    /* UX: Subtelne przesunięcie tekstu */
-}
-
-/* Styl dla aktywnego linku (z NavLink) */
-.subMenu__link.active {
     color: var(--primary);
-    background-color: var(--light-purple);
-    font-weight: 600;
+    padding-left: 25px;
 }
 
-/* Opcjonalnie: Pasek boczny przy hoverze */
-.subMenu__link::before {
+/* Pasek boczny akcentujący */
+.subMenu__item::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0);
     width: 4px;
+    height: 16px;
     background-color: var(--primary);
-    opacity: 0;
-    transition: opacity 0.2s;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
 }
 
-.subMenu__link:hover::before,
-.subMenu__link.active::before {
-    opacity: 1;
+.subMenu__item:hover::before,
+.subMenu__item.active::before {
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Łączymy klasy, aby zwiększyć siłę selektora: .klasa1.klasa2 */
+.subMenu__item.subMenu__item--danger {
+    color: var(--error);
+}
+
+.subMenu__item.subMenu__item--danger .MuiSvgIcon-root,
+.subMenu__item.subMenu__item--danger svg {
+    color: var(--error);
+}
+
+.subMenu__item.subMenu__item--danger:hover {
+    background-color: var(--error-bg);
+    color: var(--error);
+}
+
+.subMenu__item.subMenu__item--danger::before {
+    background-color: var(--error);
+}
+
+.subMenu .MuiDivider-root {
+    margin: 8px 12px;
+    opacity: 0.6;
+}
+
+/* =======================================================
+    DESKTOP MENU
+======================================================= */
+
+.menu__wrapper--deskopt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+}
+
+.menu__item--deskopt {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 100%;
+}
+
+.menu__wrapper--items {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.menu__wrapper--items::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--primary-light);
+    z-index: -1;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.menu__wrapper--items:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+}
+
+.menu__wrapper--items:hover::before {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.menu__item--link,
+.menu__wrapper--items a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-main);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.menu__wrapper--items:hover .menu__item--link,
+.menu__wrapper--items:hover a,
+.menu__item--deskopt-active .menu__item--link {
+    color: var(--primary);
+}
+
+/* Zwiększona siła dla stanu aktywnego desktop */
+.menu__item--deskopt.menu__item--deskopt-active .menu__wrapper--items {
+    background-color: var(--primary-light);
+}
+
+/* =======================================================
+    MENU ITEM (Wspólne Ikony/Etykiety)
+======================================================= */
+
+.menuItem__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+}
+
+.menuItem__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menuItem__label .MuiSvgIcon-root {
+    flex-shrink: 0;
+    font-size: 1.2rem;
+    color: var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.menu__wrapper--items:hover .MuiSvgIcon-root {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.menuItem__label span {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.rotate-arrow-container {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    color: var(--primary);
+    transition: transform 0.3s ease;
+}
+
+.menu__wrapper--items:hover .rotate-arrow-container {
+    transform: translateX(3px);
+}
+
+/* =======================================================
+    RESPONSIVE (MOBILE)
+======================================================= */
+
+@media screen and (max-width: 800px) {
+    .menu__wrapper--deskopt {
+        display: none;
+    }
+
+    .menu__wrapper--mobile {
+        display: flex;
+        align-items: center;
+    }
+
+    .menu__list--mobile {
+        position: absolute;
+        top: 100%;
+        left: 5%;
+        right: 5%;
+        width: 90%;
+        display: flex;
+        flex-direction: column;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 9999;
+        transform: scaleY(0);
+        transform-origin: top;
+        opacity: 0;
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .menu__list--mobile.is-view {
+        transform: scaleY(1);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .menu__item--mobile {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 15px;
+        border-radius: 8px;
+        color: var(--text-main);
+        transition: background 0.3s ease, padding-left 0.3s ease, color 0.3s ease;
+    }
+
+    .menu__item--mobile::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 50%;
+        transform: translateY(-50%) scaleY(0);
+        width: 4px;
+        height: 16px;
+        background-color: var(--primary);
+        border-radius: 10px;
+        transition: transform 0.3s ease;
+    }
+
+    .menu__item--mobile:hover,
+    .menu__item--mobile.is-open {
+        background: var(--primary-light);
+        color: var(--primary);
+        padding-left: 25px;
+    }
+
+    .menu__item--mobile:hover::before,
+    .menu__item--mobile.is-open::before {
+        transform: translateY(-50%) scaleY(1);
+    }
 }

@@ -1,70 +1,199 @@
+/* --- KONTENER GŁÓWNY --- */
 .userZone {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* --- TRIGGER (AVATAR + NAZWA) --- */
+.userZone__trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 30px;
+    transition: background-color 0.2s ease;
+}
+
+.userZone__trigger:hover {
+    background-color: var(--primary-light);
+}
+
+.userZone__avatarWrapper {
+    position: relative;
+    display: flex;
+}
+
+/* Strzałka przy avatarze */
+.userZone__badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    background: var(--white);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    /* Odstęp między powitaniem a przyciskiem */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: var(--text-dark);
+    transition: transform 0.3s ease;
 }
 
-/* Styl dla "Witaj! Nazwa" */
-.userZone__user {
-    display: flex;
-    align-items: center;
-    font-size: 14px;
-    color: var(--text-dark);
-    font-weight: 500;
-    padding: 6px 12px;
-    background: var(--primary-light);
-    border-radius: 20px;
-    /* Styl "pigułki" */
+.userZone__badge.active {
+    transform: rotate(180deg);
     color: var(--primary);
 }
 
-/* Styl dla przycisku wyloguj */
-.userZone__logout {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    padding: 8px 16px;
-    border-radius: 8px;
-    color: var(--text-muted);
-    transition: all 0.2s ease;
+.userZone__badge svg {
     font-size: 14px;
-    font-weight: 500;
 }
 
-/* Efekt najechania na wyloguj */
-.userZone__logout:hover {
+.userZone__username {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+/* --- DROPDOWN (OKNO MENU) --- */
+.userZone__dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 240px;
+    background: var(--white);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    padding: 8px 0;
+    animation: slideDown 0.2s ease-out;
+    padding: 8px 0;
+    overflow: hidden;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Nagłówek wewnątrz menu */
+.userZone__dropdownHeader {
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.userZone__dropdownHeader strong {
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+.userZone__dropdownHeader span {
+    font-size: 11px;
+    color: var(--text-muted);
+}
+
+/* --- ELEMENTY MENU (MenuItem) --- */
+
+/* Usuwamy podkreślenia linków w całym menu */
+.userZone__dropdown a {
+    text-decoration: none !important;
+    color: inherit;
+    display: block;
+}
+
+/* Spójny padding dla każdego wiersza (MenuItem i Logout) */
+.userZone__menuItem .menuItem__item,
+.userZone__logoutItem .menuItem__item {
+    padding: 10px 20px;
+    /* Identyczny padding jak w MenuItem */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+/* Efekt Hover dla standardowych elementów */
+.userZone__menuItem:hover .menuItem__item {
+    background-color: var(--primary-light);
+}
+
+/* --- SPECJALNE STYLE DLA USUŃ KONTO I WYLOGUJ --- */
+
+/* Styl Usuń Konto (Danger) */
+.userZone__menuItem--danger .menuItem__label span,
+.userZone__menuItem--danger .menuItem__label svg {
+    color: #d32f2f ;
+}
+
+.userZone__menuItem--danger:hover .menuItem__item {
     background-color: #fff0f0;
+}
+
+/* Styl Wyloguj Się */
+.userZone__logoutItem {
+    width: 100%;
+}
+
+.userZone__logoutItem:hover .menuItem__item {
+    background-color: #fff0f0;
+}
+
+.userZone__logoutItem:hover .menuItem__label span,
+.userZone__logoutItem:hover .menuItem__label svg {
     color: #d32f2f;
 }
 
-/* Styl dla ikony MUI (LogoutIcon) */
-.userZone__logout svg {
+/* --- STRUKTURA WEWNĘTRZNA (Dla spójności z MenuItem.jsx) --- */
+.menuItem__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menuItem__label svg {
     font-size: 20px;
-    transition: transform 0.2s ease;
+    color: var(--text-muted);
 }
 
-.userZone__logout:hover svg {
-    transform: translateX(3px);
-}
-
-/* Responsywność dla Mobile */
+/* --- RESPONSYWNOŚĆ --- */
 @media screen and (max-width: 800px) {
+    .userZone__username {
+        display: none;
+    }
+
     .userZone {
-        gap: 10px;
+        position: relative;
     }
 
-    .userZone__user {
-        display: none;
+    .userZone__dropdown {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        width: 280px;
+        z-index: 1100;
+        animation: slideInDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        transform-origin: top right;
+    }
+}
+
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
     }
 
-    .userZone__logout span {
-        display: none;
-    }
-
-    .userZone__logout {
-        padding: 8px;
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 }

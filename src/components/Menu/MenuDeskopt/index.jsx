@@ -31,7 +31,7 @@ function MenuDeskopt() {
     }
   };
   const handleOpenCloseSubmenu = (item) => {
-    if (activeSubmenuId) {
+    if (activeSubmenuId === item.id) {
       handleClose();
     } else {
       handleClick(item.id);

@@ -1,33 +1,26 @@
 import { NavLink } from "react-router-dom";
-import Tooltip from "../Tooltip/Tooltip.jsx";
 import RotateArrow from "./RotateArrow/RotateArrow.jsx";
-
-function MenuItem({
-  item,
-  onClick,
-  className,
-  link,
-  isMobile,
-  activeSubmenuId,
-}) {
+import "./Menu.css";
+function MenuItem({ item, onClick, className, link, activeSubmenuId }) {
   const { icon: Icon, name, href, submenu } = item;
 
   return (
     <NavLink
-      to={!submenu ? href : "" || link}
+      to={!submenu ? href || link : "#"}
       onClick={onClick}
       className={className}
     >
-      {Icon && !isMobile ? (
-        <Tooltip text={name} fontSize="12px">
-          <div className="menu__icon--wrapper">
-            <Icon fontSize="large" />
+      <div className="menuItem__item">
+        <div className="menuItem__label">
+          {Icon && <Icon fontSize="small" />}
+          <span>{name}</span>
+        </div>
+        {submenu && (
+          <div className="rotate-arrow-container">
+            <RotateArrow activeSubmenuId={activeSubmenuId} item={item} />
           </div>
-        </Tooltip>
-      ) : (
-        name
-      )}
-      {submenu && <RotateArrow activeSubmenuId={activeSubmenuId} item={item} />}
+        )}
+      </div>
     </NavLink>
   );
 }

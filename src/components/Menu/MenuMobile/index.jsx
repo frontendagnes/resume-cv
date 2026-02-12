@@ -1,11 +1,12 @@
+import "../Menu.css";
 import { useState, useRef } from "react";
 import { menuItems } from "../items";
 import { Squash as Hamburger } from "hamburger-react";
 import { useClickAway } from "react-use";
 
+// components
 import MenuItem from "../MenuItem.jsx";
 import SubMenuMobile from "../SubMenu/SubMenuMobile.jsx";
-import RotateArrow from "../RotateArrow/RotateArrow.jsx";
 
 function MenuMobile() {
   const [isView, setIsView] = useState(false);
@@ -16,7 +17,7 @@ function MenuMobile() {
 
   const toggleSubmenu = (itemId) => {
     const hasSubmenu = menuItems.find((item) => item.id === itemId)?.submenu;
-    if (!hasSubmenu) return setIsView(false), setOpenSubmenuId(null);
+    if (!hasSubmenu) return (setIsView(false), setOpenSubmenuId(null));
     setOpenSubmenuId((prev) => (prev === itemId ? null : itemId));
   };
 
@@ -27,28 +28,18 @@ function MenuMobile() {
       </div>
 
       <div
-        className="menu__list--mobile"
-        style={{
-          transform: isView ? "scaleY(1)" : "scaleY(0)",
-          opacity: isView ? 1 : 0, // Dodaj opacity dla lepszego efektu
-          transformOrigin: "top right", // To naprawi znikanie elementów
-          transition: "all 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
-          // pointerEvents: isView ? "auto" : "none", // Zapobiega klikaniu w ukryte menu
-          // transform: isView ? "scaleY(1)" : "scaleY(0)",
-          // transition: "transform 0.3s ease",
-        }}
+        className={`menu__list--mobile ${isView ? "is-view" : ""}`}
         role="menubar"
       >
         {menuItems.map((item) =>
           item.submenu ? (
             <div key={item.id.toString()}>
-              <div
-                className="menu__item--mobile"
+              <MenuItem
+                item={item}
                 onClick={() => toggleSubmenu(item.id)}
-              >
-                {item.name}
-                <RotateArrow activeSubmenuId={openSubmenuId} item={item} />
-              </div>
+                className={`menu__item--mobile ${openSubmenuId === item.id ? "is-open" : ""}`}
+                activeSubmenuId={openSubmenuId}
+              />
               <SubMenuMobile
                 item={item}
                 openSubmenuId={openSubmenuId}
@@ -63,10 +54,9 @@ function MenuMobile() {
                 setIsView(false);
                 setOpenSubmenuId(null);
               }}
-              className="menu__item--mobile"
-              isMobile
+              className={`menu__item--mobile ${openSubmenuId === item.id ? "is-open" : ""}`}
             />
-          )
+          ),
         )}
       </div>
     </div>

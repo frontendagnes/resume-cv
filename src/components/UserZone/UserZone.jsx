@@ -1,46 +1,57 @@
+import { useState, useRef } from "react";
 import "./UserZone.css";
-
-// import { useNavigate } from "react-router-dom";
 import { logoutUser } from "../../api/authFunctions";
 import { useStateValue } from "../../state/StateProvider";
+import { accountMenuItems } from "./accountMenuItems.jsx"; // Ścieżka do Twoich danych
+import { useClickAway } from "react-use";
 
-//mui
-import LogoutIcon from "@mui/icons-material/Logout";
-import Avatar from "@mui/material/Avatar";
-const avatarSyle = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  width: "40px",
-  height: "40px",
-  backgroundColor: "var(--primary)",
-  color: "var(--white)",
-  marginRight: "8px",
-  fontSize: "12px",
-};
+// MUI
+import Divider from "@mui/material/Divider";
+//components
+import AvatarName from "./Avatar.jsx";
+import AccountItem from "./AccountItem.jsx";
+import LogoutItem from "./LogoutItem.jsx";
+
 function UserZone() {
   const [{ user }, dispatch] = useStateValue();
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useClickAway(menuRef, () => setIsMenuOpen(false));
 
   if (!user || !user.userId) return null;
 
+  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
+
   return (
-    <div className="userZone">
-      <div className="userZone__user">
-        {user?.avatarUrl ? (
-          <Avatar sx={avatarSyle} src={user.avatarUrl} />
-        ) : (
-          <Avatar sx={avatarSyle}>
-            {user?.username ? user.username.charAt(0).toUpperCase() : ""}
-          </Avatar>
-        )}
-        Witaj! {user?.username}
-      </div>
-      <div
-        className="userZone__logout"
-        onClick={() => logoutUser(dispatch, user)}
-      >
-        <LogoutIcon /> <span>Wyloguj się</span>
-      </div>
+    <div className="userZone" ref={menuRef}>
+      {/* Trigger: Avatar i Nazwa */}
+      <AvatarName toggleMenu={toggleMenu} user={user} isMenuOpen={isMenuOpen} />
+
+      {/* Rozwijane Menu (Dropdown) */}
+      {isMenuOpen && (
+        <div className="userZone__dropdown">
+          <div className="userZone__dropdownHeader">
+            <strong>Moje Konto</strong>
+            <span>Zarządzaj swoimi danymi</span>
+          </div>
+
+          <Divider sx={{ my: 1, opacity: 0.5 }} />
+
+          <div className="userZone__menuList">
+            {accountMenuItems.map((item) => (
+              <AccountItem
+                key={item.id}
+                item={item}
+                onMenuOpen={setIsMenuOpen}
+              />
+            ))}
+          </div>
+
+          <Divider sx={{ my: 1, opacity: 0.5 }} />
+          <LogoutItem logoutUser={logoutUser} dispatch={dispatch} user={user} />
+        </div>
+      )}
     </div>
   );
 }
