@@ -13,11 +13,27 @@
     cursor: pointer;
     padding: 6px 12px;
     border-radius: 30px;
-    transition: background-color 0.2s ease;
+    border: 1px dashed transparent;
+    background-color: var(--primary-light);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    background-origin: border-box;
 }
 
 .userZone__trigger:hover {
-    background-color: var(--primary-light);
+    background-color: var(--header-bg);
+    border: 1px dashed var(--primary);
+}
+
+@keyframes border-dance {
+    from {
+        outline: 1px dashed var(--primary);
+        outline-offset: -1px;
+    }
+
+    to {
+        outline: 1px dashed transparent;
+        outline-offset: 2px;
+    }
 }
 
 .userZone__avatarWrapper {
@@ -43,6 +59,7 @@
 .userZone__badge.active {
     transform: rotate(180deg);
     color: var(--primary);
+
 }
 
 .userZone__badge svg {
@@ -132,7 +149,7 @@
 /* Styl Usuń Konto (Danger) */
 .userZone__menuItem--danger .menuItem__label span,
 .userZone__menuItem--danger .menuItem__label svg {
-    color: #d32f2f ;
+    color: #d32f2f;
 }
 
 .userZone__menuItem--danger:hover .menuItem__item {

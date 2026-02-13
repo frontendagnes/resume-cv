@@ -9,7 +9,7 @@ export const accountMenuItems = [
   {
     id: "av",
     name: "Zmień Avatar",
-    href: "/change-avatar",
+    href: "/my-gallery",
     icon: AccountCircleIcon,
   },
   {

@@ -38,9 +38,9 @@ function Step1({ onSelectedImage, formData }) {
     }
   };
 
-  const handleSetDefault = async (imageId) => {
-    handleImageDefaultChange(imageId, dispatch);
-  };
+  // const handleSetDefault = async (imageId) => {
+  //   handleImageDefaultChange(imageId, dispatch);
+  // };
   return (
     <div>
       <div className="step1__header">
@@ -86,7 +86,7 @@ function Step1({ onSelectedImage, formData }) {
         handleDelete={handleDelete}
         selectedImageId={formData.selectedImage?.id}
         defaultImageId={preferences.defaultImageId}
-        onSetDefault={handleSetDefault}
+        // onSetDefault={handleSetDefault}
       />
     </div>
   );

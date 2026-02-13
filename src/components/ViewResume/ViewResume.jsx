@@ -6,7 +6,7 @@ import "./ViewResume.css";
 function ViewResume() {
   const [resume, setResume] = useState(null);
   const { id } = useParams();
-// console.log("res>>", resume);
+  // console.log("res>>", resume);
   useEffect(() => {
     const fetchResume = async () => {
       try {
@@ -140,6 +140,26 @@ function ViewResume() {
               {resume.skillsAll?.map((skill) => (
                 <span key={skill} className="tag primary">
                   {skill}
+                </span>
+              ))}
+            </div>
+          </section>
+          <section className="resume-section">
+            <h2 className="section-title">Języki</h2>
+            <div className="tag-container large">
+              {resume?.languages.map((lang) => (
+                <span key={lang.id} className="tag primary">
+                  {lang.language_name} {lang.level}
+                </span>
+              ))}
+            </div>
+          </section>
+          <section className="resume-section">
+            <h2 className="section-title">Linki</h2>
+            <div className="tag-container large">
+              {resume?.links.map((link) => (
+                <span key={link.id} className="tag primary">
+                  {link.label}: {link.url}
                 </span>
               ))}
             </div>

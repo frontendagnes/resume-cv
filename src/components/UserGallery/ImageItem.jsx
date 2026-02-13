@@ -6,15 +6,9 @@ import {
   ALERT_SUCCESS,
   ALERT_ERROR,
 } from "../../state/actionTypes.js";
-import {
-  defaultStyle,
-  defaultStyleAvatar,
-  defaultStyleDelete,
-} from "./muiStyle.jsx";
+import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
 //mui
 import DeleteIcon from "@mui/icons-material/Delete";
-import StarIcon from "@mui/icons-material/Star";
-import StarBorderIcon from "@mui/icons-material/StarBorder";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
 //components
@@ -26,8 +20,8 @@ function ImageItem({
   isSelect,
   selectImage,
   isSelected,
-  isDefault,
-  onSetDefault,
+  // isDefault,
+  // onSetDefault,
 }) {
   const [{ user }, dispatch] = useStateValue();
 
@@ -41,10 +35,10 @@ function ImageItem({
       imagePath: image.image_path,
     });
   };
-  const handleSetDefault = (e) => {
-    e.stopPropagation(); // Żeby nie zaznaczyć zdjęcia do CV przy okazji
-    onSetDefault(image.id);
-  };
+  // const handleSetDefault = (e) => {
+  //   e.stopPropagation(); // Żeby nie zaznaczyć zdjęcia do CV przy okazji
+  //   onSetDefault(image.id);
+  // };
 
   const handleSetAsAvatar = async (e) => {
     e.stopPropagation();
@@ -102,9 +96,7 @@ function ImageItem({
         )}
 
         <Tooltip
-          text={
-            isAvatar ? "To jest Twój avtra" : "Ustaw jako zdjęcie jako avatar"
-          }
+          text={isAvatar ? "To jest Twój avtra" : "Ustaw zdjęcie jako avatar"}
         >
           <div className="imageItem__icon" onClick={handleSetAsAvatar}>
             {isAvatar ? (

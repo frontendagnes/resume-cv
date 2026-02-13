@@ -23,7 +23,7 @@ function GalleryList({
               isSelect={isSelect}
               selectImage={selectImage}
               isSelected={image.id === selectedImageId}
-              onSetDefault={onSetDefault}
+              // onSetDefault={onSetDefault}
               isDefault={image.id === defaultImageId}
             />
           ))

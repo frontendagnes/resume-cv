@@ -11,7 +11,7 @@ import UserGallery from "./src/components/UserGallery/UserGallery";
 import PersonalData from "./src/components/PersonalData/PersonalData";
 import ViewResume from "./src/components/ViewResume/ViewResume";
 import DeleteAccount from "./src/components/DeleteAccount/DeleteAccount";
-import ChangeAvatar from "./src/components/ChangeAvatar/ChangeAvatar";
+
 export const routesConfig = {
   home: {
     index: true,
@@ -83,14 +83,6 @@ export const routesConfig = {
     element: (
       <Layout>
         <DeleteAccount />
-      </Layout>
-    ),
-  },
-  ChangeAvatar: {
-    path: "/change-avatar",
-    element: (
-      <Layout>
-        <ChangeAvatar />
       </Layout>
     ),
   },

@@ -39,7 +39,7 @@ function UserGallery() {
         images={images}
         handleDelete={handleDelete}
         defaultImageId={preferences.defaultImageId} // Przekazujemy ID domyślnego
-        onSetDefault={handleSetDefault}
+        // onSetDefault={handleSetDefault}
         // selectedImageId={preferences.defaultImageId}
       />
     </div>

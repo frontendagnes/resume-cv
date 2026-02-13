@@ -226,3 +226,41 @@ gap: 1.5rem;
     border: 1px dashed var(--error);
     padding: 1rem;
 }
+.step3__extras-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* Dwie kolumny obok siebie */
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.extras-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.step3__select {
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.extra-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f4f4f4;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.step-divider {
+    margin: 30px 0;
+    border: 0;
+    border-top: 1px solid #eee;
+}
