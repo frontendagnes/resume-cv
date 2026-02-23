@@ -1,32 +1,25 @@
-.setp__des {
-    color: var(--primary-hover);
-    text-align: center;
-    letter-spacing: 2px;
-    font-size: 1rem;
-}
-.preview-card__subtitle {
-    margin: 2px 0 8px 0;
-    color: #666;
-    font-weight: 500;
-    font-style: italic;
-    font-size: 0.9rem;
-}
-.step{
+/* ============================================================
+   1. BASE STEP LAYOUT (Ogólne kontenery)
+   ============================================================ */
+.step {
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 2.5rem;
 }
-.step__row{
+
+.step__row {
     width: 100%;
-}
-.step1__header {
     margin-bottom: 1.5rem;
-    padding: 1rem;
-    background-color: var(--input-bg);
-    border-radius: var(--radius);
-    border-left: 4px solid var(--border-light);
+    /* Zunifikowane z generic-step__row */
+}
+
+.step__des {
+    color: var(--primary-hover);
+    text-align: center;
+    letter-spacing: 2px;
+    font-size: 1rem;
 }
 
 .step-info {
@@ -36,6 +29,39 @@
     margin: 0;
 }
 
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.step-title svg {
+    color: var(--primary);
+}
+
+
+.step__error {
+    color: var(--error);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px dashed var(--error);
+    padding: 1rem;
+}
+
+/* ============================================================
+   2. STEP SPECIFIC (1: Zdjęcie, 2: Dane, 3: Skill/Extra)
+   ============================================================ */
+
+/* Step 1 - Photo */
+.step1__header {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: var(--input-bg);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--border-light);
+}
+
 .step1__selected-info {
     display: flex;
     justify-content: space-between;
@@ -43,13 +69,21 @@
     color: var(--primary);
     font-weight: 500;
 }
-.step1__selected-info img{
+
+.step1__selected-info img {
     width: 48px;
     height: 48px;
     border-radius: 5px;
     object-fit: cover;
     border: 2px solid var(--primary-light);
 }
+
+/* Step 2 - Personal Data */
+.step2__defaultData {
+    margin-bottom: 1.5rem;
+}
+
+/* Step 3 - Skills & Extras */
 .step3__input {
     display: flex;
     justify-content: center;
@@ -57,7 +91,18 @@
     gap: 5px;
 }
 
+.step3__input svg {
+    color: var(--primary);
+}
 
+.step3__extras {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+/* Listy tagów (Skills) */
 .step__list {
     list-style: none;
     padding: 0;
@@ -79,11 +124,75 @@
     font-weight: 500;
 }
 
-/* genericEnty */
+.extras-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    overflow: hidden;
+}
+
+.extras-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 15px;
+}
+
+.extras-form button {
+    background-color: var(--primary-light);
+    border: 1px dashed var(--primary-dark);
+    color: var(--text-muted);
+    width: 60%;
+}
+
+.extras-form button:hover {
+    filter: brightness(1);
+    border-style: solid;
+}
+
+.extra-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--white);
+    color: var(--text-muted);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.25s ease,
+        transform 0.2s ease;
+
+}
+
+.extra-item svg {
+    color: var(--error);
+    padding: 5px;
+}
+
+.extra-item svg:hover {
+    background: var(--error-bg)
+}
+
+.extra-item a {
+    text-decoration: none;
+    color: var(--text-muted);
+}
+
+.extra-item:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+/* ============================================================
+   3. GENERIC ENTRY (Edukacja, Doświadczenie, Kursy)
+   ============================================================ */
 .generic-step {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
 }
 
 .generic-step__form-box {
@@ -91,12 +200,19 @@
     padding: 1.5rem;
     border-radius: var(--radius);
     border: 1px dashed var(--border-light);
+    padding-top: 0px;
 }
 
 .generic-step__title {
     margin-bottom: 1.5rem;
     color: var(--primary);
     font-size: 1.1rem;
+}
+
+.generic-step__inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
 
 .generic-step__grid {
@@ -106,6 +222,12 @@
     margin-bottom: 1rem;
 }
 
+.generic-step__date-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
 .generic-step__skills-input {
     display: flex;
     align-items: center;
@@ -113,7 +235,11 @@
     gap: 0.5rem;
 }
 
-/* Styl kart podglądu */
+.generic-step__skills-section button svg {
+    color: var(--primary-dark);
+}
+
+/* Preview Cards */
 .generic-step__preview-list {
     position: relative;
     display: flex;
@@ -140,6 +266,20 @@
     box-shadow: var(--shadow-sm);
 }
 
+.preview-card__title {
+    margin: 4px 0;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+.preview-card__subtitle {
+    margin: 2px 0 8px 0;
+    color: #666;
+    font-weight: 500;
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
 .preview-card__period {
     font-size: 0.8rem;
     color: var(--text-muted);
@@ -147,10 +287,16 @@
     letter-spacing: 0.5px;
 }
 
-.preview-card__title {
-    margin: 4px 0;
-    font-size: 1rem;
-    color: var(--text-main);
+.preview-card__desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 8px 0;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .preview-card__skills {
@@ -172,95 +318,180 @@
 .preview-card__delete:hover {
     background-color: rgba(255, 0, 0, 0.05) !important;
 }
-.generic-step {
+
+/* ============================================================
+   4. CLAUSE & LEGAL
+   ============================================================ */
+.stepClause {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    margin-bottom: 1.5rem;
-}
-.generic-step__inputs{
-display: flex;
-flex-direction: column;
-gap: 1.5rem;
-}
-.generic-step__date-group {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* Start i End date obok siebie */
-    gap: 0.5rem;
-}
-
-.generic-step__row {
-    margin-bottom: 1.5rem;
-}
-
-.preview-card__desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    margin: 8px 0;
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    /* Ograniczenie do 2 linii w podglądzie */
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-.stepClause{
-    display: flex;
-    flex-direction: column;
-}
-.stepClause > h3{
-    margin-bottom: -10px;
-}
-.stepClause textarea{
-    width: 80%;
-    height: 150px;
+    gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-sm);
+    max-width: 800px;
     margin: 0 auto;
 }
 
-.step__error{
-    color: var(--error);
-    font-size: 0.9rem;
+.stepClause h3 {
+    color: var(--primary-dark);
+    font-size: 1.4rem;
+    margin: 0;
     font-weight: 600;
-    border: 1px dashed var(--error);
+}
+
+.step__info {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.stepClause__textarea {
+    width: 100%;
     padding: 1rem;
-}
-.step3__extras-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    /* Dwie kolumny obok siebie */
-    gap: 40px;
-    margin-top: 20px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    background-color: var(--input-bg);
+    border: 2px solid var(--border-light);
+    border-radius: var(--radius);
+    resize: vertical;
+    /* Pozwala zmieniać wysokość, ale nie szerokość */
+    transition: all 0.3s ease;
+    line-height: 2;
+    text-align: justify;
+    outline: none;
+    box-sizing: border-box;
 }
 
-.extras-form {
+.stepClause__textarea:focus {
+    border-color: var(--primary);
+    background-color: var(--white);
+    box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+.stepClause__textarea:hover {
+    border-color: var(--primary-hover);
+}
+
+/* Stylizacja dolnej notatki */
+.stepClause__footer-note {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 15px;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background-color: var(--primary-light);
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin: 0;
+    letter-spacing: 1px;
 }
 
-.step3__select {
-    padding: 12px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-    font-size: 14px;
+.stepClause__footer-note span {
+    color: var(--primary);
+    font-weight: bold;
 }
 
-.extra-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #f4f4f4;
-    padding: 5px 10px;
-    border-radius: 4px;
-    margin-bottom: 5px;
-    font-size: 0.9rem;
+
+.step-defautlChose .defaultBtn {
+    color: var(--primary);
+    background: var(--primary-light);
+    border: 2px dashed var(--primary);
+    transition: all 0.75 ease;
+
 }
 
-.step-divider {
-    margin: 30px 0;
-    border: 0;
-    border-top: 1px solid #eee;
+.step-defautlChose .defaultBtn:hover {
+    background: var(--primary-light);
+    border: 2px solid var(--primary-dark);
+    filter: brightness(1);
+}
+
+.step__required-info {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.asterisk {
+    color: var(--error);
+    /* Twoja zmienna dla czerwonego koloru */
+    margin-left: 2px;
+    font-weight: bold;
+}
+
+/* ============================================================
+   5. RESPONSIVE DESIGN (Media Queries)
+   ============================================================ */
+
+/* Tablety i mniejsze ekrany (poniżej 768px) */
+@media (max-width: 768px) {
+    .step {
+        gap: 1.5rem;
+    }
+
+    /* Grid 2:1 (np. w edukacji) zamieniamy na jedną kolumnę */
+    .generic-step__grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Grid dodatków (Step 3) */
+    .step3__extras {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* Poprawa szerokości klauzuli */
+    .stepClause textarea {
+        width: 100%;
+        /* Na mobile zajmujemy całą szerokość */
+        height: 200px;
+    }
+
+    /* Karty podglądu - układ pionowy przycisków */
+    .preview-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+    .preview-card__delete {
+        align-self: flex-end;
+        /* Przycisk usuwania do prawej strony */
+    }
+}
+
+/* Telefony (poniżej 480px) */
+@media (max-width: 480px) {
+    .generic-step__date-group {
+        grid-template-columns: 1fr;
+        /* Daty jedna pod drugą */
+    }
+
+    .step1__header {
+        padding: 0.75rem;
+    }
+
+    .step1__selected-info {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .step__item {
+        width: 100%;
+        /* Tagi (umiejętności) zajmują całą linię */
+        justify-content: center;
+        padding: 8px;
+    }
+
+    .generic-step__form-box {
+        padding: 1rem;
+        padding-top: 0px;
+    }
 }

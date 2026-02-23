@@ -1,11 +1,7 @@
 import "./ImageItem.css";
-import { setAvatrFromGalleryApi } from "../../api/userFunctions.jsx";
+
 import { useStateValue } from "../../state/StateProvider.jsx";
-import {
-  UPDATE_AVATAR,
-  ALERT_SUCCESS,
-  ALERT_ERROR,
-} from "../../state/actionTypes.js";
+import useAvatarActions from "../../hooks/useAvatarActions.jsx";
 import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
 //mui
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -23,7 +19,8 @@ function ImageItem({
   // isDefault,
   // onSetDefault,
 }) {
-  const [{ user }, dispatch] = useStateValue();
+  const [{ user }] = useStateValue();
+  const { setAsAvatar } = useAvatarActions();
 
   const isAvatar = user && user.avatarUrl === image.image_path;
 
@@ -35,26 +32,9 @@ function ImageItem({
       imagePath: image.image_path,
     });
   };
-  // const handleSetDefault = (e) => {
-  //   e.stopPropagation(); // Żeby nie zaznaczyć zdjęcia do CV przy okazji
-  //   onSetDefault(image.id);
-  // };
-
-  const handleSetAsAvatar = async (e) => {
+  const handleSetAsAvatar = (e) => {
     e.stopPropagation();
-    try {
-      const data = await setAvatrFromGalleryApi(image.id);
-
-      // Aktualizujemy Redux, żeby miniaturka w menu od razu się zmieniła
-      dispatch({
-        type: UPDATE_AVATAR,
-        payload: data.avatarUrl,
-      });
-
-      dispatch({ type: ALERT_SUCCESS, item: "Ustawiono zdjęcie profilowe!" });
-    } catch (err) {
-      dispatch({ type: ALERT_ERROR, item: "Nie udało się ustawić avatara." });
-    }
+    setAsAvatar(image.id);
   };
   return (
     <div
@@ -63,7 +43,7 @@ function ImageItem({
     >
       {isAvatar && (
         <div className="avatar-badge">
-          <Tooltip text="Zdjęcie porfilowe">
+          <Tooltip text="Zdjęcie profilowe">
             <AccountCircleIcon
               fontSize="medium"
               style={{
@@ -85,18 +65,13 @@ function ImageItem({
       <p>Wgrano: {new Date(image.uploaded_at).toLocaleDateString()}</p>
       <div className="imageItem__actions">
         {isSelect && typeof selectImage === "function" && (
-          <button
-            type="button"
-            onClick={() =>
-              selectImage({ id: image.id, imagePath: image.image_path })
-            }
-          >
+          <button type="button" onClick={handleSelect}>
             Wybierz zdjęcie
           </button>
         )}
 
         <Tooltip
-          text={isAvatar ? "To jest Twój avtra" : "Ustaw zdjęcie jako avatar"}
+          text={isAvatar ? "To jest Twój avtar" : "Ustaw zdjęcie jako avatar"}
         >
           <div className="imageItem__icon" onClick={handleSetAsAvatar}>
             {isAvatar ? (

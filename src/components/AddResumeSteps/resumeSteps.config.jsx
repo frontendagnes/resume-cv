@@ -1,12 +1,14 @@
-import Step from "./Step";
-import Step1 from "./Step1";
-import Step2 from "./Step2";
-import Step3 from "./Step3";
+import StepTitle from "./StepTitle";
+import StepImage from "./StepImage";
+import StepPersonalData from "./StepPersonalData";
+import StepSkills from "./StepSkills";
 import StepClause from "./StepClause";
 import StepGenericEntry from "./StepGenericEntry";
 import SchoolIcon from "@mui/icons-material/School";
 import HomeWorkIcon from "@mui/icons-material/HomeWork";
 import PsychologyAltIcon from "@mui/icons-material/PsychologyAlt";
+//validates
+import { validateStep0 } from "./validateSteps";
 import { validatePersonalData } from "../PersonalData/validationPerson";
 
 export const RESUME_STEPS = [
@@ -14,21 +16,24 @@ export const RESUME_STEPS = [
     id: 0,
     key: "title",
     label: "Tytuł i stanowisko",
-    component: Step,
+    component: StepTitle,
     getProps: (formHelper) => ({
       formData: formHelper.formData,
       errors: formHelper.errors,
       // onFormData: formHelper.setFormData,
       handleChange: formHelper.handleChange,
     }),
-    canProceed: () => true,
-    validate: null,
+    canProceed: (formData) => {
+      const errors = validateStep0(formData);
+      return Object.keys(errors).length === 0;
+    },
+    validate: (formData) => validateStep0(formData), // ✅ dodaj walidację dla tego kroku
   },
   {
     id: 1,
     key: "photo",
     label: "Zdjęcie",
-    component: Step1,
+    component: StepImage,
     getProps: (formHelper) => ({
       formData: formHelper.formData,
       onSelectedImage: formHelper.setFormData,
@@ -40,7 +45,7 @@ export const RESUME_STEPS = [
     id: 2,
     key: "personal",
     label: "Dane osobowe",
-    component: Step2,
+    component: StepPersonalData,
     getProps: (formHelper) => ({
       formData: formHelper.formData,
       handleChange: formHelper.handleChangeTip,
@@ -60,7 +65,7 @@ export const RESUME_STEPS = [
     id: 3,
     key: "skills",
     label: "Umiejętności",
-    component: Step3,
+    component: StepSkills,
     getProps: (formHelper) => ({
       formData: formHelper.formData,
       onFormData: formHelper.setFormData,

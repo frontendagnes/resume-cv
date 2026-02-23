@@ -64,3 +64,30 @@ export const listVariants = {
     },
   },
 };
+
+//extrasList
+
+export const extrasListVariants = {
+  initial: {
+    opacity: 0,
+    x: -15,
+  },
+  animate: {
+    opacity: 1,
+    x: 0,
+    transition: {
+      type: "tween",
+      ease: "easeOut",
+      duration: 0.3,
+    },
+  },
+  exit: {
+    opacity: 0,
+    x: 60, // Płynne wysunięcie w prawo
+    transition: {
+      type: "tween",
+      ease: "easeIn",
+      duration: 0.2,
+    },
+  },
+};

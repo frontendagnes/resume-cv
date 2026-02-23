@@ -1,5 +1,19 @@
-import "./ButtonApp.css";
 import { Button } from "@mui/material";
+
+export const buttonAppBase = {
+  /* Tylko kształt i typografia */
+  padding: "10px 25px",
+  borderRadius: "8px",
+  fontWeight: "600",
+  textTransform: "none",
+  transition: "all 0.3s ease",
+  boxShadow: "var(--shadow-sm)",
+  "&:hover": {
+    filter: "brightness(0.9)",
+    transform: "translateY(-2px)",
+    boxShadow: "0 5px 15px rgba(123, 31, 162, 0.2)",
+  },
+};
 function ButtonApp({
   type = "button",
   text,
@@ -22,6 +36,7 @@ function ButtonApp({
             backgroundColor: "var(--primary-hover)",
           },
         }),
+        ...buttonAppBase,
         ...style,
       }}
       {...rest}

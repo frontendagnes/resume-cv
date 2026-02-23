@@ -1,11 +1,10 @@
-import React from "react";
 //mui
 import TitleIcon from "@mui/icons-material/Title";
 import AdsClickIcon from "@mui/icons-material/AdsClick";
 //components
 import InputField from "../InputField/InputField";
 
-function Step({ formData, handleChange, errors }) {
+function StepTitle({ formData, handleChange, errors }) {
   return (
     <div className="step">
       <div className="step__row">
@@ -16,6 +15,7 @@ function Step({ formData, handleChange, errors }) {
           label="Podaj tutuł pod jakim chcesz zapisać CV"
           icon={<TitleIcon />}
           error={errors.title}
+          required={true}
         />
       </div>
       <div className="step__row">
@@ -32,4 +32,4 @@ function Step({ formData, handleChange, errors }) {
   );
 }
 
-export default Step;
+export default StepTitle;

@@ -29,13 +29,13 @@ function PersonalDataTipsList({ formData, onFormData, onIsViewTips }) {
       });
       onIsViewTips(false); // Zamknij po wyborze
     },
-    [onFormData, onIsViewTips]
+    [onFormData, onIsViewTips],
   );
 
   const { selectedIndex, changeIndex } = useListNavigation(
     filteredData,
     onIsViewTips,
-    fillFields
+    fillFields,
   );
 
   const handleClick = useCallback(
@@ -43,7 +43,7 @@ function PersonalDataTipsList({ formData, onFormData, onIsViewTips }) {
       changeIndex(item, index);
       fillFields(item);
     },
-    [changeIndex, fillFields]
+    [changeIndex, fillFields],
   );
 
   useEffect(() => {
@@ -53,7 +53,7 @@ function PersonalDataTipsList({ formData, onFormData, onIsViewTips }) {
       filteredData.length > 0
     ) {
       const activeElement = listContainerRef.current.querySelector(
-        `.personalDataTipsList__item--active`
+        `.personalDataTipsList__item--active`,
       );
       if (activeElement) {
         activeElement.scrollIntoView({
@@ -65,40 +65,34 @@ function PersonalDataTipsList({ formData, onFormData, onIsViewTips }) {
   }, [selectedIndex, filteredData]);
 
   if (filteredData.length === 0) {
-    return (
-      <div className="personalDataTipsList--empty">
-        Nic nie odpowiada wpisanej frazie, wporwadź nowe dane!
-      </div>
-    );
+    return null;
   }
 
   return (
     <div className="personalDataTipsList">
       <ul ref={listContainerRef}>
         <AnimatePresence initial={true}>
-        {filteredData.map(
-          (
-            item,
-            index
-          ) => (
-          <motion.li
+          {filteredData.map((item, index) => (
+            <motion.li
               key={item.id}
               layout
-
-              onClick={() => {handleClick(item, index)}}
+              onClick={() => {
+                handleClick(item, index);
+              }}
               className={`personalDataTipsList__item ${
                 selectedIndex === index
                   ? "personalDataTipsList__item--active"
                   : ""
               }`}
             >
+              <strong>
+                {item.firstName} {item.lastName}
+              </strong>
               <div>
-                {item.firstName} {item.lastName} {item.phone} {item.email}{" "}
-                {item.city}
+                {item.email} • {item.phone} • {item.city}
               </div>
             </motion.li>
-          )
-        )}
+          ))}
         </AnimatePresence>
       </ul>
     </div>

@@ -7,7 +7,7 @@ function GalleryList({
   isSelect,
   selectImage,
   selectedImageId,
-  onSetDefault,
+  // onSetDefault,
   defaultImageId,
 }) {
   return (

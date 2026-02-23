@@ -12,6 +12,7 @@ function InputField({
   type = "text",
   noBorder = false,
   style,
+  required,
   ...rest
 }) {
   return (
@@ -33,6 +34,7 @@ function InputField({
       }
       variant="outlined"
       fullWidth
+      required={required}
       sx={{
         "& .MuiOutlinedInput-root": {
           backgroundColor: noBorder ? "transparent" : "var(--input-bg)",
@@ -72,6 +74,10 @@ function InputField({
           whiteSpace: "nowrap",
           minHeight: "20px",
           margin: "4px 0 0 0",
+        },
+        "& .MuiFormLabel-asterisk": {
+          color: "var(--error)", // lub "var(--primary)"
+          fontWeight: "bold",
         },
         ...style,
       }}

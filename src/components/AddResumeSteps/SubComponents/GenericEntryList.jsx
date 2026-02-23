@@ -1,10 +1,10 @@
-import "./Step.css";
+import "../Step.css";
 import { motion, AnimatePresence } from "framer-motion";
-import { listVariants, cardVariants } from "./animationVariants";
+import { listVariants, cardVariants } from "../animationVariants";
 // mui
 import IconButton from "@mui/material/IconButton";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
-
+import EditIcon from "@mui/icons-material/Edit";
 /**
  * @param {Array} entries - lista obiektów danych
  * @param {function} onAdd - funkcja do aktualizacji listy (używana tutaj do usuwania)
@@ -14,6 +14,8 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
 function GenericEntryList({
   entries,
   onAdd,
+  onEdit,
+  editingIndex,
   primaryKey = "title",
   secondaryKey,
 }) {
@@ -64,6 +66,27 @@ function GenericEntryList({
             </div>
 
             <div className="preview-card__actions">
+              <IconButton
+                onClick={() => onEdit(index)}
+                // Zmieniamy kolor na success lub inny, gdy ten element jest edytowany
+                color={editingIndex === index ? "success" : "primary"}
+                size="small"
+                sx={{
+                  backgroundColor:
+                    editingIndex === index
+                      ? "rgba(76, 175, 80, 0.1)"
+                      : "transparent",
+                  "&:hover": {
+                    backgroundColor:
+                      editingIndex === index
+                        ? "rgba(76, 175, 80, 0.2)"
+                        : "rgba(25, 118, 210, 0.1)",
+                  },
+                }}
+              >
+                {/* Możesz nawet zmienić ikonę na "Check" lub "Close" w trakcie edycji */}
+                <EditIcon />
+              </IconButton>
               <IconButton
                 onClick={() => onAdd(entries.filter((_, i) => i !== index))}
                 color="error"

@@ -51,6 +51,7 @@ export const updateDefaultImage = async (imageId) => {
       body: JSON.stringify({ imageId }),
     });
     if (!response.ok) {
+
       throw new Error(
         "Błąd serwera - zapis zjęcia domyślnego nie powiódł się!",
       );

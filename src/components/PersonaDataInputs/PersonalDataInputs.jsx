@@ -1,4 +1,4 @@
-// import "./PersonalDataInputs.css";
+import { Fragment } from "react";
 import "./PersonalDataInputs.css";
 //mui
 import PersonIcon from "@mui/icons-material/Person";
@@ -10,7 +10,14 @@ import IconButton from "@mui/material/IconButton";
 
 // //components
 import InputField from "../InputField/InputField";
-function PersonalDataInputs({ formData, handleChange, errors }) {
+function PersonalDataInputs({
+  formData,
+  handleChange,
+  errors,
+  isTips = false,
+  tipsComponent = null,
+  requierd
+}) {
   // Konfiguracja pól
   const fields = [
     { name: "firstName", label: "Podaj imię", icon: <PersonIcon /> },
@@ -27,42 +34,45 @@ function PersonalDataInputs({ formData, handleChange, errors }) {
   return (
     <div className="personalDataInputs">
       {fields.map((field) => (
-        <div
-          key={field.name}
-          className={`personalDataInputs__row ${
-            errors[field.name] ? "error" : ""
-          }`}
-        >
-          <InputField
-            name={field.name}
-            label={field.label}
-            value={formData[field.name] || ""}
-            onChange={handleChange}
-            icon={field.icon}
-            error={errors[field.name]}
-            noBorder={true}
-          />
+        <Fragment key={field.name}>
+          <div
+            className={`personalDataInputs__row ${
+              errors[field.name] ? "error" : ""
+            }`}
+          >
+            <InputField
+              name={field.name}
+              label={field.label}
+              value={formData[field.name] || ""}
+              onChange={handleChange}
+              icon={field.icon}
+              error={errors[field.name]}
+              noBorder={true}
+              required={requierd}
+            />
 
-          {formData[field.name] && (
-            <IconButton
-              className="personalDataInputs__clearBtn"
-              size="small"
-              onClick={() =>
-                handleChange({ target: { name: field.name, value: "" } })
-              }
-              sx={{
-                color: "var(--text-muted)",
-                borderColor: "transparent",
-                "&:hover": {
-                  color: "var(--error)",
-                  backgroundColor: "var(--error-bg)",
-                },
-              }}
-            >
-              <ClearIcon fontSize="small" />
-            </IconButton>
-          )}
-        </div>
+            {formData[field.name] && (
+              <IconButton
+                className="personalDataInputs__clearBtn"
+                size="small"
+                onClick={() =>
+                  handleChange({ target: { name: field.name, value: "" } })
+                }
+                sx={{
+                  color: "var(--text-muted)",
+                  borderColor: "transparent",
+                  "&:hover": {
+                    color: "var(--error)",
+                    backgroundColor: "var(--error-bg)",
+                  },
+                }}
+              >
+                <ClearIcon fontSize="small" />
+              </IconButton>
+            )}
+          </div>
+          {isTips && field.name === "firstName" && tipsComponent}
+        </Fragment>
       ))}
     </div>
   );

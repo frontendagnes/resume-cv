@@ -1,6 +1,5 @@
 import "./UserGallery.css";
-// import "./ImageItem.css";
-import { handleImageDefaultChange } from "../../utility/preferenceHelpers";
+
 import { useStateValue } from "../../state/StateProvider";
 import useImage from "../../hooks/useImage";
 //components
@@ -8,7 +7,7 @@ import GalleryList from "./GalleryList";
 import UploadImage from "../UploadImage/UploadImage";
 
 function UserGallery() {
-  const [{ preferences }, dispatch] = useStateValue();
+  const [{ preferences }] = useStateValue();
   const {
     handleImageChange,
     handleSubmit,
@@ -20,9 +19,9 @@ function UserGallery() {
     setPreview,
   } = useImage();
 
-  const handleSetDefault = async (imageId) => {
-    handleImageDefaultChange(imageId, dispatch);
-  };
+  // const handleSetDefault = async (imageId) => {
+  //   handleImageDefaultChange(imageId, dispatch);
+  // };
 
   if (listLoading) return <p>Ładowanie zdjęć...</p>;
 

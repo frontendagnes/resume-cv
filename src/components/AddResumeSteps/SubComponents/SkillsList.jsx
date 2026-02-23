@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { skillItemVariants } from "./animationVariants";
+import { skillItemVariants } from "../animationVariants";
 //mui
 import CloseIcon from "@mui/icons-material/Close";
 import IconButton from "@mui/material/IconButton";

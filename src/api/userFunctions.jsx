@@ -19,7 +19,7 @@ export const upadateUserAvatarApi = async (imageId) => {
   }
 };
 
-export const setAvatrFromGalleryApi = async (imageId) => {
+export const setAvatarFromGalleryApi = async (imageId) => {
   const token = localStorage.getItem("token");
   try {
     const response = await fetch(`${API_URL}/set-avatar`, {
