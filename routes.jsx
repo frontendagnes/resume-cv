@@ -11,7 +11,7 @@ import UserGallery from "./src/components/UserGallery/UserGallery";
 import PersonalData from "./src/components/PersonalData/PersonalData";
 import ViewResume from "./src/components/ViewResume/ViewResume";
 import DeleteAccount from "./src/components/DeleteAccount/DeleteAccount";
-
+import NotFound from "./src/components/NotFaund/NotFaund";
 export const routesConfig = {
   home: {
     index: true,
@@ -85,6 +85,10 @@ export const routesConfig = {
         <DeleteAccount />
       </Layout>
     ),
+  },
+  notFaund: {
+    path: "*",
+    element: <NotFound />,
   },
   // element: ({ invoices }) => (
   //   <Layout>
