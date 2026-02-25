@@ -4,7 +4,7 @@
 }
 
 /* Lista */
-.personalDataList ul {
+.personalDataList>ul {
     list-style: none;
     padding: 0;
     margin: 0;
@@ -14,7 +14,7 @@
 }
 
 /* Pojedynczy rekord */
-.personalDataList li {
+.personalDataList>ul>li {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -28,13 +28,13 @@
     transition: box-shadow 0.25s ease, transform 0.2s ease;
 }
 
-.personalDataList li:hover {
+.personalDataList>ul>li:hover {
     box-shadow: var(--shadow-lg);
     transform: translateY(-1px);
 }
 
 /* Dane osobowe */
-.personalDataList li>div:first-child {
+.personalDataList>ul>li>div:first-child {
     color: var(--text-main);
     font-size: 14px;
     display: flex;
@@ -63,14 +63,14 @@
 
 /* Delete – delikatne ostrzeżenie */
 .personalDataList__icon--error svg {
-    color: var(--error) ;
+    color: var(--error);
 }
 
 .personalDataList__icon--error svg:hover {
     color: var(--error-hover);
 }
 
-.default-badge{
+.default-badge {
     color: var(--primary);
     font-weight: 600;
     letter-spacing: 1px;

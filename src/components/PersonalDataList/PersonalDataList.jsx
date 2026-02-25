@@ -7,6 +7,7 @@ import {
   ALERT_SUCCESS,
   SET_PREFERENCES,
 } from "../../state/actionTypes";
+import usePagination from "../../hooks/usePagination";
 import { useStateValue } from "../../state/StateProvider";
 import { deletePersonalData } from "../../api/personalFunctions";
 import { fetchPersonalData } from "../../api/fetchFunctions";
@@ -18,10 +19,16 @@ import {
 //components
 import PersonalDataEditModal from "../PersonalDataEditModal/PersonalDataEditModal";
 import PersonalDataItem from "./PersonalDataItem";
-
+import PaginationUX from "../PaginationUX/PaginationUX";
 function PersonalDataList() {
   const [editItem, setEditItem] = useState(null);
   const [{ personalData, preferences }, dispatch] = useStateValue();
+
+  const ITEM_PER_PAGE =
+    parseInt(import.meta.env.VITE_APP_ITEM_PER_PAGE, 10) || 4;
+
+  const { currentPage, currentPageData, totalPages, handlePageChange } =
+    usePagination(personalData, ITEM_PER_PAGE);
 
   const handleConfirmDelete = (personaId) => {
     dispatch({
@@ -72,7 +79,7 @@ function PersonalDataList() {
   return (
     <div className="personalDataList">
       <ul>
-        {personalData.map((item) => (
+        {currentPageData.map((item) => (
           <PersonalDataItem
             key={item.id}
             item={item}
@@ -83,6 +90,12 @@ function PersonalDataList() {
           />
         ))}
       </ul>
+      <PaginationUX
+        totalPages={totalPages}
+        currentPage={currentPage}
+        handlePageChange={handlePageChange}
+        size="small"
+      />
       {editItem && (
         <PersonalDataEditModal
           data={editItem}

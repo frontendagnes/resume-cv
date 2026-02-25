@@ -1,5 +1,9 @@
+import usePagination from "../../hooks/usePagination";
+import useItemsPerPage from "../../hooks/useItemsPerPage";
+//components
 import ImageItem from "./ImageItem";
 import EmptyContainer from "./EmptyContainer";
+import PaginationUX from "../PaginationUX/PaginationUX";
 
 function GalleryList({
   images,
@@ -7,15 +11,19 @@ function GalleryList({
   isSelect,
   selectImage,
   selectedImageId,
-  // onSetDefault,
   defaultImageId,
 }) {
+  const itemsPerPage = useItemsPerPage();
+
+  const { currentPage, currentPageData, totalPages, handlePageChange } =
+    usePagination(images, itemsPerPage);
+
   return (
     <>
       {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}
       <div className="gallery__grid">
         {images.length > 0 ? (
-          images.map((image) => (
+          currentPageData.map((image) => (
             <ImageItem
               key={image.id}
               image={image}
@@ -23,7 +31,6 @@ function GalleryList({
               isSelect={isSelect}
               selectImage={selectImage}
               isSelected={image.id === selectedImageId}
-              // onSetDefault={onSetDefault}
               isDefault={image.id === defaultImageId}
             />
           ))
@@ -31,6 +38,12 @@ function GalleryList({
           <EmptyContainer />
         )}
       </div>
+      <PaginationUX
+        totalPages={totalPages}
+        currentPage={currentPage}
+        handlePageChange={handlePageChange}
+        size="medium"
+      />
     </>
   );
 }
