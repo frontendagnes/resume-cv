@@ -1,9 +1,9 @@
 import { useMemo } from "react";
 import {
-  notFaundContainer,
-  notFaundImage,
-  notFaundLogo,
-  notFaundStyles,
+  notFoundContainer,
+  notFoundImage,
+  notFoundLogo,
+  notFoundStyles,
   notFoundButton,
   notFoundTypographyBody1,
   notFoundSvgWrapper,
@@ -28,13 +28,13 @@ function NotFound() {
   }, []);
 
   return (
-    <Box sx={notFaundStyles}>
-      <Box sx={notFaundLogo}>
+    <Box sx={notFoundStyles}>
+      <Box sx={notFoundLogo}>
         <Logo position="static" width="170px" />
       </Box>
       <Container maxWidth="md">
-        <Box sx={notFaundContainer}>
-          <Box sx={notFaundImage}>
+        <Box sx={notFoundContainer}>
+          <Box sx={notFoundImage}>
             <ErrorOutlineIcon fontSize="inherit" />
           </Box>
 

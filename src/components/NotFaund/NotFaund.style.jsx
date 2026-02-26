@@ -1,5 +1,5 @@
 //mui styles
-export const notFaundStyles = {
+export const notFoundStyles = {
   position: "relative",
   minHeight: "100vh",
   backgroundColor: "var(--header-bg)",
@@ -7,7 +7,7 @@ export const notFaundStyles = {
   alignItems: "center",
   overflow: "hidden",
 };
-export const notFaundLogo = {
+export const notFoundLogo = {
   position: "absolute",
   top: "20px",
   left: "20px",
@@ -21,19 +21,24 @@ export const notFaundLogo = {
     to: { transform: "rotate(6deg)" },
   },
 };
-export const notFaundContainer = {
+export const notFoundContainer = {
   textAlign: "center",
   py: 4,
   position: "relative",
 };
-export const notFaundImage = {
+export const notFoundImage = {
   fontSize: "110px",
   color: "var(--primary)",
   mb: 2,
 };
 
 export const notFoundSvgWrapper = {
-  width: { xs: "280px", md: "450px" },
+  width: "90%",
+  maxWidth: {
+    xs: "260px",
+    sm: "340px",
+    md: "450px",
+  },
   margin: "0 auto",
   mb: 4,
   "& svg": {
@@ -44,9 +49,10 @@ export const notFoundSvgWrapper = {
 
   // 1. Animacja chmur (delikatne przesuwanie lewo-prawo)
   "& path[fill='#f0f0f0']": {
-    animation: "cloudMove 6s ease-in-out infinite alternate",
+    fill: "var(--primary-light)",
+    filter: "drop-shadow(0px 2px 4px var(--primary))",
+    animation: "cloudMove 5s ease-in-out infinite alternate",
   },
-
   // 2. Animacja "kwiatka" / rośliny w środku (pulsowanie lub lekkie bujanie)
   "& path[fill='var(--primary)'], & path[fill='var(--primary-hover)']": {
     transformOrigin: "bottom center",
@@ -55,22 +61,34 @@ export const notFoundSvgWrapper = {
 
   // 3. Animacja kropek (śniegu/pyłku) - niech mrugają
   "& circle:not([fill='var(--primary)'])": {
-    animation: "twinkle 2s ease-in-out infinite",
+    fill: "var(--primary-dark)",
+    animation: "twinkle 3s ease-in-out infinite",
   },
-
+  // 4. GÓRY - Zmieniamy surowy szary na liliowy i jasny fiolet
+  "& path[fill='#f2f2f2']": {
+    fill: "var(--primary-light)", // Najjaśniejszy fiolet
+    opacity: 0.8,
+  },
+  "& path[fill='#e4e4e4']": {
+    fill: "var(--border-light)", // Delikatnie ciemniejszy odcień fioletu
+  },
+  // 5. LINIA PODŁOŻA (Zamiast #cacaca)
+  "& path[fill='#cacaca']": {
+    fill: "var(--border-light)",
+  },
   "@keyframes cloudMove": {
     from: { transform: "translateX(-15px)" },
     to: { transform: "translateX(15px)" },
   },
 
   "@keyframes sway": {
-    from: { transform: "rotate(-2deg)" },
-    to: { transform: "rotate(2deg)" },
+    from: { transform: "rotate(-5deg)" },
+    to: { transform: "rotate(5deg)" },
   },
 
   "@keyframes twinkle": {
-    "0%, 100%": { opacity: 0.4 },
-    "50%": { opacity: 1 },
+    "0%, 100%": { opacity: 0.3 },
+    "50%": { opacity: 0.7 },
   },
 };
 export const notFoundTypographyH4 = {
