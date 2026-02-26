@@ -12,6 +12,8 @@ import InputField from "../../InputField/InputField";
 import ButtonApp from "../../ButtonApp/ButtonApp";
 import AntySpam from "../../AntySpam/AntySpam";
 import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
+import EmailIllustration from "./EmailIllustration";
+import { Typography } from "@mui/material";
 
 const initialState = {
   email: "",
@@ -45,7 +47,7 @@ function ResetEmail() {
     try {
       const data = await resetEmail(token, formData.email, formData.password);
 
-      const { email: responseEmail, username,  id: userId } = data.user;
+      const { email: responseEmail, username, id: userId } = data.user;
       dispatch({
         type: SET_USER,
         email: responseEmail,
@@ -66,32 +68,54 @@ function ResetEmail() {
     <div className="resetEmail">
       <h3>Zmiana adresu email</h3>
       <form onSubmit={handleSubmit} className="shadow">
-        <div className="resetEmail__fields">
-          <InputField
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-            label="Wprowadź obecne hasło dla bezpieczeństwa"
-            icon={<KeyIcon />}
-            type="password"
-            error={errors.password}
-          />
+        <div className="resetEmail__icon">
+          <div>
+            <Typography
+              variant="h5"
+              fontWeight="bold"
+              sx={{ color: "var(--primary-dark)", mb: 1 }}
+            >
+              Twój adres e-mail
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{ color: "var(--text-muted)", lineHeight: 1.6 }}
+            >
+              Adres e-mail jest kluczowym elementem Twojego profilu. Służy do{" "}
+              <strong>logowania</strong>, odzyskiwania hasła oraz otrzymywania
+              ważnych powiadomień systemowych.
+            </Typography>
+          </div>
+          <EmailIllustration />
         </div>
-        <div className="resetEmail__fields">
-          <InputField
-            label="Wprowadź nowy email"
-            type="email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-            icon={<EmailIcon />}
-            error={errors.email}
-          />
+        <div className="resetEmail__wrapper">
+          <div className="resetEmail__fields">
+            <InputField
+              name="password"
+              value={formData.password}
+              onChange={handleChange}
+              label="Wprowadź obecne hasło dla bezpieczeństwa"
+              icon={<KeyIcon />}
+              type="password"
+              error={errors.password}
+            />
+          </div>
+          <div className="resetEmail__fields">
+            <InputField
+              label="Wprowadź nowy email"
+              type="email"
+              name="email"
+              value={formData.email}
+              onChange={handleChange}
+              icon={<EmailIcon />}
+              error={errors.email}
+            />
+          </div>
+          <div className="resetEmail__action">
+            <ButtonApp type="submit" text="Zmień email" />
+          </div>
+          <AntySpam test={testValue} setTest={setTestValue} />
         </div>
-        <div className="resetEmail__action">
-          <ButtonApp type="submit" text="Zmień email" />
-        </div>
-        <AntySpam test={testValue} setTest={setTestValue} />
       </form>
       <div className="resume-error-message">{message}</div>
       {antySpamError && <ValidationErrorMessage text={antySpamError} />}

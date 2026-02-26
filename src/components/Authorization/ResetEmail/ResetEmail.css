@@ -1,18 +1,70 @@
 .resetEmail {
-    max-width: 500px;
+    max-width: 90%;
     margin: 40px auto;
     padding: 20px;
 }
 
-.resetEmail form {
-    padding-top: 3rem;
+.resetEmail>h3 {
+    font-size: 1.8rem;
+    color: var(--primary-dark);
+    margin-bottom: 2rem;
+    margin-top: -2rem;
+    font-weight: 700;
+
 }
-.resetEmail__fields{
+
+.resetEmail form {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+}
+
+.resetEmail__wrapper {
+    flex: 1.3;
+    border: 1px dashed var(--primary-dark);
+    padding: 40px;
+    border-radius: var(--radius);
+    background-color: var(--header-bg);
+}
+
+.resetEmail__icon h5 {
+    color: var(--primary-dark);
+}
+
+.resetEmail__icon p {
+    color: var(--text-muted);
+    max-width: 300px;
+    /* text-align: justify; */
+}
+
+.resetEmail__fields {
     margin-bottom: 2rem;
 }
+
 .resetEmail__action {
     margin-top: 20px;
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+@media (max-width: 850px) {
+    .resetEmail form {
+        flex-direction: column-reverse;
+        padding: 20px;
+    }
+
+    .resetEmail__icon {
+        text-align: center;
+        align-items: center;
+    }
+
+    .resetEmail__wrapper {
+        width: 100%;
+        padding: 25px;
+    }
 }

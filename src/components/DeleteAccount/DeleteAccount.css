@@ -1,70 +1,86 @@
 .deleteAccount {
-    max-width: 500px;
-    margin: 20px auto;
+    max-width: 1000px;
+    margin: 40px auto;
     padding: 20px;
-    animation: fadeIn 0.3s ease;
 }
 
-.deleteAccount__header {
+.deleteAccount form {
+    background-color: var(--white);
+    border-radius: var(--radius);
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Lewa sekcja */
+.deleteAccount__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Specyficzny box ostrzegawczy pod SVG */
+.deleteAccount__warning-box {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-    color: var(--text-main);
-}
-
-.deleteAccount__icon {
-    color: var(--error);
-    font-size: 2rem !important;
-}
-
-.deleteAccount__warning {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
+    gap: 10px;
     background-color: var(--error-bg);
-    border: 1px solid rgba(211, 47, 47, 0.2);
-    padding: 15px;
-    border-radius: var(--radius);
-    margin-bottom: 25px;
+    padding: 12px;
+    border-radius: 8px;
     color: var(--error);
-    font-size: 0.9rem;
-    line-height: 1.5;
+    margin-top: 20px;
+    border: 1px solid rgba(211, 47, 47, 0.1);
 }
 
-.deleteAccount__warning svg {
-    flex-shrink: 0;
-}
-
-.deleteAccount__form {
-    background: var(--white);
-    padding: 25px;
+/* Prawa sekcja (formularz) */
+.deleteAccount__wrapper {
+    flex: 1.2;
+    background-color: var(--header-bg);
+    /* Bardzo delikatny czerwony odcień */
+    border: 1px dashed var(--primary-dark);
+    padding: 40px;
     border-radius: var(--radius);
-    border: 1px solid var(--border-light);
+}
+
+.deleteAccount__row {
+    margin-bottom: 1.5rem;
 }
 
 .deleteAccount__actions {
     margin-top: 25px;
+    display: flex;
+    justify-content: center;
 }
 
-/* Specjalna stylizacja przycisku dla usuwania */
+/* Styl przycisku błędu */
 .deleteAccount .btn-danger button {
     background-color: var(--error) !important;
-    transition: background 0.3s ease;
 }
 
 .deleteAccount .btn-danger button:hover {
     background-color: var(--error-hover) !important;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
+/* Responsywność */
+@media (max-width: 850px) {
+    .deleteAccount form {
+        flex-direction: column;
+        padding: 20px;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .deleteAccount__info {
+        text-align: center;
+    }
+
+    .deleteAccount__warning-box {
+        justify-content: center;
+    }
+
+    .deleteAccount__wrapper {
+        width: 100%;
+        padding: 25px;
     }
 }
