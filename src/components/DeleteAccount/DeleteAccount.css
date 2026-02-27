@@ -54,7 +54,11 @@
     display: flex;
     justify-content: center;
 }
-
+.deleteAccount__actions button{
+    width: 100%;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
 /* Styl przycisku błędu */
 .deleteAccount .btn-danger button {
     background-color: var(--error) !important;

@@ -128,6 +128,7 @@ function DeleteAccount() {
               type="submit"
               text={loading ? "Usuwanie..." : "Usuń konto bezpowrotnie"}
               className="btn-danger"
+              disabled={loading || !password}
             />
           </div>
         </div>
