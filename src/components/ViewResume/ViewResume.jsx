@@ -1,11 +1,20 @@
 import { useState, useEffect } from "react";
+import "./ViewResume.css";
+import usePrint from "../../hooks/usePrint";
 import { useParams } from "react-router-dom";
 import { getFullCV } from "../../api/cvFunction";
-import "./ViewResume.css";
+//mui
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import LocationCityIcon from "@mui/icons-material/LocationCity";
+// components
+import RenderLoader from "../RenderLoader/RenderLoader";
 
 function ViewResume() {
   const [resume, setResume] = useState(null);
   const { id } = useParams();
+
+  const { printRef, handlePrint } = usePrint("mojeCv");
   // console.log("res>>", resume);
   useEffect(() => {
     const fetchResume = async () => {
@@ -28,11 +37,14 @@ function ViewResume() {
     });
   };
 
-  if (!resume) return <div className="loading">Ładowanie...</div>;
+  if (!resume) return <RenderLoader />;
 
   return (
     <div className="resume-page">
-      <div className="resume-paper modern-style">
+      <button type="button" onClick={() => handlePrint()}>
+        Drukuj
+      </button>
+      <div className="resume-paper modern-style" ref={printRef}>
         {/* HEADER - Imię, Nazwisko i Kontakt w jednym bloku */}
         <header className="resume-header">
           <div className="header-left">
@@ -51,9 +63,18 @@ function ViewResume() {
             </div>
           </div>
           <div className="header-contact">
-            <span>{resume.email}</span>
-            <span>{resume.phone}</span>
-            <span>{resume.city}</span>
+            <div>
+              <EmailIcon />
+              <strong>{resume.email}</strong>
+            </div>
+            <div>
+              <PhoneIcon />
+              <strong>{resume.phone}</strong>
+            </div>
+            <div>
+              <LocationCityIcon />
+              <strong>{resume.city}</strong>
+            </div>
           </div>
         </header>
 
@@ -69,8 +90,8 @@ function ViewResume() {
                     {formatDate(exp.endDate) || "Obecnie"}
                   </div>
                   <div className="content-col">
-                    <h3 className="position">{exp.position}</h3>
-                    <h4 className="company">{exp.title}</h4>
+                    <p className="position">{exp.position}</p>
+                    <p className="company">{exp.title}</p>
                     <p className="description">{exp.description}</p>
 
                     <div className="tag-container">
@@ -90,13 +111,13 @@ function ViewResume() {
           <section className="resume-section">
             <h2 className="section-title">Edukacja</h2>
             {resume.education?.map((edu, index) => (
-              <div key={index} className="timeline-item no-border">
+              <div key={index} className="timeline-item ">
                 <div className="time-col">
                   {formatDate(edu.startDate)} — {formatDate(edu.endDate)}
                 </div>
                 <div className="content-col">
-                  <h3 className="position">{edu.degree}</h3>
-                  <h4 className="company">{edu.title}</h4>
+                  <p className="position">{edu.degree}</p>
+                  <p className="company">{edu.title}</p>
                 </div>
                 <div className="tag-container">
                   {edu.skills?.map((s) => (
@@ -114,19 +135,18 @@ function ViewResume() {
               <div className="timeline">
                 {resume.courses.map((course, index) => (
                   <div key={index} className="timeline-item">
-                    <div className="time-col">
-                      {formatDate(course.startDate)}
-                    </div>
+                    <p className="time-col">{formatDate(course.startDate)}</p>
                     <div className="content-col">
-                      <h3 className="position">{course.title}</h3>
-                      <h4 className="company">{course.provider}</h4>
-                    </div>
-                    <div className="tag-container">
-                      {course.skills?.map((s) => (
-                        <span key={s} className="tag">
-                          {s}
-                        </span>
-                      ))}
+                      <p className="position">{course.title}</p>
+                      <p className="company">{course.provider}</p>
+
+                      <div className="tag-container">
+                        {course.skills?.map((s) => (
+                          <span key={s} className="tag">
+                            {s}
+                          </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ))}
