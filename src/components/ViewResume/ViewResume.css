@@ -1,209 +1,44 @@
-:root {
-    --text-main: #1a1a1a;
-    --text-muted: #666;
-    --accent-color: #000;
-    --white: #ffffff;
-    --timeline-color: #eee;
-    /* Jaśniejsza linia, by mniej przytłaczała */
-}
-
-.resume-page {
-    background-color: #f4f4f4;
-    padding: 30px 0;
-    /* Mniejszy padding zewnętrzny */
-    min-height: 100vh;
-}
-
-.modern-style {
-    width: 210mm;
-    min-height: 297mm;
-    margin: 0 auto;
-    background: #fff;
-    padding: 30px 45px;
-    /* Znacznie mniejszy padding: góra/dół 30px, boki 45px */
-    color: #333;
-    font-family: 'Inter', sans-serif;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
-}
-
-/* --- NAGŁÓWEK --- */
-.resume-header {
-    border-bottom: 2px solid var(--text-main);
-    padding-bottom: 15px;
-    /* Mniej miejsca pod kreską */
-    margin-bottom: 20px;
-    /* Mniejszy odstęp od treści */
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-}
-
-.header-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    /* Mniejszy odstęp foto-tekst */
-    flex: 1;
-}
-
-.modern-profile-img {
-    width: 100px;
-    /* Mniejsze zdjęcie (było 130px) */
-    height: 100px;
-    min-width: 100px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 1px solid #eee;
-}
-
-.header-text h1 {
-    font-size: 2.2rem;
-    /* Nieco mniejszy font nazwiska */
     margin: 0;
-    text-transform: uppercase;
-    letter-spacing: -1px;
-    line-height: 1;
-    color: var(--text-main);
+    padding: 0;
 }
 
-.job-title {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin: 4px 0 0 0;
-}
 
-.header-contact {
-    text-align: right;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    /* Bardziej zbity kontakt */
-    font-size: 0.85rem;
-}
-
-.header-contact>div {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 8px;
-}
-
-/* --- SEKCJE --- */
-.section-title {
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    border-bottom: 1px solid #f0f0f0;
-    padding-bottom: 6px;
-    margin: 20px 0 15px 0;
-    /* Drastycznie mniejsze marginesy sekcji */
-    color: var(--text-main);
-}
-
-/* --- OSI CZASU (ZAGĘSZCZONA) --- */
-.timeline-item {
-    display: flex;
-    margin-bottom: 12px;
-    /* Mniej miejsca między pracami/szkołami */
-    position: relative;
-}
-
-.time-col {
-    width: 130px;
-    /* Węższa kolumna daty */
-    min-width: 130px;
-    font-size: 0.8rem;
-    color: #888;
-    padding-top: 2px;
-}
-
-.content-col {
-    flex: 1;
-    padding-left: 25px;
-    /* Mniejszy wcięcie treści */
-    border-left: 1px solid var(--timeline-color);
-    position: relative;
-    padding-bottom: 10px;
-}
-
-/* KROPKA */
-.content-col::before {
-    content: "";
-    position: absolute;
-    left: -4.5px;
-    top: 6px;
-    width: 8px;
-    height: 8px;
-    background: var(--text-main);
-    border-radius: 50%;
-}
-
-/* Ukrycie linii dla ostatniego elementu sekcji, by nie nachodziła na tytuł niżej */
-.timeline-item:last-child .content-col {
-    border-left: 1px solid transparent;
-}
-
-.position {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.company {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin-bottom: 4px;
-}
-
-.description {
-    font-size: 0.85rem;
-    /* Mniejszy font opisu */
-    line-height: 1.4;
-    color: #444;
-}
-
-/* --- TAGI --- */
-.tag-container {
+.header-page {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 6px;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding-left: 40px;
+    padding-right: 40px;
+    margin-bottom: 20px;
+    width: 210mm;
 }
 
-.tag {
-    background: #f8f8f8;
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-size: 0.7rem;
-    border: 1px solid #eee;
+/* ── Screen Wrapper ────────────────────────────────────────── */
+.resume-page {
+    min-height: 100vh;
+    background: #efefef;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    font-family: 'DM Sans',
+        'Helvetica Neue',
+        sans-serif;
+    ;
 }
 
-.tag.primary {
-    background: var(--text-main);
-    color: white;
-    padding: 4px 10px;
-}
-
-/* --- STOPKA --- */
-.resume-footer-clause {
-    margin-top: 30px;
-    font-size: 0.65rem;
-    color: #ccc;
-    text-align: justify;
-}
-
-@media print {
-    .resume-page {
-        padding: 0;
-    }
-
-    .modern-style {
-        width: 100%;
-        margin: 0;
-        padding: 25px 35px;
-    }
-}
+/* .resume-paper {
+    width: 210mm;
+    max-width: 100%;
+    background: var(--paper);
+    box-shadow: 0 4px 40px rgba(0, 0, 0, .12);
+    border-radius: 4px;
+    overflow: hidden;
+} */
+ 
