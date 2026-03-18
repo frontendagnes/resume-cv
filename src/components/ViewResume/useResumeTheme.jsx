@@ -16,6 +16,11 @@ export const THEMES = [
     label: "Minimalny",
     file: "/src/components/ViewResume/themes/minimal.css",
   },
+  {
+    id: "default",
+    label: "Default",
+    file: "/src/components/ViewResume/themes/default.css",
+  },
 ];
 
 const LINK_ID = "resume-theme";

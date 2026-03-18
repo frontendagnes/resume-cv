@@ -11,29 +11,20 @@
     align-items: center;
     gap: 12px;
     cursor: pointer;
-    padding: 6px 12px;
+    padding: 6px 16px;
     border-radius: 30px;
-    border: 1px dashed transparent;
-    background-color: var(--primary-light);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    background-origin: border-box;
+    background-color: #f3e5f59d;
+    border: 1px solid transparent;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .userZone__trigger:hover {
-    background-color: var(--header-bg);
-    border: 1px dashed var(--primary);
-}
-
-@keyframes border-dance {
-    from {
-        outline: 1px dashed var(--primary);
-        outline-offset: -1px;
-    }
-
-    to {
-        outline: 1px dashed transparent;
-        outline-offset: 2px;
-    }
+    background-color: var(--white);
+    border: 1px dashed var(--border-light);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
 }
 
 .userZone__avatarWrapper {
@@ -44,121 +35,125 @@
 /* Strzałka przy avatarze */
 .userZone__badge {
     position: absolute;
-    bottom: -2px;
-    right: -2px;
+    bottom: -4px;
+    right: -4px;
     background: var(--white);
     border-radius: 50%;
+    width: 18px;
+    height: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    color: var(--text-dark);
+    box-shadow: 0 2px 6px rgba(123, 31, 162, 0.2);
+    color: var(--primary);
     transition: transform 0.3s ease;
 }
 
 .userZone__badge.active {
     transform: rotate(180deg);
-    color: var(--primary);
-
 }
 
 .userZone__badge svg {
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .userZone__username {
     font-size: 14px;
     font-weight: 600;
-    color: var(--text-dark);
+    color: var(--text-main);
 }
 
 /* --- DROPDOWN (OKNO MENU) --- */
 .userZone__dropdown {
     position: absolute;
-    top: calc(100% + 12px);
+    top: calc(100% + 15px);
     right: 0;
-    width: 240px;
-    background: var(--white);
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    width: 260px;
+
+    /* Glassmorphism */
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border-light);
     z-index: 1000;
     padding: 8px 0;
-    animation: slideDown 0.2s ease-out;
-    padding: 8px 0;
     overflow: hidden;
+
+    animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes slideDown {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-15px) scale(0.95);
     }
 
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
 /* Nagłówek wewnątrz menu */
 .userZone__dropdownHeader {
-    padding: 12px 20px;
+    padding: 16px 20px;
     display: flex;
     flex-direction: column;
+    background: rgba(123, 31, 162, 0.02);
 }
 
 .userZone__dropdownHeader strong {
     font-size: 14px;
-    color: var(--text-dark);
+    color: var(--primary-dark);
 }
 
 .userZone__dropdownHeader span {
     font-size: 11px;
     color: var(--text-muted);
+    margin-top: 2px;
 }
 
-/* --- ELEMENTY MENU (MenuItem) --- */
+/* --- ELEMENTY MENU --- */
 
-/* Usuwamy podkreślenia linków w całym menu */
 .userZone__dropdown a {
     text-decoration: none !important;
     color: inherit;
-    display: block;
 }
 
-/* Spójny padding dla każdego wiersza (MenuItem i Logout) */
 .userZone__menuItem .menuItem__item,
 .userZone__logoutItem .menuItem__item {
-    padding: 10px 20px;
-    /* Identyczny padding jak w MenuItem */
+    padding: 12px 20px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    transition: background-color 0.2s ease;
+    gap: 12px;
+    transition: all 0.2s ease;
     cursor: pointer;
 }
 
-/* Efekt Hover dla standardowych elementów */
 .userZone__menuItem:hover .menuItem__item {
     background-color: var(--primary-light);
+    color: var(--primary);
 }
 
-/* --- SPECJALNE STYLE DLA USUŃ KONTO I WYLOGUJ --- */
+/* Ikony wewnątrz menu */
+.menuItem__label svg {
+    font-size: 20px;
+    color: var(--primary);
+    /* Spójne z resztą menu */
+    opacity: 0.8;
+}
 
-/* Styl Usuń Konto (Danger) */
+/* --- DANGER ZONE (WYLOGUJ / USUŃ) --- */
 .userZone__menuItem--danger .menuItem__label span,
 .userZone__menuItem--danger .menuItem__label svg {
-    color: #d32f2f;
+    color: var(--error);
 }
 
 .userZone__menuItem--danger:hover .menuItem__item {
     background-color: #fff0f0;
-}
-
-/* Styl Wyloguj Się */
-.userZone__logoutItem {
-    width: 100%;
 }
 
 .userZone__logoutItem:hover .menuItem__item {
@@ -167,19 +162,7 @@
 
 .userZone__logoutItem:hover .menuItem__label span,
 .userZone__logoutItem:hover .menuItem__label svg {
-    color: #d32f2f;
-}
-
-/* --- STRUKTURA WEWNĘTRZNA (Dla spójności z MenuItem.jsx) --- */
-.menuItem__label {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.menuItem__label svg {
-    font-size: 20px;
-    color: var(--text-muted);
+    color: var(--error);
 }
 
 /* --- RESPONSYWNOŚĆ --- */
@@ -188,29 +171,17 @@
         display: none;
     }
 
-    .userZone {
-        position: relative;
+    .userZone__trigger {
+        padding: 6px;
+        background-color: transparent;
     }
 
     .userZone__dropdown {
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 0;
-        width: 280px;
-        z-index: 1100;
-        animation: slideInDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        transform-origin: top right;
-    }
-}
-
-@keyframes slideInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px) scale(0.95);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        left: 20px;
+        width: auto;
+        transform-origin: top center;
     }
 }

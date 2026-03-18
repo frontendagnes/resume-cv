@@ -3,7 +3,7 @@ import "./Resume.css";
 //components
 import ResumeAddModal from "../ResumeAddModal/ResumeAddModal";
 import ResumeList from "../ResumeList/ResumeList";
-import ResumeDashboardHeader from "./ResumeDashboardHeader.jsx";
+import ResumeDashboardHeader from "./ResumeHero/ResumeDashboardHeader.jsx";
 
 function Resume() {
   const [modalMode, setModalMode] = useState(null);

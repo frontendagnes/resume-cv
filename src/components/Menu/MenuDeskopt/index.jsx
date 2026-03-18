@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { menuItems } from "../items";
 
+import { useNavigate } from "react-router-dom";
 import { useLocation } from "react-router-dom";
 import { useClickAway } from "react-use";
 import { AnimatePresence } from "framer-motion";
@@ -14,6 +15,7 @@ function MenuDeskopt() {
   const [activeSubmenuId, setActiveSubmenuId] = useState(null);
 
   let location = useLocation();
+  const navigate = useNavigate();
 
   const handleClose = () => {
     setActiveSubmenuId(null);
@@ -22,21 +24,18 @@ function MenuDeskopt() {
   const menuRef = useRef();
   useClickAway(menuRef, handleClose);
 
-  const handleClick = (itemId) => {
-    const clickedItem = menuItems.find((item) => item.id === itemId);
-    if (clickedItem?.submenu) {
-      setActiveSubmenuId(itemId);
-    } else {
+  const handleOpenCloseSubmenu = (item) => {
+    // 1. Jeśli to submenu - przełączamy widoczność
+    if (item.submenu) {
+      setActiveSubmenuId(activeSubmenuId === item.id ? null : item.id);
+    }
+    // 2. Jeśli to zwykły link - nawigujemy programowo
+    else if (item.href) {
+      navigate(item.href);
       setActiveSubmenuId(null);
     }
   };
-  const handleOpenCloseSubmenu = (item) => {
-    if (activeSubmenuId === item.id) {
-      handleClose();
-    } else {
-      handleClick(item.id);
-    }
-  };
+
   const getActiveClass = (item) => {
     const { pathname, search, hash } = location;
 

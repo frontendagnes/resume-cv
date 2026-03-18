@@ -1,4 +1,5 @@
 import "./ViewResume.css";
+// import "./themes/default.css"
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getFullCV } from "../../api/cvFunction";
@@ -121,24 +122,26 @@ function ViewResume() {
 
           <section className="resume-section">
             <h2 className="section-title">Edukacja</h2>
-            {resume.education?.map((edu, index) => (
-              <div key={index} className="timeline-item">
-                <div className="time-col">
-                  {formatDate(edu.startDate)} — {formatDate(edu.endDate)}
+            <div className="timeline">
+              {resume.education?.map((edu, index) => (
+                <div key={index} className="timeline-item">
+                  <div className="time-col">
+                    {formatDate(edu.startDate)} — {formatDate(edu.endDate)}
+                  </div>
+                  <div className="content-col">
+                    <p className="position">{edu.degree}</p>
+                    <p className="company">{edu.title}</p>
+                  </div>
+                  <div className="tag-container">
+                    {edu.skills?.map((s) => (
+                      <span key={s} className="tag">
+                        {s}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-                <div className="content-col">
-                  <p className="position">{edu.degree}</p>
-                  <p className="company">{edu.title}</p>
-                </div>
-                <div className="tag-container">
-                  {edu.skills?.map((s) => (
-                    <span key={s} className="tag">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </section>
 
           {resume.courses?.length > 0 && (
@@ -164,39 +167,42 @@ function ViewResume() {
               </div>
             </section>
           )}
-
-          <section className="resume-section">
-            <h2 className="section-title">Umiejętności</h2>
-            <div className="tag-container large">
-              {resume.skillsAll?.map((skill) => (
-                <span key={skill} className="tag primary">
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section className="resume-section">
-            <h2 className="section-title">Języki</h2>
-            <div className="tag-container large">
-              {resume?.languages.map((lang) => (
-                <span key={lang.id} className="tag primary">
-                  {lang.language_name} {lang.level}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          <section className="resume-section">
-            <h2 className="section-title">Linki</h2>
-            <div className="tag-container large">
-              {resume?.links.map((link) => (
-                <span key={link.id} className="tag primary">
-                  {link.label}: {link.url}
-                </span>
-              ))}
-            </div>
-          </section>
+          {resume?.skillsAll.length > 0 && (
+            <section className="resume-section">
+              <h2 className="section-title">Umiejętności</h2>
+              <div className="tag-container large">
+                {resume.skillsAll?.map((skill) => (
+                  <span key={skill} className="tag primary">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+          {resume?.languages.length > 0 && (
+            <section className="resume-section">
+              <h2 className="section-title">Języki</h2>
+              <div className="tag-container large">
+                {resume?.languages.map((lang) => (
+                  <span key={lang.id} className="tag primary">
+                    {lang.language_name} {lang.level}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+          {resume?.links.length > 0 && (
+            <section className="resume-section">
+              <h2 className="section-title">Linki</h2>
+              <div className="tag-container large">
+                {resume?.links.map((link) => (
+                  <span key={link.id} className="tag primary">
+                    {link.label}: {link.url}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
 
           <footer className="resume-footer-clause">{resume.clause}</footer>
         </div>

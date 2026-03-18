@@ -1,0 +1,179 @@
+.resume__hero-preview {
+    position: relative;
+    width: 150px;
+    height: 160px;
+}
+
+/* karta CV */
+
+.hero-preview-card {
+    position: absolute;
+    width: 140px;
+    height: 160px;
+    background: var(--white);
+    border: 1px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    transition: transform 0.35s ease;
+}
+
+/* tył */
+
+.hero-preview-card--back {
+    transform: rotate(-12deg);
+    left: -12px;
+    top: 12px;
+    opacity: 0.65;
+}
+
+/* środkowa */
+
+.hero-preview-card--middle {
+    transform: rotate(-2deg);
+    z-index: 2;
+}
+
+/* przód */
+
+.hero-preview-card--front {
+    transform: rotate(10deg);
+    right: -12px;
+    top: 14px;
+    opacity: 0.9;
+}
+
+/* hover - lekko rozsuwamy stack */
+
+.resume__hero-preview:hover .hero-preview-card--back {
+    transform: rotate(-16deg) translateX(-6px);
+}
+
+.resume__hero-preview:hover .hero-preview-card--front {
+    transform: rotate(14deg) translateX(6px);
+}
+
+/* nagłówek CV */
+
+.hero-preview-header {
+    height: 12px;
+    width: 70%;
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+/* linie tekstu */
+.hero-preview-line {
+    width: 90%;
+    height: 6px;
+    margin: 5px 0px 5px 0px;
+    background: var(--border-light);
+    border-radius: 4px;
+}
+
+.hero-preview-line.middle {
+    width: 80%;
+}
+
+.hero-preview-line.short {
+    width: 60%;
+}
+
+/* divider */
+.resume__hero-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    position: relative;
+    max-width: 240px;
+    flex: 1;
+    margin: 0 2rem;
+}
+
+.resume__hero-divider::before {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(243, 229, 245, 0.7));
+}
+
+.resume__hero-divider::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(243, 229, 245, 0.7), transparent);
+}
+.resume__hero-divider-diamond {
+    width: 8px;
+    height: 8px;
+    background: rgba(243, 229, 245, 0.9);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+/* .resume__hero-divider {
+    display: none;
+    position: relative;
+    max-width: 140px;
+    flex: 1;
+    height: 2px;
+    margin: 0 2rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.4),
+            var(--primary-light),
+            rgba(255, 255, 255, 0.4),
+            transparent);
+    overflow: hidden;
+} */
+
+/* wyświetlanie tylko na dużych ekranach */
+@media (min-width: 1100px) {
+    .resume__hero-divider {
+        display: block;
+    }
+}
+/* pasek template CV */
+
+.hero-preview-template {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--primary);
+    border-radius: 4px 0 0 4px;
+}
+
+/* żeby pasek był widoczny */
+
+.hero-preview-card {
+    position: absolute;
+    overflow: hidden;
+}
+
+/* hover stack */
+
+.resume__hero-preview:hover .hero-preview-card--back {
+    transform: rotate(-16deg) translateX(-10px);
+}
+
+.resume__hero-preview:hover .hero-preview-card--middle {
+    transform: rotate(-2deg) translateY(-4px);
+}
+
+.resume__hero-preview:hover .hero-preview-card--front {
+    transform: rotate(14deg) translateX(10px);
+}
+
+@media (min-width: 1200px) {
+    .resume__hero-divider {
+        display:flex;
+    }
+}

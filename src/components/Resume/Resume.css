@@ -1,200 +1,23 @@
 .resume.dashboard {
     min-height: 100vh;
-    background-color: var(--header-bg);
-    padding-bottom: 3rem;
-}
-
-/* Hero Section - Nagłówek aplikacji */
-.resume__hero {
-    position: relative;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    padding: 3rem 2rem;
-    color: var(--white);
+    /* padding-bottom: 3rem; */
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    margin-bottom: 2rem;
-    z-index: 0;
-}
-
-.resume__hero-content h1 {
-    font-size: 2.2rem;
-    margin: 0;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-}
-
-.resume__hero-content p {
-    opacity: 0.9;
-    margin-top: 0.5rem;
-    font-size: 1.1rem;
-}
-
-/* Specyficzny styl dla głównego przycisku */
-.resume__hero-action {
-    width: 300px;
-    /* Zamiast 60% szerokości całego okna, dajemy mu stały kontener */
-}
-
-/* Jeśli ButtonApp przyjmuje className, możemy go tak podrasować */
-.resume__btn-main {
-    background-color: var(--white) !important;
-    color: var(--primary) !important;
-    font-weight: 800 !important;
-    height: 60px !important;
-    border-radius: 30px !important;
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
-    transition: transform 0.3s ease, box-shadow 0.3s ease !important;
-    z-index: 0;
-}
-
-.resume__btn-main:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3) !important;
-    background-color: var(--primary-light) !important;
+    flex-direction: column;
+    display: flow-root
 }
 
 /* Kontener na listę, żeby nie dotykała krawędzi */
 .resume__container {
-    max-width: 1200px;
+    background: radial-gradient(circle at center,
+            var(--primary-light) 0%,
+            var(--primary, #007bff) 30%,
+            rgba(255, 255, 255, 0.1) 70%,
+            transparent 100%);
+
+     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+
+    border-radius: var(--radius);
+    max-width: 1600px;
     margin: 0 auto;
     padding: 0 2rem;
-}
-
-/* Animacja tła */
-.hero-bg-animation {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    overflow: hidden;
-}
-
-.bubble {
-    position: absolute;
-    border-radius: 50%;
-    /* Możesz wrócić do radial-gradientu lub opacity,
-       bo Framer lepiej radzi sobie z wydajnością */
-    background: rgba(255, 255, 255, 0.15);
-    filter: blur(30px);
-    /* Spróbujmy znów blura, Framer go "uciągnie" lepiej */
-    pointer-events: none;
-    z-index: 0;
-    /* position: absolute;
-       background: radial-gradient(circle,
-            rgba(255, 255, 255, 0.15) 0%,
-            rgba(123, 31, 162, 0.2) 50%,
-            transparent 70%);
-    border-radius: 50%;
-    filter: blur(5px);
-    will-change: transform;
-    z-index: 1; */
-}
-
-.bubble:nth-child(1) {
-    background-color: #ba68c8;
-    width: 250px;
-    height: 250px;
-    top: -100px;
-    left: -50px;
-    /* animation: floatBubble 15s infinite alternate ease-in-out; */
-}
-
-.bubble:nth-child(2) {
-    background-color: #7b1fa2;
-    width: 200px;
-    height: 200px;
-    bottom: -50px;
-    right: 10%;
-    /* animation: floatBubble 20s infinite alternate-reverse ease-in-out; */
-}
-
-.bubble:nth-child(3) {
-    background-color: #ce93d8;
-    width: 100px;
-    height: 100px;
-    top: 20%;
-    right: 5%;
-    /* animation: floatBubble 12s infinite alternate ease-in-out */
-}
-
-/* WAŻNE: Upewnij się, że ta definicja nie jest wewnątrz żadnego @media query */
-@keyframes floatBubble {
-    0% {
-        transform: translate(0, 0) scale(1);
-    }
-
-    50% {
-        transform: translate(40px, 60px) scale(1.1);
-    }
-
-    100% {
-        transform: translate(-20px, 30px) scale(1);
-    }
-}
-
-/* Styl Licznika (Badge) */
-.resume__stats-badge {
-    display: inline-block;
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(10px);
-    padding: 6px 16px;
-    border-radius: 20px;
-    font-size: 0.85rem;
-    margin-bottom: 1rem;
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    animation: fadeInDown 0.8s ease-out;
-}
-
-.resume__stats-badge strong {
-    color: #fff;
-    margin-left: 4px;
-}
-
-/* Ustawienie treści nad animacją */
-.resume__hero-content,
-.resume__hero-action {
-    position: relative;
-    z-index: 1;
-}
-
-/* Responsywność */
-@media (max-width: 768px) {
-    .resume__hero {
-        flex-direction: column;
-        text-align: center;
-        gap: 2rem;
-        padding: 2rem 1rem;
-        border-bottom-left-radius: 20px;
-        border-bottom-right-radius: 20px;
-    }
-
-    .resume__hero-content h1 {
-        font-size: 1.6rem;
-    }
-
-    .resume__hero-action {
-        width: 100%;
-    }
-}
-
-
-
-@keyframes fadeInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }

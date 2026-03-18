@@ -2,17 +2,32 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    /* Logo z lewej, Menu środek, UserZone z prawej */
     padding: 0 5%;
     height: 70px;
-    background-color: #fdfbff;
-    background-color: var(--header-bg);
+
     border-bottom: 1px solid var(--border-light);
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+
     position: sticky;
-    top: 0;
+    top: 10px;
+    /* Lekki odstęp od góry dodaje nowoczesności */
+    margin: 0 20px;
     z-index: 999;
-    backdrop-filter: blur(8px);
-    /* Subtelne rozmycie tła pod headerem */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-radius: 20px 20px 50px 50px;
+
+    box-shadow: var(--shadow-sm);
+
+    transition: all 0.3s ease;
+}
+
+/* Opcjonalnie: efekt przy scrollowaniu (jeśli dodasz klasę w JS) */
+.header.scrolled {
+    box-shadow: var(--shadow-lg);
+    background-color: rgba(253, 251, 255, 0.95);
 }
 
 @media screen and (max-width: 800px) {

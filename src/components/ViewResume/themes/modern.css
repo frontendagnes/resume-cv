@@ -109,7 +109,7 @@
 
 /* ── Content area ──────────────────────────────────────────── */
 .resume-content {
-    padding: 8mm var(--page-pad) 12mm;
+    padding: 0mm var(--page-pad) 12mm;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -117,7 +117,7 @@
 
 /* ── Section ───────────────────────────────────────────────── */
 .resume-section {
-    padding: 7mm 0 5mm;
+    padding: 5mm 0 3mm;
     border-bottom: 1px solid var(--rule);
 }
 
@@ -132,7 +132,7 @@
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--accent);
-    margin-bottom: 6mm;
+    margin-bottom: 2mm;
 }
 
 /* ── Timeline ──────────────────────────────────────────────── */
@@ -261,7 +261,7 @@
     }
 
     .resume-content {
-        padding: 4mm 0 0;
+        padding: 0mm 0 0;
     }
 
     .resume-section {

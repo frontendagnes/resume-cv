@@ -19,9 +19,6 @@ function UserGallery() {
     setPreview,
   } = useImage();
 
-  // const handleSetDefault = async (imageId) => {
-  //   handleImageDefaultChange(imageId, dispatch);
-  // };
 
   if (listLoading) return <p>Ładowanie zdjęć...</p>;
 
@@ -38,8 +35,6 @@ function UserGallery() {
         images={images}
         handleDelete={handleDelete}
         defaultImageId={preferences.defaultImageId} // Przekazujemy ID domyślnego
-        // onSetDefault={handleSetDefault}
-        // selectedImageId={preferences.defaultImageId}
       />
     </div>
   );

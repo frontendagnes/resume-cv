@@ -1,0 +1,298 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    background: #f3f4f6;
+    color: #111827;
+}
+
+/* PAGE */
+
+.resume-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+}
+
+/* HEADER PAGE */
+
+.header-page {
+    width: 210mm;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+/* PAPER */
+
+.resume-paper {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .08);
+    padding: 40px;
+}
+
+/* =========================
+HEADER CV
+========================= */
+
+.resume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 20px;
+}
+
+/* LEFT SIDE */
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* PROFILE IMAGE */
+
+.modern-profile-img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* NAME */
+
+.header-text h1 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+/* JOB */
+
+.job-title {
+    font-size: 15px;
+    color: #6b7280;
+}
+
+/* CONTACT */
+
+.header-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.header-contact div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #374151;
+}
+
+/* =========================
+CONTENT
+========================= */
+
+.resume-content {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* SECTION */
+
+.resume-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* TITLE */
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    /* border-left: 2px solid var(--text-main); */
+    padding-left: 5px;
+    /* padding-bottom: 6px; */
+}
+.section-title::after {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 3px;
+    background: var(--text-muted);
+    margin-top: 4px;
+}
+/* =========================
+TIMELINE
+========================= */
+
+.timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ITEM */
+
+.timeline-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 15px;
+}
+
+/* DATE */
+
+.time-col {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+/* CONTENT */
+
+.content-col {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* POSITION */
+
+.position {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* COMPANY */
+
+.company {
+    font-size: 14px;
+    color: #374151;
+}
+
+/* DESCRIPTION */
+
+.description {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #374151;
+    margin-top: 4px;
+}
+
+/* =========================
+TAGS
+========================= */
+
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+}
+
+.tag.primary {
+    background: #eef2ff;
+    color: #3730a3;
+}
+
+/* BIG TAGS (skills) */
+
+.tag-container.large {
+    gap: 8px;
+}
+
+.tag-container.large .tag {
+    font-size: 13px;
+    padding: 6px 12px;
+}
+
+/* =========================
+FOOTER
+========================= */
+
+.resume-footer-clause {
+    margin-top: 40px;
+    font-size: 11px;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+/* =========================
+PRINT
+========================= */
+
+/* =========================
+PRINT OPTIMIZATION
+========================= */
+
+@media print {
+
+    @page {
+        size: A4;
+        margin: 8mm;
+    }
+
+    body {
+        background: white;
+    }
+
+    .resume-page {
+        padding: 0;
+    }
+
+    .header-page {
+        display: none;
+    }
+
+    .resume-paper {
+        width: 100%;
+        min-height: auto;
+        box-shadow: none;
+        padding: 20px;
+    }
+
+    .resume-header {
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+    }
+
+    .resume-content {
+        gap: 18px;
+    }
+
+    .resume-section {
+        gap: 10px;
+    }
+
+    .timeline {
+        gap: 12px;
+    }
+
+    .timeline-item {
+        gap: 10px;
+    }
+
+    .resume-footer-clause {
+        margin-top: 20px;
+    }
+
+}

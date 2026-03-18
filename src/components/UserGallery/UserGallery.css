@@ -4,6 +4,7 @@
     padding: 40px 20px;
     max-width: 1000px;
     margin: 0 auto;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
 
 .gallery__icon {
@@ -23,7 +24,6 @@
 /* Nowoczesna siatka zdjęć */
 .gallery__grid {
     display: grid;
-    /* grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); */
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
     margin-top: 20px;
@@ -54,7 +54,6 @@
 .gallery__item img {
     width: 180px;
     aspect-ratio: 1 / 1;
-    /* Idealny kwadrat */
     object-fit: cover;
     border-radius: calc(var(--radius) - 4px);
     margin-bottom: 12px;
@@ -74,7 +73,6 @@
     padding: 8px;
     background-color: transparent;
     color: #008000;
-    /* Czerwień dla ostrzeżenia */
     border: 1px solid #05fa05;
     border-radius: var(--radius);
     font-size: 12px;
@@ -105,7 +103,6 @@
     justify-content: center;
     padding: 60px 20px;
     background-color: var(--input-bg);
-    /* Bardzo jasny liliowy z Twoich zmiennych */
     border: 2px dashed var(--border-light);
     border-radius: var(--radius);
     text-align: center;
@@ -143,7 +140,6 @@
     align-items: center;
     width: 100%;
     grid-column: 1 / -1;
-    /* Ważne, aby w Gridzie zajmowało całą szerokość */
     margin-top: 20px;
 }
 
@@ -153,7 +149,6 @@
     flex-direction: column;
     align-items: center;
     margin-bottom: 15px;
-    /* Odstęp od komunikatu pod spodem */
     animation: bounce 2s infinite;
 }
 
@@ -225,7 +220,6 @@
 /* Responsywność dla mniejszych ekranów */
 @media (max-width: 480px) {
     .gallery__grid {
-        /* grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); */
         grid-template-columns: 1fr;
         gap: 15px;
     }

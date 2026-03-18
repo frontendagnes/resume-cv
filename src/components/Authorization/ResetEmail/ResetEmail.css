@@ -1,5 +1,6 @@
 .resetEmail {
-    max-width: 90%;
+    max-width: 1000px;
+    margin: 0 auto;
     padding: 20px;
 }
 
@@ -36,7 +37,6 @@
 .resetEmail__icon p {
     color: var(--text-muted);
     max-width: 300px;
-    /* text-align: justify; */
 }
 
 .resetEmail__fields {

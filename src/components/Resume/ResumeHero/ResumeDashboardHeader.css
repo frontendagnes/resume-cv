@@ -1,0 +1,117 @@
+/* Hero Section - Nagłówek aplikacji */
+.resume__hero {
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 3rem 2rem;
+    color: var(--white);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    z-index: 0;
+}
+
+.resume__hero-content h1 {
+    font-size: 2.2rem;
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.resume__hero-content p {
+    opacity: 0.9;
+    margin-top: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Specyficzny styl dla głównego przycisku */
+.resume__hero-action {
+    width: 300px;
+}
+
+/* Jeśli ButtonApp przyjmuje className, możemy go tak podrasować */
+.resume__hero-action>.resume__btn-main {
+    background-color: var(--white);
+    color: var(--primary);
+    font-weight: 800;
+    height: 60px;
+    border-radius: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    z-index: 0;
+}
+.resume__hero-action>.resume__btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    background-color: var(--primary-light);
+}
+/* Ustawienie treści nad animacją*/
+.resume__hero-content,
+.resume__hero-action {
+    position: relative;
+    z-index: 1;
+}
+/* Styl Licznika (Badge) */
+.resume__stats-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.resume__stats-badge strong {
+    color: #fff;
+    margin-left: 4px;
+}
+@keyframes dividerPulse {
+
+    0%,
+    100% {
+        opacity: 0.3;
+        transform: scaleX(0.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+
+@media (max-width: 768px) {
+    .resume__hero-divider {
+        flex: none;
+        width: 80px;
+        margin: 0;
+    }
+}
+
+/* Responsywność */
+@media (max-width: 768px) {
+    .resume__hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 2rem;
+        padding: 2rem 1rem;
+        border-bottom-left-radius: 20px;
+        border-bottom-right-radius: 20px;
+    }
+
+    .resume__hero-content h1 {
+        font-size: 1.6rem;
+    }
+
+    .resume__hero-action {
+        width: 100%;
+    }
+}
