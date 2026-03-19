@@ -11,6 +11,7 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
+    
 }
 
 /* Pojedynczy rekord */
@@ -20,10 +21,11 @@
     align-items: center;
 
     padding: 14px 16px;
-    background-color: var(--white);
+    background: rgba(253, 251, 255, 0.5);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
-
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     box-shadow: var(--shadow-sm);
     transition: box-shadow 0.25s ease, transform 0.2s ease;
 }

@@ -7,15 +7,19 @@
     padding: 3rem 2rem;
     color: var(--white);
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
+    gap: 60px;
     border-bottom-left-radius: 40px;
     border-bottom-right-radius: 40px;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
     z-index: 0;
 }
-
+.documentStack{
+    width: 200px;
+    filter: brightness(0.8);
+}
 .resume__hero-content h1 {
     font-size: 2.2rem;
     margin: 0;

@@ -8,11 +8,11 @@
 
 /* Kontener na listę, żeby nie dotykała krawędzi */
 .resume__container {
-    background: radial-gradient(circle at center,
+    /* background: radial-gradient(circle at center,
             var(--primary-light) 0%,
             var(--primary, #007bff) 30%,
             rgba(255, 255, 255, 0.1) 70%,
-            transparent 100%);
+            transparent 100%); */
 
      box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 

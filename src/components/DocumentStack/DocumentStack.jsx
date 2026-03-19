@@ -1,12 +1,12 @@
 import { motion } from "framer-motion";
-import "./ResumeCenter.css";
+import "./DocumentStack.css";
 
-function ResumeCenter() {
+function DocumentStack() {
   return (
     <>
-      <div className="resume__hero-divider">
+      {/* <div className="resume__hero-divider">
         <div className="resume__hero-divider-diamond"></div>
-      </div>
+      </div> */}
 
       <motion.div
         className="resume__hero-preview"
@@ -40,11 +40,11 @@ function ResumeCenter() {
         </div>
       </motion.div>
 
-      <div className="resume__hero-divider">
+      {/* <div className="resume__hero-divider">
         <div className="resume__hero-divider-diamond"></div>
-      </div>
+      </div> */}
     </>
   );
 }
 
-export default ResumeCenter;
+export default DocumentStack;

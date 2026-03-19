@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./PersonalData.css";
 import { useStateValue } from "../../state/StateProvider";
 import useForm from "../../hooks/useForm";
@@ -11,7 +12,8 @@ import AntySpam from "../AntySpam/AntySpam";
 import { fetchPersonalData } from "../../api/fetchFunctions";
 import PersonalDataList from "../PersonalDataList/PersonalDataList";
 import PersonalDataInputs from "../PersonaDataInputs/PersonalDataInputs";
-
+import PersonalDataModal from "./PersonalDataModal";
+import PersonalDataHero from "./PersonalDataHero";
 const initialState = {
   firstName: "",
   lastName: "",
@@ -22,6 +24,8 @@ const initialState = {
 };
 
 function PersonalData() {
+  const [openModel, setOpenModal] = useState(false);
+
   const [, dispatch] = useStateValue();
   const {
     formData,
@@ -50,20 +54,26 @@ function PersonalData() {
       setServerMessage(error.message);
     }
   };
-
+  const closeModal = () => {
+    setOpenModal(false);
+  };
   return (
     <div className="personalData">
-      <form onSubmit={handleSubmit} className="shadow">
-        <PersonalDataInputs
+      {/* <button type="button" onClick={() => setOpenModal(true)}>
+        Otwórz Modal
+      </button> */}
+      <PersonalDataHero openModal={() => setOpenModal(true)} />
+      {openModel && (
+        <PersonalDataModal
+          closeModal={closeModal}
+          handleSubmit={handleSubmit}
           formData={formData}
-          handleChange={handleChange}
           errors={errors}
+          handleChange={handleChange}
+          testValue={testValue}
+          setTestValue={setTestValue}
         />
-        <div className="personalData__actions">
-          <ButtonApp type="submit" text="Dodaj dane" />
-        </div>
-        <AntySpam test={testValue} setTest={setTestValue} />
-      </form>
+      )}
       <div className="resume-error-message">{message}</div>
       {antySpamError && <ValidationErrorMessage text={antySpamError} />}
       <PersonalDataList />

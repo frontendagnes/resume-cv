@@ -2,6 +2,7 @@
     position: relative;
     width: 150px;
     height: 160px;
+    z-index: 99;
 }
 
 /* karta CV */
@@ -133,12 +134,6 @@
     overflow: hidden;
 } */
 
-/* wyświetlanie tylko na dużych ekranach */
-@media (min-width: 1100px) {
-    .resume__hero-divider {
-        display: block;
-    }
-}
 /* pasek template CV */
 
 .hero-preview-template {
@@ -175,5 +170,11 @@
 @media (min-width: 1200px) {
     .resume__hero-divider {
         display:flex;
+    }
+}
+
+@media (max-width: 800px) {
+    .resume__hero-preview {
+        display: none;
     }
 }
