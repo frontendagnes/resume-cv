@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { createPortal } from "react-dom";
 import styled, { css } from "styled-components";
 
 const TooltipWrapper = styled.div`
@@ -8,12 +9,13 @@ const TooltipWrapper = styled.div`
 `;
 
 const TooltipBubble = styled.div`
-  position: absolute;
-  z-index: 999;
+  position: fixed;
+  z-index: 9999;
   width: ${(props) => props.$width || "auto"};
   background-color: ${(props) => props.$bg || "rgba(0,0,0,0.7)"};
   color: ${(props) => props.$color || "#fff"};
   font-size: ${(props) => props.$fontSize || "0.85rem"};
+  font-family: tahoma, sans-serif;
   padding: 6px 10px;
   border-radius: 6px;
   white-space: pre-line;
@@ -21,10 +23,9 @@ const TooltipBubble = styled.div`
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, 10px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-  left: ${(props) => props.$left || "50%"};
-  bottom: ${(props) => props.$bottom || "120%"};
-
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
   ${(props) =>
     props.$visible &&
     css`
@@ -39,19 +40,30 @@ const Tooltip = ({
   backgroundColor,
   color,
   fontSize,
-  left,
-  bottom,
   width,
   containerDisplay,
   containerWidth,
 }) => {
   const [visible, setVisible] = useState(false);
+  const [coords, setCoords] = useState({ top: 0, left: 0 });
+  const wrapperRef = useRef(null);
 
-  const show = () => setVisible(true);
+  const show = () => {
+    if (wrapperRef.current) {
+      const rect = wrapperRef.current.getBoundingClientRect();
+      setCoords({
+        top: rect.top - 36,
+        left: rect.left + rect.width / 2,
+      });
+    }
+    setVisible(true);
+  };
+
   const hide = () => setVisible(false);
 
   return (
     <TooltipWrapper
+      ref={wrapperRef}
       $display={containerDisplay}
       $width={containerWidth}
       onMouseEnter={show}
@@ -60,20 +72,21 @@ const Tooltip = ({
       onBlur={hide}
     >
       {children}
-      {text && (
-        <TooltipBubble
-          role="tooltip"
-          $visible={visible}
-          $bg={backgroundColor}
-          $color={color}
-          $fontSize={fontSize}
-          $left={left}
-          $bottom={bottom}
-          $width={width}
-        >
-          {text}
-        </TooltipBubble>
-      )}
+      {text &&
+        createPortal(
+          <TooltipBubble
+            role="tooltip"
+            $visible={visible}
+            $bg={backgroundColor}
+            $color={color}
+            $fontSize={fontSize}
+            $width={width}
+            style={{ top: coords.top, left: coords.left }}
+          >
+            {text}
+          </TooltipBubble>,
+          document.body,
+        )}
     </TooltipWrapper>
   );
 };
