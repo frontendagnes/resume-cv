@@ -9,12 +9,17 @@ function Resume() {
   const [modalMode, setModalMode] = useState(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [cvCount, setCvCount] = useState(0);
+  const [isClosing, setIsClosing] = useState(false);
   const openAddModal = () => setModalMode("new");
   const openEditModal = (id) => setModalMode(id);
 
   const closeModal = () => {
-    setModalMode(null);
-    setRefreshTrigger((prev) => prev + 1); // ✅ Odświeża listę po zamknięciu
+    setIsClosing(true);
+    setRefreshTrigger((prev) => prev + 1); // odśwież od razu, nie czekaj
+    setTimeout(() => {
+      setIsClosing(false);
+      setModalMode(null);
+    }, 400);
   };
 
   return (
@@ -29,10 +34,11 @@ function Resume() {
           onCountUpdate={setCvCount}
         />
       </div>
-      {modalMode && (
+      {(modalMode || isClosing) && (
         <ResumeAddModal
           closeModal={closeModal}
           cvId={modalMode === "new" ? null : modalMode}
+          isClosing={isClosing}
         />
       )}
     </div>

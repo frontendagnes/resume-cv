@@ -16,10 +16,10 @@
 #undraw-illustration .leaf {
     transform-box: fill-box;
     transform-origin: center;
-    animation: leafFloat 3s ease-in-out infinite;
+    animation: leafFloat 2s ease-in-out infinite;
 }
 #undraw-illustration .leaf-first{
-    animation-delay: 2s;
+    animation-delay: 3s;
 }
 @keyframes leafFloat {
     0% {
@@ -58,11 +58,11 @@
     }
 
     40% {
-        transform: translateX(20px) scale(0.97);
+        transform: translateX(40px) scale(0.97);
     }
 
     60% {
-        transform: translateX(20px) scale(0.97);
+        transform: translateX(40px) scale(0.97);
     }
 
     100% {

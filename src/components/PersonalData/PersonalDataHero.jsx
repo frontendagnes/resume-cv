@@ -15,7 +15,7 @@ function PersonalDataHero({ openModal }) {
 
           <ButtonApp
             onClick={openModal}
-            text="Dodaj osobę"
+            text="Dodaj dane"
             startIcon={<AddCircleOutlineIcon />}
           />
         </div>

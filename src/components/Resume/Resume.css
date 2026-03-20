@@ -1,6 +1,5 @@
 .resume.dashboard {
     min-height: 100vh;
-    /* padding-bottom: 3rem; */
     display: flex;
     flex-direction: column;
     display: flow-root
@@ -8,14 +7,7 @@
 
 /* Kontener na listę, żeby nie dotykała krawędzi */
 .resume__container {
-    /* background: radial-gradient(circle at center,
-            var(--primary-light) 0%,
-            var(--primary, #007bff) 30%,
-            rgba(255, 255, 255, 0.1) 70%,
-            transparent 100%); */
-
-     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
-
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
     border-radius: var(--radius);
     max-width: 1600px;
     margin: 0 auto;

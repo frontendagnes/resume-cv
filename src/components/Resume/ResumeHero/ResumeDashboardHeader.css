@@ -9,25 +9,30 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 60px;
+    gap: 160px;
     border-bottom-left-radius: 40px;
     border-bottom-right-radius: 40px;
     overflow: hidden;
     box-shadow: var(--shadow-lg);
     z-index: 0;
 }
-.documentStack{
-    width: 200px;
-    filter: brightness(0.8);
+
+.resume__hero-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-flow: column wrap;
+    gap: 10px;
 }
-.resume__hero-content h1 {
+
+.resume__hero-text h1 {
     font-size: 2.2rem;
     margin: 0;
     font-weight: 700;
     letter-spacing: -0.5px;
 }
 
-.resume__hero-content p {
+.resume__hero-text {
     opacity: 0.9;
     margin-top: 0.5rem;
     font-size: 1.1rem;
@@ -36,6 +41,8 @@
 /* Specyficzny styl dla głównego przycisku */
 .resume__hero-action {
     width: 300px;
+    margin-top: 30px;
+    flex: 1.3
 }
 
 /* Jeśli ButtonApp przyjmuje className, możemy go tak podrasować */
@@ -49,17 +56,20 @@
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     z-index: 0;
 }
+
 .resume__hero-action>.resume__btn-main:hover {
     transform: translateY(-3px);
     box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
     background-color: var(--primary-light);
 }
+
 /* Ustawienie treści nad animacją*/
 .resume__hero-content,
 .resume__hero-action {
     position: relative;
     z-index: 1;
 }
+
 /* Styl Licznika (Badge) */
 .resume__stats-badge {
     display: inline-block;
@@ -77,6 +87,7 @@
     color: #fff;
     margin-left: 4px;
 }
+
 @keyframes dividerPulse {
 
     0%,

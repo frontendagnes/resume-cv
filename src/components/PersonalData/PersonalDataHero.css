@@ -22,10 +22,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    /* ❗ zamiast space-around */
-    gap: 60px;
-    /* kontrolujesz odstęp tutaj */
+    gap: 160px;
     flex-wrap: wrap;
+    z-index: 99;
 }
 
 /* 📌 LEWA STRONA (tekst + button) */
@@ -38,6 +37,7 @@
     opacity: 0.9;
     font-size: 0.95rem;
 }
+
 .hero-left {
     display: flex;
     flex-direction: column;
@@ -51,8 +51,37 @@
     justify-content: center;
     align-items: center;
 
-    /* 💡 subtelne zbalansowanie */
-    transform: translateY(10px);
+    will-change: transform;
+    transform: translateY(10px) translateZ(0);
+    backface-visibility: hidden;
+
+    transform-origin: top center;
+}
+
+.hero-right:hover {
+    animation: smoothConstantSwing 3s linear infinite;
+}
+
+@keyframes smoothConstantSwing {
+    0% {
+        /* Start: Środek */
+        transform: translateY(10px) rotate(0deg);
+    }
+
+    25% {
+        /* Wychylenie w lewo */
+        transform: translateY(10px) rotate(-3deg);
+    }
+
+    75% {
+        /* Wychylenie w prawo */
+        transform: translateY(10px) rotate(3deg);
+    }
+
+    100% {
+        /* Koniec: Wróć do środka */
+        transform: translateY(10px) rotate(0deg);
+    }
 }
 
 /* 🎯 BUTTON */

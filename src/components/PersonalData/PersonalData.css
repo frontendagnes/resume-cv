@@ -6,10 +6,12 @@
     flex-direction: column;
     gap: 10px;
 }
-.personalData form{
+
+.personalData form {
     width: 500px;
     z-index: 0;
 }
+
 .personlData__row {
     width: 90%;
 
@@ -28,4 +30,9 @@
     letter-spacing: 2px;
     width: 100%;
     font-size: 1.1rem;
+}
+
+.personalData__list {
+    width: 100%;
+    padding: 10px 20px;
 }

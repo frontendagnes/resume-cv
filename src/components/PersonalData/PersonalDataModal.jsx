@@ -7,18 +7,24 @@ import AntySpam from "../AntySpam/AntySpam";
 import PersonalDataInputs from "../PersonaDataInputs/PersonalDataInputs";
 function PersonalDataModal({
   closeModal,
+  isClosing,
   handleSubmit,
   formData,
   errors,
   handleChange,
   testValue,
   setTestValue,
+  message,
+  antySpamError
 }) {
   return (
-    <div className="modal__backdrop">
-      <div className="personalDataModal">
+    <div
+      className={`modal__backdrop ${isClosing ? "modal__backdrop--closing" : ""}`}
+    >
+      <div
+        className={`personalDataModal modal ${isClosing ? "modal--closing" : ""}`}
+      >
         <header className="modal__header">
-          {/* <h3>Dodawanie nowego dokumentu</h3> */}
           <h3>Dodawanie nowej osoby</h3>
           <p className="step__required-info">
             <span className="asterisk">*</span> Pola obowiązkowe
@@ -32,11 +38,13 @@ function PersonalDataModal({
             errors={errors}
             requierd={true}
           />
-          <div className="personalData__actions">
+          <div className="personalData__actions modal__actions">
             <ButtonApp type="submit" text="Dodaj dane" />
           </div>
           <AntySpam test={testValue} setTest={setTestValue} />
         </form>
+        <div className="resume-error-message">{message}</div>
+        {antySpamError && <ValidationErrorMessage text={antySpamError} />}
       </div>
     </div>
   );

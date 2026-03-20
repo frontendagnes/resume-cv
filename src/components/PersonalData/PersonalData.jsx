@@ -6,12 +6,8 @@ import { validatePersonalData } from "./validationPerson";
 import { savePersonalData } from "../../api/personalFunctions";
 
 //components
-import ButtonApp from "../ButtonApp/ButtonApp";
-import ValidationErrorMessage from "../ValidationError/ValidationErrorMessage";
-import AntySpam from "../AntySpam/AntySpam";
 import { fetchPersonalData } from "../../api/fetchFunctions";
 import PersonalDataList from "../PersonalDataList/PersonalDataList";
-import PersonalDataInputs from "../PersonaDataInputs/PersonalDataInputs";
 import PersonalDataModal from "./PersonalDataModal";
 import PersonalDataHero from "./PersonalDataHero";
 const initialState = {
@@ -25,7 +21,7 @@ const initialState = {
 
 function PersonalData() {
   const [openModel, setOpenModal] = useState(false);
-
+  const [isClosing, setIsClosing] = useState(false);
   const [, dispatch] = useStateValue();
   const {
     formData,
@@ -55,15 +51,16 @@ function PersonalData() {
     }
   };
   const closeModal = () => {
-    setOpenModal(false);
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      setOpenModal(false);
+    }, 400);
   };
   return (
     <div className="personalData">
-      {/* <button type="button" onClick={() => setOpenModal(true)}>
-        Otwórz Modal
-      </button> */}
       <PersonalDataHero openModal={() => setOpenModal(true)} />
-      {openModel && (
+      {(openModel || isClosing) && (
         <PersonalDataModal
           closeModal={closeModal}
           handleSubmit={handleSubmit}
@@ -72,11 +69,15 @@ function PersonalData() {
           handleChange={handleChange}
           testValue={testValue}
           setTestValue={setTestValue}
+          isClosing={isClosing}
+          message={message}
+          antySpamError={antySpamError}
         />
       )}
-      <div className="resume-error-message">{message}</div>
-      {antySpamError && <ValidationErrorMessage text={antySpamError} />}
-      <PersonalDataList />
+      <div className="personalData__list">
+        <h3>Lista dostępnych danych</h3>
+        <PersonalDataList />
+      </div>
     </div>
   );
 }

@@ -6,7 +6,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    z-index: 999;
+    z-index: 9999;
 
 }
 
@@ -81,7 +81,37 @@
     gap: 12px;
     margin-top: 10px;
 }
+@keyframes modalFadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 
+    to {
+        opacity: 0;
+        transform: translateY(20px) scale(0.98);
+    }
+}
+
+@keyframes backdropFadeOut {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.modal--closing {
+    animation: modalFadeOut 0.4s ease forwards;
+    pointer-events: none;
+}
+
+.modal__backdrop--closing {
+    animation: backdropFadeOut 0.4s ease forwards;
+    pointer-events: none;
+}
 .stepper-dots {
     display: flex;
     justify-content: center;

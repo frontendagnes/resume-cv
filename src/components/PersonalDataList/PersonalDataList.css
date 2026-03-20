@@ -1,6 +1,27 @@
 .personalDataList {
     width: 100%;
-    margin-top: 20px;
+    padding: 16px;
+    max-height: 500px;
+    overflow-y: auto;
+    overflow-x: visible;
+    background-color: rgba(253, 251, 255, 0.85);
+    border: 1px solid var(--border-light);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(123, 31, 162, 0.09);
+}
+
+/* Scrollbar */
+.personalDataList::-webkit-scrollbar {
+    width: 5px;
+}
+
+.personalDataList::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.personalDataList::-webkit-scrollbar-thumb {
+    background: #ce93d8;
+    border-radius: 10px;
 }
 
 /* Lista */
@@ -10,24 +31,21 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    
+    gap: 10px;
 }
 
 /* Pojedynczy rekord */
 .personalDataList>ul>li {
+    position: relative;
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    padding: 14px 16px;
-    background: rgba(253, 251, 255, 0.5);
+    padding: 13px 16px;
+    background: var(--white);
     border: 1px solid var(--border-light);
     border-radius: var(--radius);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.25s ease, transform 0.2s ease;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .personalDataList>ul>li:hover {
@@ -35,45 +53,283 @@
     transform: translateY(-1px);
 }
 
-/* Dane osobowe */
+/* Rekord domyślny */
+.personalDataList>ul>li.item--default {
+    border-color: #ce93d8;
+    background: linear-gradient(135deg, #fdf4ff 0%, var(--white) 60%);
+    box-shadow: 0 2px 10px rgba(123, 31, 162, 0.1);
+}
+
+.personalDataList>ul>li.item--default::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--primary);
+    border-radius: 10px 0 0 10px;
+}
+
+/* Dane osobowe – kontener */
 .personalDataList>ul>li>div:first-child {
-    color: var(--text-main);
-    font-size: 14px;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+}
+
+/* Imię i nazwisko */
+.item-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
     gap: 10px;
+}
+
+/* Szczegóły (email, telefon, miasto) */
+.item-detail {
+    font-size: 13px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Separator ♦ – ukryty na ostatnim elemencie */
+.item-detail>span,
+.item-name>span {
+    display: none;
+}
+
+.item-detail:not(:last-child)>span,
+.item-name>span {
+    display: inline;
+    color: #ce93d8;
+    font-size: 14px;
 }
 
 /* Akcje */
 .personalDataList__actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    flex-shrink: 0;
+    margin-left: 12px;
 }
 
-/* Ikony MUI */
-.personalDataList__icon svg {
-    cursor: pointer;
+/* Badge "Domyślne" */
+.default-badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
     color: var(--primary);
-    transition: color 0.2s ease, transform 0.2s ease;
+    background: var(--primary-light);
+    border: 1px solid #ce93d8;
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
 }
 
-.personalDataList__icon svg:hover {
-    color: var(--primary-hover);
-    transform: scale(1.15);
+/* Przyciski ikon */
+.personalDataList__icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.15s ease;
+    color: var(--primary);
+    padding: 0;
 }
 
-/* Delete – delikatne ostrzeżenie */
-.personalDataList__icon--error svg {
+.personalDataList__icon svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+    transition: color 0.2s ease;
+}
+
+.personalDataList__icon:hover {
+    background: var(--primary-light);
+    transform: scale(1.1);
+}
+
+/* Ikona pinezki – nieaktywna */
+.personalDataList__icon.icon--inactive {
+    color: #bbb;
+}
+
+.personalDataList__icon.icon--inactive:hover {
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+/* Ikona pinezki – aktywna (domyślna) */
+.personalDataList__icon.icon--active {
+    color: var(--primary);
+    background: var(--primary-light);
+    cursor: default;
+}
+.personalDataList__icon--edit svg{
+    color: var(--info);
+}
+/* Ikona edycji */
+.personalDataList__icon--edit:hover {
+    background: rgba(25, 118, 210, 0.08);
+    color: var(--info);
+}
+
+/* Ikona usuwania */
+.personalDataList__icon--error svg{
     color: var(--error);
 }
 
-.personalDataList__icon--error svg:hover {
+.personalDataList__icon--error:hover {
+    background: rgba(211, 47, 47, 0.08);
     color: var(--error-hover);
+    transform: scale(1.1);
 }
 
-.default-badge {
-    color: var(--primary);
-    font-weight: 600;
-    letter-spacing: 1px;
+/* ================================================
+   MEDIA QUERIES
+   ================================================ */
+
+/* Tablet – do 768px */
+@media (max-width: 768px) {
+    .personalDataList {
+        padding: 12px;
+        border-radius: 10px;
+        max-height: none;
+        overflow-y: visible;
+    }
+
+    .personalDataList>ul {
+        gap: 8px;
+    }
+
+    .personalDataList>ul>li {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Dane zajmują pełną szerokość */
+    .personalDataList>ul>li>div:first-child {
+        flex: 1 1 100%;
+        gap: 4px 10px;
+    }
+
+    /* Akcje przesuwają się pod dane */
+    .personalDataList__actions {
+        flex: 1 1 100%;
+        margin-left: 0;
+        justify-content: flex-end;
+        border-top: 1px solid var(--border-light);
+        padding-top: 8px;
+    }
+
+    .default-badge {
+        margin-right: auto;
+    }
+
+    .item-name {
+        font-size: 13.5px;
+    }
+
+    .item-detail {
+        font-size: 12px;
+    }
+}
+
+/* Małe telefony – do 480px */
+@media (max-width: 480px) {
+    .personalDataList {
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: none;
+        border: 1px solid var(--border-light);
+    }
+
+    .personalDataList>ul {
+        gap: 8px;
+    }
+
+    .personalDataList>ul>li {
+        padding: 11px 12px;
+        border-radius: 8px;
+    }
+
+    /* Na małych ekranach chowamy separatory ♦ między detalami */
+    .item-detail:not(:last-child)>span {
+        display: none;
+    }
+
+    /* Detale idą każdy w nową linię */
+    .personalDataList>ul>li>div:first-child {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+    }
+
+    .item-name {
+        font-size: 13px;
+        gap: 6px;
+    }
+
+    .item-detail {
+        font-size: 12px;
+    }
+
+    /* Akcje bardziej zwarte */
+    .personalDataList__actions {
+        gap: 4px;
+    }
+
+    .personalDataList__icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+    }
+
+    .personalDataList__icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .default-badge {
+        font-size: 9px;
+        padding: 2px 6px;
+    }
+}
+
+/* Bardzo małe ekrany – do 360px */
+@media (max-width: 360px) {
+    .personalDataList {
+        padding: 8px;
+    }
+
+    .personalDataList>ul>li {
+        padding: 10px 10px;
+    }
+
+    .item-name {
+        font-size: 12.5px;
+    }
+
+    .item-detail {
+        font-size: 11.5px;
+    }
+
+    /* Badge chowany, zastępuje go tylko pasek po lewej */
+    .default-badge {
+        display: none;
+    }
 }

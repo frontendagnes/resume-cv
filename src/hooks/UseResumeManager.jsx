@@ -18,7 +18,6 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
   // Fetch CVs
   const fetchResumes = useCallback(async () => {
     try {
-      setLoading(true);
       const response = await getCVS();
       setResumes(response);
     } catch (error) {
@@ -109,6 +108,6 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
     confirmDelete,
     copyResume,
   };
-}
+};
 
 export default useResumeManager;

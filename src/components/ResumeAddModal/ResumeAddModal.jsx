@@ -20,7 +20,7 @@ import MultiStepper from "../MultiStepper/MultiStepper";
 import StepRenderer from "./StepRenderer.jsx";
 import StepActions from "./StepActions.jsx";
 import RenderLoader from "../RenderLoader/RenderLoader.jsx";
-function ResumeAddModal({ closeModal, cvId = null }) {
+function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
   const [, dispatch] = useStateValue();
   const isEditMode = cvId !== null;
   const [step, setStep] = useState(0);
@@ -128,8 +128,12 @@ function ResumeAddModal({ closeModal, cvId = null }) {
   if (loading) return <RenderLoader />;
 
   return (
-    <div className="modal__backdrop">
-      <div className="modal resumeAddModal">
+    <div
+      className={`modal__backdrop ${isClosing ? "modal__backdrop--closing" : ""}`}
+    >
+      <div
+        className={`modal resumeAddModal ${isClosing ? "modal--closing" : ""}`}
+      >
         <header className="modal__header">
           {/* <h3>Dodawanie nowego dokumentu</h3> */}
           <h3>
