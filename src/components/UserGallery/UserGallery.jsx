@@ -1,11 +1,10 @@
 import "./UserGallery.css";
 
-import { useStateValue } from "../../state/StateProvider";
 import useImage from "../../hooks/useImage";
+import { useStateValue } from "../../state/StateProvider";
 //components
+import GalleryHero from "./GalleryHero/GalleryHero";
 import GalleryList from "./GalleryList";
-import UploadImage from "../UploadImage/UploadImage";
-
 function UserGallery() {
   const [{ preferences }] = useStateValue();
   const {
@@ -19,23 +18,32 @@ function UserGallery() {
     setPreview,
   } = useImage();
 
-
   if (listLoading) return <p>Ładowanie zdjęć...</p>;
 
   return (
     <div className="gallery">
-      <UploadImage
+      <GalleryHero
+        handleSubmit={handleSubmit}
+        handleImageChange={handleImageChange}
+        preview={preview}
+        setPreview={setPreview}
+        uploadLoading={uploadLoading}
+        images={images}
+      />
+      {/* <UploadImage
         handleSubmit={handleSubmit}
         handleImageChange={handleImageChange}
         preview={preview}
         onRemove={() => setPreview(null)}
         loading={uploadLoading}
-      />
-      <GalleryList
-        images={images}
-        handleDelete={handleDelete}
-        defaultImageId={preferences.defaultImageId} // Przekazujemy ID domyślnego
-      />
+      /> */}
+      <div className="gallery__list">
+        <GalleryList
+          images={images}
+          handleDelete={handleDelete}
+          defaultImageId={preferences.defaultImageId} // Przekazujemy ID domyślnego
+        />
+      </div>
     </div>
   );
 }

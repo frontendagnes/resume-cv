@@ -1,0 +1,121 @@
+/* --- UserGallery.css --- */
+/* 2. SEKCJA HERO (Z Twoimi poprawkami i zaokrągleniami) */
+/* .gallery-hero {
+    max-width: 1600px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 3rem 2rem;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    z-index: 0;
+} */
+
+.gallery-hero__content {
+    position: relative;
+    z-index: 1;
+    flex: 0 1 auto;
+    display: flex;
+    flex-flow: column wrap;
+}
+.gallery-hero__illustration{
+    align-self: center;
+}
+.gallery-hero__text {
+    flex: 1;
+    text-align: left;
+    max-width: 500px;
+}
+
+.gallery-hero__text h1 {
+    font-size: 2rem;
+    color: var(--white);
+    line-height: 1.2;
+    /* Czysta biel dla lepszego kontrastu */
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.gallery-hero__text p {
+    color: var(--primary-light);
+    /* Delikatny liliowy odcień tekstu */
+    font-size: 1.15rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    max-width: 450px;
+}
+
+.gallery-hero__stats {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.gallery-hero__stats strong {
+    color: var(--white);
+    margin-left: 4px;
+}
+
+.gallery-hero__upload-card {
+    min-width: 320px;
+    z-index: 99;
+    /* Dodajemy cień do samej karty, żeby "odstawała" od tła hero */
+    filter: drop-shadow(var(--shadow-lg));
+}
+
+
+/* 7. RESPONSYWNOŚĆ */
+@media (max-width: 992px) {
+    .gallery-hero {
+        flex-direction: column;
+        gap: 40px;
+        text-align: center;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .gallery-hero__content {
+        flex-direction: column;
+
+    }
+
+    .gallery-hero__text {
+        text-align: center;
+    }
+
+    .gallery-hero__text p {
+        margin-left: auto;
+        margin-right: auto;
+        text-align: left;
+    }
+
+    .gallery-hero__stats {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 1024px) {
+    .gallery-hero {
+        flex-direction: column;
+        /* Na mobile jeden pod drugim */
+        gap: 40px;
+        text-align: center;
+    }
+
+    .gallery-hero__text {
+        text-align: center;
+    }
+}

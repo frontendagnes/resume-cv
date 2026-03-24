@@ -5,11 +5,11 @@ import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 import ButtonApp from "../../ButtonApp/ButtonApp.jsx";
 import ResumeAnimation from "../../BackgroundAnimation/ResumeAnimation.jsx";
 import DocumentStack from "../../DocumentStack/DocumentStack.jsx";
+import HeroWrapper from "../../HeroWraper/HeroWrapper.jsx";
 
 function ResumeDashboardHeader({ cvCount, openAddModal }) {
   return (
-    <div className="resume__hero">
-      <ResumeAnimation />
+    <HeroWrapper>
       <div className="resume__hero-content">
         <div className="resume__hero-text">
           <div className="resume__stats-badge">
@@ -28,7 +28,7 @@ function ResumeDashboardHeader({ cvCount, openAddModal }) {
         </div>
       </div>
       <DocumentStack />
-    </div>
+    </HeroWrapper>
   );
 }
 

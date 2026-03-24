@@ -1,8 +1,8 @@
 /* --- UserGallery.css --- */
 
 .gallery {
-    padding: 40px 20px;
-    max-width: 1000px;
+    /* padding: 40px 20px; */
+    /* max-width: 1000px; */
     margin: 0 auto;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
 }
@@ -52,7 +52,7 @@
 
 /* Stylizacja zdjęcia w galerii */
 .gallery__item img {
-    width: 180px;
+    width: 160px;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: calc(var(--radius) - 4px);
@@ -199,7 +199,9 @@
         transform: translateY(-5px);
     }
 }
-
+.gallery__list{
+    padding: 20px 30px;
+}
 @media (max-width: 1024px) {
     .gallery__grid {
         grid-template-columns: repeat(3, 1fr);

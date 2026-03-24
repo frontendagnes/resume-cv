@@ -1,13 +1,12 @@
 import "./PersonalDataHero.css";
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
 //components
-import ResumeAnimation from "../BackgroundAnimation/ResumeAnimation";
 import ButtonApp from "../ButtonApp/ButtonApp";
 import Illustration from "./Illustration/Illustration";
+import HeroWrapper from "../HeroWraper/HeroWrapper";
 function PersonalDataHero({ openModal }) {
   return (
-    <div className="personalDataHero">
-      <ResumeAnimation />
+    <HeroWrapper>
       <div className="personalDataHeroContent">
         <div className="hero-left">
           <h1>Twoje dane osobowe</h1>
@@ -24,7 +23,7 @@ function PersonalDataHero({ openModal }) {
           <Illustration />
         </div>
       </div>
-    </div>
+    </HeroWrapper>
   );
 }
 

@@ -1,22 +1,4 @@
 /* Hero Section - Nagłówek aplikacji */
-.resume__hero {
-    max-width: 1600px;
-    margin: 0 auto;
-    position: relative;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    padding: 3rem 2rem;
-    color: var(--white);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 160px;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    z-index: 0;
-}
-
 .resume__hero-content {
     display: flex;
     justify-content: center;
@@ -113,14 +95,6 @@
 
 /* Responsywność */
 @media (max-width: 768px) {
-    .resume__hero {
-        flex-direction: column;
-        text-align: center;
-        gap: 2rem;
-        padding: 2rem 1rem;
-        border-bottom-left-radius: 20px;
-        border-bottom-right-radius: 20px;
-    }
 
     .resume__hero-content h1 {
         font-size: 1.6rem;
