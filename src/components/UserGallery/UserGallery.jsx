@@ -30,13 +30,6 @@ function UserGallery() {
         uploadLoading={uploadLoading}
         images={images}
       />
-      {/* <UploadImage
-        handleSubmit={handleSubmit}
-        handleImageChange={handleImageChange}
-        preview={preview}
-        onRemove={() => setPreview(null)}
-        loading={uploadLoading}
-      /> */}
       <div className="gallery__list">
         <GalleryList
           images={images}

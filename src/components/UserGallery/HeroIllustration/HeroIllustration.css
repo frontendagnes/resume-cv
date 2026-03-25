@@ -1,6 +1,61 @@
-.illustration{
-    width: 150px;
-    /* position: absolute;
-    top: 80px;
-    right: 20px; */
+.heroIllustration{
+    margin-top: -50px;
 }
+.heroIllustration>svg {
+    width: 150px;
+}
+.card-anim {
+    /* Kluczowe: obracamy względem środka elementu */
+    transform-origin: center;
+    transform-box: fill-box;
+
+    /* Wymuszamy wygładzanie */
+    backface-visibility: hidden;
+    will-change: transform;
+
+    animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+
+    0%,
+    100% {
+        /* Łączymy delikatny ruch z rotacją */
+        transform: translateY(0) rotate(0deg);
+    }
+
+    33% {
+        transform: translateY(-8px) rotate(1.5deg);
+    }
+
+    66% {
+        transform: translateY(4px) rotate(-1.5deg);
+    }
+}
+
+/* .card-anim {
+    transform-origin: center;
+    transform-box: fill-box;
+    will-change: transform;
+    animation: upDownCard 5s ease-in-out infinite;
+}
+
+@keyframes upDownCard {
+
+    0%,
+    100% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(0, 10px);
+    }
+
+    50% {
+        transform: translate(0, -5px);
+    }
+
+    75% {
+        transform: translate(0, -10px);
+    }
+} */

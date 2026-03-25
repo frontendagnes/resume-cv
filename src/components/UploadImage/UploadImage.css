@@ -12,7 +12,6 @@
     box-shadow: var(--shadow-sm);
     max-width: 350px;
     width: 100%;
-    /* Szerokość dopasowana do formularza */
     margin: 20px auto;
     gap: 20px;
 }
@@ -23,7 +22,6 @@
     flex-direction: column;
     width: 100%;
     gap: 20px;
-    /* Stały odstęp między przyciskiem wyboru, podglądem i uploadem */
 }
 
 /* Ukrycie natywnego inputa file */
@@ -45,13 +43,11 @@
     gap: 10px;
     width: 100%;
     height: 45px;
-    /* Równa wysokość dla symetrii */
     border-radius: var(--radius);
     font-family: inherit;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
-    /* transition: all 0.3s ease; */
     transition: background-color 0.3s ease,
         box-shadow 0.3s ease,
         transform 0.2s ease;
@@ -87,7 +83,6 @@
 
 .upload-submit-btn:disabled {
     filter: grayscale(0.5);
-    /* Kolor neutralny dla nieaktywnego przycisku */
     cursor: not-allowed;
     opacity: 0.7;
 }
