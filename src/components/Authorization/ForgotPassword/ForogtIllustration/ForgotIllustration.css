@@ -1,0 +1,140 @@
+/* Kontener ilustracji - Twoja baza */
+.f-illustration {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Wymiary SVG - Twoja baza */
+.f-illustration>svg {
+    width: 300px;
+    height: 300px;
+}
+
+/* --- ANIMACJE --- */
+
+@keyframes rainbowFill {
+    0% {
+        fill: var(--primary);
+    }
+
+    /* Oryginalny fiolet */
+    25% {
+        fill: var(--primary);
+    }
+
+    /* Koralowy */
+    50% {
+        fill: #4caf50;
+    }
+
+    /* Zielony */
+    75% {
+        fill: #ff9800;
+    }
+
+    /* Pomarańczowy */
+    100% {
+        fill: var(--primary);
+    }
+
+    /* Powrót do fioletu */
+}
+
+@keyframes subtleBlink {
+
+    0%,
+    100% {
+        filter: brightness(1) drop-shadow(0 0 0px transparent);
+    }
+
+    50% {
+        filter: brightness(1.4) drop-shadow(0 0 4px var(--primary));
+    }
+}
+
+
+/* --- STYLOWANIE ELEMENTÓW --- */
+
+/* Klasa bazowa dla wszystkich animowanych części - Twoja baza */
+.anim-element {
+    transition: all 0.2s ease;
+}
+
+/* KROPKI (Dots)*/
+.dot-1,
+.dot-2,
+.dot-3,
+.dot-4,
+.dot-5 {
+    /* rainbowFill zmienia kolor (5s),
+      subtleBlink dodaje błysk (3s, krócej dla efektu asynchronii)
+    */
+    animation: rainbowFill 5s infinite ease-in-out, subtleBlink 3s infinite ease-in-out;
+}
+
+/* Kropki - pierwotne opóźnienia (delay) */
+.dot-1 {
+    animation-delay: 0.0s;
+}
+
+.dot-2 {
+    animation-delay: 0.5s;
+}
+
+.dot-3 {
+    animation-delay: 1.0s;
+}
+
+.dot-4 {
+    animation-delay: 1.5s;
+}
+
+/* Element nad głową postaci */
+.dot-5 {
+    animation-delay: 15s;
+}
+
+
+
+/* LINIE (Podkreślniki)
+  Zmieniają tylko kolor
+*/
+.line-1,
+.line-2,
+.line-3,
+.line-4 {
+    animation: rainbowFill 5s infinite ease-in-out;
+}
+
+/* Linie - opóźnienia (delay) */
+.line-1 {
+    animation-delay: 0.8s;
+}
+
+.line-2 {
+    animation-delay: 1.8s;
+}
+
+.line-3 {
+    animation-delay: 0.3s;
+}
+
+.line-4 {
+    animation-delay: 1.2s;
+}
+
+
+/* --- INTERAKCJA --- */
+
+/* Kiedy najeżdżasz na ilustrację, kropki mrugają szybciej (stan gotowości) */
+.f-illustration:hover .dot-1,
+.f-illustration:hover .dot-2,
+.f-illustration:hover .dot-3,
+.f-illustration:hover .dot-4,
+.f-illustration:hover .dot-5 {
+    animation-duration: 2s, 1s;
+    /* Przyspieszamy obie animacje */
+    filter: brightness(1.6) drop-shadow(0 0 6px var(--primary));
+}

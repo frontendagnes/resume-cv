@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import "./ForgotPassword.css";
 
@@ -15,6 +16,7 @@ import ButtonApp from "../../ButtonApp/ButtonApp";
 import Logo from "../../Logo/Logo";
 import AntySpam from "../../AntySpam/AntySpam";
 import ValidationErrorMessage from "../../ValidationError/ValidationErrorMessage";
+import ForgotIllustration from "./ForogtIllustration/ForgotIllustration";
 function ForgotPassword() {
   const [, dispatch] = useStateValue();
 
@@ -65,23 +67,35 @@ function ForgotPassword() {
   };
   return (
     <div className="forgotPassword">
-      <Logo position="absolute" width="150px"/>
-      <form onSubmit={handleSubmit} noValidate className="shadow">
-        <h3>Zapomniałeś hasła?</h3>
-        <div className="forgotPassword__input">
-          <InputField
-            type="email"
-            name="email"
-            value={email}
-            onChange={handleChange}
-            placeholder="Wpisz swój email"
-            icon={<EmailIcon />}
-            error={error}
-          />
+      <Logo position="absolute" width="150px" />
+      <div className="forgotPassword__wrapper">
+        <div className="forgotPassword__info">
+          <ForgotIllustration />
+          <div className="forgotPassword__text">
+            <h3>Zresetuj hasło</h3>
+            <p>
+              Wpisz swój adres e-mail, aby otrzymać instrukcje dotyczące
+              odzyskiwania konta.
+            </p>
+          </div>
         </div>
-        <ButtonApp type="submit" text="Wyślij link do resetu hasła" />
-        <AntySpam test={testValue} setTest={setTestValue} />
-      </form>
+        <form onSubmit={handleSubmit} noValidate className="shadow">
+          <h3>Zapomniałeś hasła?</h3>
+          <div className="forgotPassword__input">
+            <InputField
+              type="email"
+              name="email"
+              value={email}
+              onChange={handleChange}
+              placeholder="Wpisz swój email"
+              icon={<EmailIcon />}
+              error={error}
+            />
+          </div>
+          <ButtonApp type="submit" text="Wyślij link do resetu hasła" />
+          <AntySpam test={testValue} setTest={setTestValue} />
+        </form>
+      </div>
       <ValidationErrorMessage text={antySpamError} />
     </div>
   );
