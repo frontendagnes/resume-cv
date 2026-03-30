@@ -1,3 +1,9 @@
+:root {
+    --a4-width: 210mm;
+    --a4-height: 297mm;
+    --page-gap: 20px;
+}
+
 *,
 *::before,
 *::after {
@@ -6,6 +12,47 @@
     padding: 0;
 }
 
+
+
+.resume-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.resume-paper {
+    background: white;
+    width: var(--a4-width);
+    min-height: var(--a4-page-height);
+    /* padding: 20mm 15mm; */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+
+    /* To sprawi, że tekst nie będzie "przyklejony" do krawędzi symulowanej kartki */
+    box-sizing: border-box;
+}
+
+/* SYMULACJA PODZIAŁU STRON NA EKRANIE */
+/* Dodaje delikatną linię co każdą wysokość A4 */
+.resume-paper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Tworzy powtarzającą się linię co 297mm */
+    background-image: linear-gradient(to bottom,
+            transparent calc(var(--a4-page-height) - 1px),
+            #e0e0e0 calc(var(--a4-page-height) - 1px),
+            #e0e0e0 var(--a4-page-height),
+            transparent var(--a4-page-height));
+    background-size: 100% var(--a4-page-height);
+    pointer-events: none;
+    /* Żeby można było klikać w tekst pod spodem */
+}
 
 .header-page {
     display: flex;
@@ -19,24 +66,126 @@
     width: 210mm;
 }
 
-/* ── Screen Wrapper ────────────────────────────────────────── */
 .resume-page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 40px 20px;
-    font-family: 'DM Sans',
-        'Helvetica Neue',
-        sans-serif;
-    ;
+    padding: 40px 0;
 }
 
-/* .resume-paper {
+.resume-paper {
     width: 210mm;
-    max-width: 100%;
-    background: var(--paper);
-    box-shadow: 0 4px 40px rgba(0, 0, 0, .12);
-    border-radius: 4px;
-    overflow: hidden;
-} */
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* 🔥 PRINT */
+@media print {
+
+    /* 1. Resetujemy height: 100%, który blokuje tło na 1. stronie */
+    html,
+    body,
+    #root,
+    .app {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background-color: white !important;
+        background-image: none !important;
+        /* Wyłącza SVG z Twojego body */
+    }
+
+    /* 2. KLUCZOWE: Całkowicie usuwamy pseudo-element body::before */
+    /* To on prawdopodobnie zasłania drugą stronę lub powoduje błędy tła */
+    body::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    /* 3. Czyścimy tło samej strony CV */
+    .resume-page {
+        background: white !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .resume-paper {
+        background-color: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        /* Wymuszamy biały kolor w Chrome/Edge */
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    /* 4. Ukrywamy interfejs */
+    .header-page,
+    button,
+    nav {
+        display: none !important;
+    }
+
+    /* 1. KONTROLA BLOKÓW: Nie rozdzielaj wpisów doświadczenia i edukacji */
+    .timeline-item {
+        /* Wymuszamy, aby cały blok (daty + opis) był traktowany jako jedność */
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+
+        /* Ważne: Chrome czasem ignoruje 'break-inside' na flexboxie,
+           więc upewniamy się, że blok ma odpowiedni display */
+        display: block !important;
+    }
+
+    /* 2. KONTROLA NAGŁÓWKÓW: Tytuł sekcji nie może zostać sam na dole strony */
+    .section-title {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+    }
+
+    /* 3. Utrzymanie spójności wewnątrz kolumn (daty i treści) */
+    .time-col,
+    .content-col {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* 4. Klauzula na dole również powinna być w całości */
+    .resume-footer-clause {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* .column-layout {
+        display: flex !important;
+        align-items: flex-start !important;
+
+        flex-wrap: nowrap !important;
+    }
+
+    .resume-sidebar {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        align-self: flex-start !important;
+        flex-shrink: 0 !important;
+    }
+
+    .resume-main {
+        break-inside: auto !important;
+        page-break-inside: auto !important;
+        flex: 1 !important;
+    } */
+
+    /* 5. Ustawienia marginesów fizycznych */
+
+    @page {
+        size: A4;
+        margin-top: 15mm;
+        margin-bottom: 15mm;
+    }
+
+    @page :first {
+        margin-top: 0;
+        /* Np. większy margines górny na nagłówek */
+    }
+}

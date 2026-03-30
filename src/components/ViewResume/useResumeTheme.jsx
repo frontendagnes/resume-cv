@@ -25,7 +25,7 @@ export const THEMES = [
 
 const LINK_ID = "resume-theme";
 
-function preloadThemes() {
+export function preloadThemes() {
   THEMES.forEach(({ file }) => {
     if (document.querySelector(`link[href="${file}"]`)) return;
     const link = document.createElement("link");

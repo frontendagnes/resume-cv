@@ -85,7 +85,7 @@
     letter-spacing: 1.5px;
     border-bottom: 1px solid #f0f0f0;
     padding-bottom: 6px;
-    margin: 20px 0 15px 0;
+    margin-bottom: 15px;
     /* Drastycznie mniejsze marginesy sekcji */
     color: var(--text-main);
 }

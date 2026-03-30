@@ -1,9 +1,12 @@
 #root {
   font-family: tahoma, sans-serif;
   font-size: 14px;
+}
+html,
+body,
+#root {
   height: 100%;
 }
-
 body {
   margin: 0 auto;
   background-color: #fdfbff;

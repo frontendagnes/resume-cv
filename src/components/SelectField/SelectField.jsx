@@ -29,7 +29,7 @@ function SelectField({ options, label, name, value, onChange, error }) {
           <em>{label}</em>
         </MenuItem>
         {options.map((opt) => (
-          <MenuItem key={opt.value} value={opt.value}>
+          <MenuItem key={opt.value} value={opt.value} sx={{zIndex: "999"}}>
             {opt.value || opt.label}
           </MenuItem>
         ))}
