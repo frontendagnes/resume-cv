@@ -2,10 +2,31 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import LocationCityIcon from "@mui/icons-material/LocationCity";
 
+const decorationElement = (
+  <svg
+    className="sidebar-decoration"
+    viewBox="0 0 120 120"
+    xmlns="http://www.w3.org/2000/svg"
+    style={{
+      position: "absolute",
+      top: 0,
+      left: "120px",
+      width: "120px",
+      height: "120px",
+      opacity: 0.15,
+    }}
+  >
+    <circle cx="120" cy="0" r="60" fill="#000" />
+    <circle cx="120" cy="0" r="40" fill="none" stroke="#000" strokeWidth="1" />
+    <circle cx="120" cy="0" r="20" fill="none" stroke="#000" strokeWidth="1" />
+  </svg>
+);
 export const ColumnLayout = ({ resume, formatDate }) => (
   <div className="resume-paper column-layout">
     {/* ===== SIDEBAR ===== */}
     <aside className="resume-sidebar">
+      {decorationElement}
+      
       {resume.imagePath && (
         <div className="profile-container">
           <img

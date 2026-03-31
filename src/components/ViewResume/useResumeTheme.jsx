@@ -17,8 +17,8 @@ export const THEMES = [
     file: "/src/components/ViewResume/themes/minimal.css",
   },
   {
-    id: "default",
-    label: "Default",
+    id: "collumn",
+    label: "Kolumnowy",
     file: "/src/components/ViewResume/themes/default.css",
   },
 ];

@@ -11,8 +11,6 @@ import ThemeSwitcher from "./ThemeSwitcher/ThemeSwitcher";
 import ButtonApp from "../ButtonApp/ButtonApp";
 import { ClassicLayout } from "./Layouts/ClassicLayout";
 import { ColumnLayout } from "./Layouts/ColumnLayout";
-// Importujemy przygotowane layouty z pliku Layouts.js
-// import { ClassicLayout, ColumnLayout } from "./Layouts";
 
 function ViewResume() {
   const [resume, setResume] = useState(null);
@@ -40,6 +38,7 @@ function ViewResume() {
     return date.toLocaleDateString("pl-PL", {
       year: "numeric",
       month: "2-digit",
+      day: "2-digit",
     });
   };
 
@@ -53,7 +52,7 @@ function ViewResume() {
     const commonProps = { resume, formatDate };
 
     switch (activeId) {
-      case "default":
+      case "collumn":
         return <ColumnLayout {...commonProps} />;
       case "classic":
       case "minimal":
