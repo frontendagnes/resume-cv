@@ -3,7 +3,28 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #ebebebeb;
+    padding: 2rem;
+}
+
+.databaseConfig__wrapper {
+    display: flex;
+    gap: 4rem;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+}
+
+.databaseConfig__illustration {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+}
+
+.databaseConfig__illustration>h3 {
+    font-size: 1.4rem;
 }
 
 .databaseConfig__logoContainer {
@@ -12,16 +33,34 @@
     width: 100%;
 }
 
-.databaseConfig__logo {
-    width: 150px;
-    margin-bottom: 1rem;
-    padding-top: 1rem;
-}
-
-.databaseConfig>p {
+.databaseConfig__illustration p {
     margin-bottom: 1.5rem;
+    margin-top: 1.5rem;
     font-size: 1.3rem;
     text-align: center;
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+}
+
+.databaseConfig p>svg {
+    margin-left: 0.5rem;
+    color: var(--primary);
+    animation: moveArrow 1.5s infinite;
+}
+
+@keyframes moveArrow {
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(10px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
 }
 
 .databaseConfig form {
@@ -29,10 +68,11 @@
     flex-direction: column;
     gap: 2rem;
     width: 80%;
+    min-width: 500px;
     background-color: #ffffff;
-    padding: 20px 40px;
-    border-radius: 8px;
-    box-shadow: 4px 4px 12px 0px rgba(66, 68, 90, 1);
+    padding: 60px 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
 }
 
 .databaseConfig__action {
@@ -41,4 +81,44 @@
     justify-content: center;
     align-items: center;
 
+}
+
+@media screen and (max-width: 794px) {
+    .databaseConfig {
+        padding-bottom: 1rem;
+    }
+
+    .databaseConfig__wrapper {
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+    }
+
+    .databaseConfig form {
+        width: 90vw;
+        padding: 40px 30px 10px 30px;
+        min-width: unset;
+    }
+
+    .databaseConfig__illustration {
+        gap: 10px;
+    }
+
+    .databaseConfig p>svg {
+        animation: moveArrowDown 1.5s infinite;
+    }
+}
+
+@keyframes moveArrowDown {
+    0% {
+        transform: rotate(90deg) translateX(0);
+    }
+
+    50% {
+        transform: rotate(90deg) translateX(10px);
+    }
+
+    100% {
+        transform: rotate(90deg) translateX(0);
+    }
 }
