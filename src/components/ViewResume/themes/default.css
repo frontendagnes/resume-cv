@@ -14,8 +14,11 @@
 /* ====== SIDEBAR ====== */
 .resume-sidebar {
     background: #b0b0b0;
-    /* background-color: #6366f1; */
     color: #1e293b;
+    padding: 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
 }
 
 .resume-sidebar h3 {
@@ -30,14 +33,7 @@
     content: ":";
 }
 
-.resume-sidebar {
-    padding: 1.5rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-}
-
-/* zdjęcie */
+/* Zdjęcie profilowe */
 .profile-container {
     display: flex;
     justify-content: center;
@@ -51,7 +47,7 @@
     border: 3px solid rgba(255, 255, 255, 0.2);
 }
 
-/* sekcje */
+/* Sekcje Sidebar */
 .sidebar-section {
     display: flex;
     flex-direction: column;
@@ -63,17 +59,15 @@
     text-transform: uppercase;
     letter-spacing: 1.2px;
     opacity: 0.65;
-    ;
 }
 
-/* kontakt */
+/* Kontakt */
 .contact-item {
     display: flex;
     align-items: center;
     gap: 0.45rem;
     font-size: 0.8rem;
     word-break: break-word;
-
 }
 
 .contact-item svg {
@@ -81,7 +75,7 @@
     opacity: 0.8;
 }
 
-/* skills */
+/* Skille / Tagi z ♦ */
 .tag {
     font-style: italic;
     display: block;
@@ -93,12 +87,6 @@
 .tag::before {
     content: "♦";
     padding-right: 0.3rem;
-}
-
-.tag-container {
-    display: flex;
-    flex-direction: column;
-
 }
 
 .tag-container-sidebar {
@@ -113,23 +101,19 @@
     border-radius: 5px;
     font-size: 0.7rem;
     letter-spacing: 0.2px;
-
 }
 
-/* języki */
+/* Języki */
 .sidebar-lang-item {
     font-size: 0.75rem;
     opacity: 0.9;
-
 }
 
-/* ====== MAIN ====== */
+/* ====== MAIN CONTENT ====== */
 .resume-main {
-    /* padding: 1.6rem 1.8rem; */
     padding: 1rem 0.5rem;
 }
 
-/* header */
 .main-header {
     margin-bottom: 1.4rem;
     position: relative;
@@ -147,35 +131,52 @@
     color: #6b7280;
 }
 
-/* subtelna linia */
-.main-header::after,
-.section-title::after {
-    content: "";
+/* Linie dekoracyjne */
+.main-header,
+.section-title {
+    /* Tworzymy linię jako tło, które się nie powtarza */
+    background: linear-gradient(90deg, #6366f1, transparent) no-repeat;
+
+    /* KLUCZ: Rozmiar tła (SZEROKOŚĆ 60px, WYSOKOŚĆ 2px) */
+    background-size: 60px 2px;
+
+    /* Pozycjonujemy linię na samym dole, po lewej stronie */
+    background-position: bottom left;
+
+    /* Odstęp wewnętrzny, żeby tekst nie dotykał linii */
+    padding-bottom: 4px;
+
+    /* Margines dolny, żeby odsunąć treść pod nagłówkiem */
+    margin-bottom: 1.2rem;
+
+    /* Upewniamy się, że tło nie zostanie ucięte */
     display: block;
-    margin-top: 0.6rem;
-    height: 1px;
-    width: 60px;
-    background: linear-gradient(90deg, #6366f1, transparent);
 }
 
-/* sekcje */
+.main-header {
+    padding-bottom: 8px;
+    background-size: 80px 2px;
+    /* Nagłówek główny może mieć dłuższą linię */
+}
+
 .resume-section {
     margin-bottom: 1.4rem;
 }
 
+/* Poprawka: Pionowe centrowanie tytułu */
 .section-title {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 35px;
     font-size: 0.75rem;
     text-transform: uppercase;
     letter-spacing: 1.2px;
     color: #6b7280;
     margin-bottom: 0.6rem;
-    padding-bottom: 5px;
-    /* border-top: 1px solid black;
-    border-bottom: 1px solid black;
-    width: 100px; */
 }
 
-/* ====== TIMELINE (ELEGANCKI) ====== */
+/* ====== TIMELINE ====== */
 .timeline {
     position: relative;
     display: flex;
@@ -184,16 +185,8 @@
     padding-left: 0.35rem;
 }
 
-/* linia */
-.timeline::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 4px;
-    bottom: 4px;
-    width: 2px;
-    background: linear-gradient(#6366f1, #c7d2fe);
-    opacity: 0.5;
+.timeline-classic {
+    border-left: 1px solid #6366f1;
 }
 
 .timeline-item {
@@ -203,11 +196,10 @@
     position: relative;
 }
 
-/* kropka */
 .timeline-item::before {
     content: "";
     position: absolute;
-    left: -0.5rem;
+    left: -0.6rem;
     top: 4px;
     width: 7px;
     height: 7px;
@@ -215,7 +207,6 @@
     background: #6366f1;
 }
 
-/* daty */
 .time-col {
     font-size: 0.7rem;
     color: #6b7280;
@@ -241,121 +232,8 @@
     line-height: 1.35;
 }
 
-/* ====== FOOTER ====== */
 .resume-footer-clause {
     margin-top: 1.2rem;
     font-size: 0.65rem;
     color: #777;
-}
-
-@media print {
-
-    html,
-    body {
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-    }
-
-    @page {
-        margin: 0;
-    }
-
-    .resume-paper.column-layout {
-        display: flex !important;
-        align-items: stretch !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        width: 100%;
-        transform: none !important;
-    }
-
-    .resume-sidebar {
-        position: fixed !important;
-        top: 0;
-        left: 0;
-        width: 240px !important;
-        height: 297mm !important;
-        background-color: #d3d3d3 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 15mm 1.2rem !important;
-        box-sizing: border-box !important;
-        overflow: hidden !important;
-        /* żeby treść sidebara nie wychodziła poza jedną stronę */
-        z-index: 1;
-    }
-
-    .resume-main {
-        margin-left: 240px !important;
-        /* kompensata za fixed sidebar */
-        flex-grow: 1;
-        background: white !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 10mm 5mm !important;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-    }
-
-    .timeline-item {
-        display: grid !important;
-        grid-template-columns: 110px 1fr !important;
-        gap: 0.8rem !important;
-    }
-
-    .time-col {
-        grid-column: 1 !important;
-        width: 110px !important;
-        min-width: 110px !important;
-        flex-shrink: 0 !important;
-    }
-
-    .content-col {
-        grid-column: 2 !important;
-    }
-
-    .tag {
-        display: block !important;
-        padding-left: 1rem !important;
-        text-indent: -1rem !important;
-        line-height: 1.5 !important;
-    }
-
-    /* .resume-sidebar {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 240px;
-        height: 297mm;
-        background-color: #d3d3d3 !important;
-        flex-shrink: 0;
-        background: transparent !important;
-        padding: 15mm 1.2rem !important;
-        position: relative;
-        z-index: 1;
-    } */
-
-    /* .resume-sidebar::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 240px;
-        height: 297mm;
-        background-color: #d3d3d3 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        z-index: -1;
-    } */
-    /*
-    .resume-main {
-        flex-grow: 1;
-        background: white !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-        padding: 15mm 10mm !important;
-        box-decoration-break: clone;
-        -webkit-box-decoration-break: clone;
-    } */
 }

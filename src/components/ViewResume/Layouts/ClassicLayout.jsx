@@ -2,6 +2,7 @@ import EmailIcon from "@mui/icons-material/Email";
 import PhoneIcon from "@mui/icons-material/Phone";
 import LocationCityIcon from "@mui/icons-material/LocationCity";
 
+import Wave from "../../Wave/Wave"
 export const ClassicLayout = ({ resume, formatDate }) => (
   <>
     <header className="resume-header">
@@ -52,9 +53,9 @@ export const ClassicLayout = ({ resume, formatDate }) => (
                 <p className="description">{exp.description}</p>
                 <div className="tag-container">
                   {exp.skills?.map((s) => (
-                    <span key={s} className="tag">
+                    <p key={s} className="tag">
                       {s}
-                    </span>
+                    </p>
                   ))}
                 </div>
               </div>
@@ -77,9 +78,9 @@ export const ClassicLayout = ({ resume, formatDate }) => (
               </div>
               <div className="tag-container">
                 {edu.skills?.map((s) => (
-                  <span key={s} className="tag">
+                  <p key={s} className="tag">
                     {s}
-                  </span>
+                  </p>
                 ))}
               </div>
             </div>
@@ -93,15 +94,17 @@ export const ClassicLayout = ({ resume, formatDate }) => (
           <div className="timeline">
             {resume.courses.map((course, index) => (
               <div key={index} className="timeline-item">
-                <p className="time-col">{formatDate(course.startDate)}</p>
+                <p className="time-col">
+                  {formatDate(course.startDate)} — {formatDate(course.endDate)}
+                </p>
                 <div className="content-col">
                   <p className="position">{course.title}</p>
                   <p className="company">{course.provider}</p>
                   <div className="tag-container">
                     {course.skills?.map((s) => (
-                      <span key={s} className="tag">
+                      <p key={s} className="tag">
                         {s}
-                      </span>
+                      </p>
                     ))}
                   </div>
                 </div>
@@ -114,12 +117,13 @@ export const ClassicLayout = ({ resume, formatDate }) => (
       {resume?.skillsAll.length > 0 && (
         <section className="resume-section">
           <h2 className="section-title">Umiejętności</h2>
-          <div className="tag-container large">
-            {resume.skillsAll?.map((skill) => (
-              <span key={skill} className="tag primary">
-                {skill}
-              </span>
-            ))}
+            <div className="tag-container large">
+              {resume.skillsAll?.map((skill) => (
+                <p key={skill} className="tag primary">
+                  {skill}
+                </p>
+              ))}
+
           </div>
         </section>
       )}
@@ -129,9 +133,9 @@ export const ClassicLayout = ({ resume, formatDate }) => (
           <h2 className="section-title">Języki</h2>
           <div className="tag-container large">
             {resume?.languages.map((lang) => (
-              <span key={lang.id} className="tag primary">
+              <p key={lang.id} className="tag primary">
                 {lang.language_name} {lang.level}
-              </span>
+              </p>
             ))}
           </div>
         </section>
@@ -142,9 +146,9 @@ export const ClassicLayout = ({ resume, formatDate }) => (
           <h2 className="section-title">Linki</h2>
           <div className="tag-container large">
             {resume?.links.map((link) => (
-              <span key={link.id} className="tag primary">
+              <p key={link.id} className="tag primary">
                 {link.label}: {link.url}
-              </span>
+              </p>
             ))}
           </div>
         </section>

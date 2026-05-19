@@ -26,7 +26,7 @@ export const ColumnLayout = ({ resume, formatDate }) => (
     {/* ===== SIDEBAR ===== */}
     <aside className="resume-sidebar">
       {decorationElement}
-      
+
       {resume.imagePath && (
         <div className="profile-container">
           <img
@@ -98,7 +98,7 @@ export const ColumnLayout = ({ resume, formatDate }) => (
       {/* ===== DOŚWIADCZENIE ===== */}
       <section className="resume-section">
         <h2 className="section-title">Doświadczenie</h2>
-        <div className="timeline">
+        <div className="timeline timeline-classic">
           {resume.experience?.map((exp, index) => (
             <div key={index} className="timeline-item">
               <div className="time-col">
@@ -127,7 +127,7 @@ export const ColumnLayout = ({ resume, formatDate }) => (
       {/* ===== EDUKACJA ===== */}
       <section className="resume-section">
         <h2 className="section-title">Edukacja</h2>
-        <div className="timeline">
+        <div className="timeline timeline-classic">
           {resume.education?.map((edu, index) => (
             <div key={index} className="timeline-item">
               <div className="time-col">
@@ -153,7 +153,7 @@ export const ColumnLayout = ({ resume, formatDate }) => (
 
       <section className="resume-section">
         <h2 className="section-title">Kursy</h2>
-        <div className="timeline">
+        <div className="timeline timeline-classic">
           {resume.courses?.map((edu, index) => (
             <div key={index} className="timeline-item">
               <div className="time-col">

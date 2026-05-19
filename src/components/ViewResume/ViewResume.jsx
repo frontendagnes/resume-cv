@@ -1,4 +1,5 @@
 import "./ViewResume.css";
+// import "./themes/classic.css";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getFullCV } from "../../api/cvFunction";
@@ -78,7 +79,9 @@ function ViewResume() {
       </header>
 
       {/* Ten element jest przechwytywany przez hook drukowania */}
-      <div ref={printRef} className="resume-paper modern-style">{renderLayout()}</div>
+      <div ref={printRef} className="resume-paper modern-style">
+        {renderLayout()}
+      </div>
     </div>
   );
 }

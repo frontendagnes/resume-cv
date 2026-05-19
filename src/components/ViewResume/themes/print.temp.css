@@ -1,0 +1,211 @@
+/* 🔥 PRINT */
+@media print {
+
+    /* USTAWIENIA STRONY */
+    @page {
+        size: A4;
+        margin: 0;
+    }
+
+    /* RESET + PODSTAWY */
+    html,
+    body,
+    #root,
+    .app {
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background-color: white !important;
+        background-image: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+    }
+
+    body::before {
+        display: none !important;
+        content: none !important;
+    }
+
+    /* STRUKTURA CV */
+    .resume-page {
+        background: white !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    .resume-paper {
+        background-color: white !important;
+        box-shadow: none !important;
+        border: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .resume-paper.column-layout {
+        display: flex !important;
+        align-items: stretch !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100%;
+        transform: none !important;
+    }
+
+    /* SIDEBAR */
+    .resume-sidebar {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 240px !important;
+        height: 297mm !important;
+        background-color: #d3d3d3 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 15mm 1.2rem !important;
+        box-sizing: border-box !important;
+        overflow: hidden !important;
+        z-index: 1;
+    }
+
+    /* MAIN */
+    .resume-content,
+    .resume-main {
+        flex-grow: 1;
+        background: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 10mm 5mm !important;
+        box-decoration-break: clone !important;
+        -webkit-box-decoration-break: clone !important;
+    }
+
+    .resume-main {
+        margin-left: 240px !important;
+    }
+
+    /* TIMELINE */
+    .timeline-classic {
+        border-left: 2px solid #6366f1 !important;
+        box-decoration-break: clone !important;
+        -webkit-box-decoration-break: clone !important;
+    }
+
+    .timeline-classic>.timeline-item::before {
+        content: "" !important;
+        position: absolute !important;
+
+        width: 8px !important;
+        height: 8px !important;
+
+        left: -0.6rem !important;
+        top: 6px !important;
+        background-color: #6366f1 !important;
+        border-radius: 50% !important;
+
+        /* Wymuszenie idealnego koła i wygładzania */
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+        image-rendering: -webkit-optimize-contrast !important;
+        transform: translateZ(0) !important;
+        border: 0.1px solid transparent !important;
+    }
+
+    .timeline-item {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        display: flex !important;
+        align-items: flex-start !important;
+        /* display: block !important; */
+        /* display: grid !important;
+        grid-template-columns: 110px 1fr !important; */
+        /* gap: 0.8rem !important; */
+    }
+
+    .section-title {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        margin-top: 0px !important;
+    }
+
+    .time-col,
+    .content-col {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .time-col {
+        grid-column: 1 !important;
+        width: 110px !important;
+        min-width: 110px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .content-col {
+        grid-column: 2 !important;
+    }
+
+    .section-title {
+        /* Wymusza trzymanie się tytułu z elementem poniżej */
+        page-break-after: avoid !important;
+        break-after: avoid-page !important;
+
+        /* Dodatkowo: upewnij się, że tytuł nie jest blokiem o wysokości 100% */
+        display: block !important;
+    }
+
+    /* 2. Grupowanie sekcji */
+    .resume-section {
+        /* Pozwala sekcji pękać w środku treści,
+           ale utrudnia zostawienie samego nagłówka */
+        page-break-inside: auto !important;
+        break-inside: auto;
+    }
+
+    /* 3. Zakaz łamania wewnątrz pierwszego elementu pod tytułem */
+    /* Jeśli Twoim pierwszym elementem pod tytułem jest timeline lub tag-container */
+    .section-title+.timeline,
+    .section-title+.tag-container,
+    .section-title+.timeline-item {
+        page-break-before: avoid !important;
+        break-before: avoid-page !important;
+    }
+
+
+    .timeline-item:first-child {
+        page-break-before: avoid !important;
+        break-before: avoid !important;
+    }
+
+    .resume-section .timeline {
+        break-before: avoid !important;
+        page-break-before: avoid !important;
+    }
+
+    .section-title {
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+
+        /* 🔥 KLUCZ */
+        orphans: 2 !important;
+        widows: 2 !important;
+    }
+
+
+    /* TAGI */
+    .tag {
+        display: block !important;
+        padding-left: 1rem !important;
+        text-indent: -1rem !important;
+        line-height: 1.5 !important;
+    }
+
+
+
+    /* STOPKA */
+    .resume-footer-clause {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+}
