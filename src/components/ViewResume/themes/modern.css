@@ -145,7 +145,8 @@
 .timeline-item {
     display: grid;
     grid-template-columns: 34mm 1fr;
-    gap: 6mm;
+    /* row-gap: 3mm; */
+    column-gap: 6mm;
     align-items: start;
 }
 
@@ -199,7 +200,7 @@
 
 .tag {
     display: inline-block;
-    padding: 3px 9px;
+    padding: 5px 9px;
     border-radius: 3px;
     background: var(--tag-bg);
     color: var(--ink-soft);
@@ -216,9 +217,9 @@
 
 /* ── Footer clause (RODO) ──────────────────────────────────── */
 .resume-footer-clause {
-    margin-top: 8mm;
-    padding-top: 5mm;
-    border-top: 1px solid var(--rule);
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid var(--text-main);
     font-size: 8px;
     color: var(--ink-faint);
     line-height: 1.6;
@@ -261,7 +262,7 @@
     }
 
     .resume-content {
-        padding: 0mm 0 0;
+        padding: 0mm !important;
     }
 
     .resume-section {

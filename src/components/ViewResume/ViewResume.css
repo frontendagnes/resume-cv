@@ -215,6 +215,10 @@
         widows: 2 !important;
     }
 
+    /* .print-title {
+        margin-top: -20px !important;
+    } */
+
     .section-title+.timeline,
     .section-title+.tag-container,
     .section-title+.timeline-item {

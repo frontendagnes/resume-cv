@@ -37,8 +37,8 @@ export const ClassicLayout = ({ resume, formatDate }) => (
       </div>
     </header>
 
-    <div className="resume-content">
-      <section className="resume-section">
+    <div className="resume-content resume-content-print">
+      <section className="resume-section print-title">
         <h2 className="section-title">Doświadczenie</h2>
         <div className="timeline">
           {resume.experience?.map((exp, index) => (
@@ -117,13 +117,12 @@ export const ClassicLayout = ({ resume, formatDate }) => (
       {resume?.skillsAll.length > 0 && (
         <section className="resume-section">
           <h2 className="section-title">Umiejętności</h2>
-            <div className="tag-container large">
-              {resume.skillsAll?.map((skill) => (
-                <p key={skill} className="tag primary">
-                  {skill}
-                </p>
-              ))}
-
+          <div className="tag-container large">
+            {resume.skillsAll?.map((skill) => (
+              <p key={skill} className="tag primary">
+                {skill}
+              </p>
+            ))}
           </div>
         </section>
       )}

@@ -8,8 +8,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 20px;
-    /* border-bottom: 2px solid var(--dark-color); */
+    padding: 20px 15mm 0px 15mm;
+        /* border-bottom: 2px solid var(--dark-color); */
     margin: 0 auto;
 }
 
@@ -131,9 +131,11 @@
 
 .resume-footer-clause {
     font-size: 0.8rem;
-    text-align: left;
+    width: 90%;
+    margin: 0 auto;
+    text-align:justify;
     color: var(--dark-color);
     border-top: 2px solid var(--dark-color);
-    padding-top: 5px;
+    padding: 10px 0px 10px 0px;
     margin-bottom: 10px;
 }
