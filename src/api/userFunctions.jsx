@@ -1,40 +1,13 @@
-const API_URL = import.meta.env.VITE_APP_BASE_URL + "/api/auth";
+// src/services/userFunctions.jsx
 
-export const upadateUserAvatarApi = async (imageId) => {
-  const token = localStorage.getItem("token");
-  try {
-    const response = await fetch(`${API_URL}/avatar`, {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ imageId }),
-    });
-    if (!response.ok) throw new Error("Błąd podczas aktualizacji avatara.");
-    return await response.json();
-  } catch (error) {
-    console.error("Bład aktualizacji Avatara", error);
-    throw error;
-  }
+import api from "../api/api";
+
+// 1. AKTUALIZACJA AWATARA (Metoda PATCH)
+export const upadateUserAvatarApi = (imageId) => {
+  return api.post("/auth/avatar", { imageId }, { method: "PATCH" });
 };
 
-export const setAvatarFromGalleryApi = async (imageId) => {
-  const token = localStorage.getItem("token");
-  try {
-    const response = await fetch(`${API_URL}/set-avatar`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify({ imageId }),
-    });
-    if (!response.ok)
-      throw new Error("Błąd podczas ustawiania avatara z galerii.");
-    return await response.json();
-  } catch (error) {
-    console.error("Bład ustawiania Avatara z galerii", error);
-    throw error;
-  }
+// 2. USTAWIENIE AWATARA Z GALERII
+export const setAvatarFromGalleryApi = (imageId) => {
+  return api.post("/auth/set-avatar", { imageId });
 };

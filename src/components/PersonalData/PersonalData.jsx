@@ -36,6 +36,14 @@ function PersonalData() {
     antySpamError,
   } = useForm(initialState, validatePersonalData);
 
+  const closeModal = () => {
+    setIsClosing(true);
+    setTimeout(() => {
+      setIsClosing(false);
+      setOpenModal(false);
+    }, 400);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setServerMessage("");
@@ -44,19 +52,14 @@ function PersonalData() {
     }
     try {
       await savePersonalData(formData);
-      fetchPersonalData(dispatch);
+      await fetchPersonalData(dispatch);
       setFormData(initialState);
     } catch (error) {
       setServerMessage(error.message);
     }
+    closeModal();
   };
-  const closeModal = () => {
-    setIsClosing(true);
-    setTimeout(() => {
-      setIsClosing(false);
-      setOpenModal(false);
-    }, 400);
-  };
+
   return (
     <div className="personalData">
       <PersonalDataHero openModal={() => setOpenModal(true)} />

@@ -42,7 +42,7 @@ function PersonalDataList() {
   const handleDelete = async (personalId) => {
     try {
       await deletePersonalData(personalId);
-      fetchPersonalData();
+      await fetchPersonalData(dispatch);
       dispatch({
         type: ALERT_SUCCESS,
         item: "Dane osobowe zostały pomyslnie usunięte",

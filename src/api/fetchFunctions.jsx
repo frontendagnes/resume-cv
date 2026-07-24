@@ -1,16 +1,20 @@
+// src/services/fetchFunctions.jsx
+
 import { SET_PERSONAL_DATA } from "../state/actionTypes";
 import { getPersonalData } from "./personalFunctions";
 
-// personal data fetching
+// Pobiera dane osobowe i odświeża stan aplikacji
 export const fetchPersonalData = async (dispatch) => {
   try {
     const data = await getPersonalData();
 
-    // ✅ Mapuj dane lub zwróć pustą tablicę
-    const personalData = (data || []).map((item) => ({
+    // Zabezpieczenie: konwersja do tablicy niezależnie od odpowiedzi z API
+    const rawList = Array.isArray(data) ? data : data ? [data] : [];
+
+    const personalData = rawList.map((item) => ({
       id: item.id,
-      firstName: item.first_name,
-      lastName: item.last_name,
+      firstName: item.first_name || item.firstName,
+      lastName: item.last_name || item.lastName,
       email: item.email,
       phone: item.phone,
       city: item.city,
@@ -22,5 +26,6 @@ export const fetchPersonalData = async (dispatch) => {
     });
   } catch (err) {
     console.error("Nie udało się pobrać danych personalnych", err);
+    throw err; // Przekazanie błędu dalej, aby komponenty mogły używać np. await fetchPersonalData(dispatch)
   }
 };
