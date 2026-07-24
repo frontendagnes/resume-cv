@@ -6,7 +6,7 @@
 
 ## 📝 Opis projektu
 
-Aplikacje RESUME służy do tworzenie dokumenty CV na własne potrzeby, jeżeli szukasz lub chcesz zmienić pracę aplikacja pomoże w dodsotooswoaniu Twojego życiorysu.
+Aplikacje RESUME służy do tworzenie dokumenty CV na własne potrzeby, jeżeli szukasz lub chcesz zmienić pracę aplikacja pomoże w dostosowaniu Twojego życiorysu.
 
 Aplikacja została zbudowana przy użyciu najnowszego stosu technologicznego React 19 oraz Vite, co zapewnia błyskawiczne działanie środowiska deweloperskiego oraz zoptymalizowany build produkcyjny. Projekt wykorzystuje architekturę Context API do zarządzania stanem globalnym, system routingu oparty na dynamicznej konfiguracji oraz integrację z Firebase/Google OAuth.
 

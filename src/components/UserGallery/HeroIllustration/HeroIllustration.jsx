@@ -6,7 +6,7 @@ const HeroIllustration = () => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 765.43727 647.17292"
-      xmlns:xlink="http://www.w3.org/1999/xlink"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
       role="img"
       artist="Katerina Limpitsouni"
       source="https://undraw.co/"
