@@ -49,11 +49,15 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Wzorzec URL: przechwytuje zapytania do backendu kończące się rozszerzeniem obrazu
-            urlPattern:
-              /^https?:\/\/localhost:5000\/.*(?:png|jpg|jpeg|svg|webp)$/,
+            // Przechwytuje KAŻDY obrazek pobierany przez przeglądarkę:
+            urlPattern: ({ request }) => request.destination === "image",
             handler: "CacheFirst", // W trybie offline użyje pliku z cache
+
             options: {
               cacheName: "cv-images-cache", // Nazwa folderu w Cache Storage
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
               expiration: {
                 maxEntries: 50, // Zapamiętaj maksymalnie 50 ostatnich zdjęć
                 maxAgeSeconds: 30 * 24 * 60 * 60, // Trzymaj je przez 30 dni
@@ -76,20 +80,15 @@ export default defineConfig({
     port: 3500,
     host: true,
     proxy: {
-      "/api": {
-        target: "http://localhost:5000",
-        changeOrigin: true,
-        secure: false,
-      },
+      "/api": { target: "http://localhost:5000", changeOrigin: true },
+      "/uploads": { target: "http://localhost:5000", changeOrigin: true }, // 👈 Dodaj folder ze zdjęciami
     },
   },
   preview: {
     port: 4173, // domyślny port preview w Vite
     proxy: {
-      "/api": {
-        target: "http://localhost:5000",
-        changeOrigin: true,
-      },
+      "/api": { target: "http://localhost:5000", changeOrigin: true },
+      "/uploads": { target: "http://localhost:5000", changeOrigin: true }, // 👈 Dodaj folder ze zdjęciami
     },
   },
   build: {

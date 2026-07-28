@@ -1,6 +1,8 @@
-const API_URL = import.meta.env.VITE_APP_BASE_URL + "/api";
+import { cacheCVList, getCachedCVList } from "./db";
 
-// POBIERZ CV
+const API_URL = "/api";
+
+// POBIERZ CV (Zaktualizowane)
 export const getCVS = async () => {
   const token = localStorage.getItem("token");
   try {
@@ -18,11 +20,47 @@ export const getCVS = async () => {
       throw new Error(data.message || "Błąd odczytu danych");
     }
 
+    // ONLINE: Aktualizujemy lokalną bazę listą CV
+    await cacheCVList(data);
+
     return data;
   } catch (error) {
+    console.warn("Błąd pobierania listy CV z serwera. Sprawdzam IndexedDB...", error);
+
+    // OFFLINE FALLBACK
+    const cachedCVs = await getCachedCVList();
+
+    // Jeśli mamy cokolwiek w IndexedDB, zwracamy to!
+    if (cachedCVs && cachedCVs.length > 0) {
+       return cachedCVs;
+    }
+
     throw error;
   }
 };
+// // POBIERZ CV
+// export const getCVS = async () => {
+//   const token = localStorage.getItem("token");
+//   try {
+//     const response = await fetch(`${API_URL}/cv-list`, {
+//       method: "GET",
+//       headers: {
+//         "Content-Type": "application/json",
+//         Authorization: `Bearer ${token}`,
+//       },
+//     });
+
+//     const data = await response.json();
+
+//     if (!response.ok) {
+//       throw new Error(data.message || "Błąd odczytu danych");
+//     }
+
+//     return data;
+//   } catch (error) {
+//     throw error;
+//   }
+// };
 // ZAPISZ CV
 export const saveCV = async (cvData) => {
   const token = localStorage.getItem("token");
