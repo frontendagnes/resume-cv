@@ -1,6 +1,5 @@
-import "./Logo.css"
+import "./Logo.css";
 import { useNavigate } from "react-router-dom";
-import logo from "@/assets/cv-logo.webp";
 
 function Logo({
   position = "inherit",
@@ -19,24 +18,25 @@ function Logo({
   };
 
   const logoStyle = {
-    position: position,
-    top: top,
-    left: left,
-    right: right,
-    margin: margin,
-    bottom: bottom,
+    position,
+    top,
+    left,
+    right,
+    margin,
+    bottom,
   };
 
   const imageStyle = {
-    width: width,
+    width,
     height: "auto",
+    cursor: "pointer", // Kursor rączki przy najechaniu
   };
 
   return (
     <div className={`logo ${className}`} style={logoStyle}>
       <img
         className="app__logo"
-        src={logo}
+        src="/cv-logo.webp" // Odwołanie do public/cv-logo.webp
         alt="CV Generator Logo"
         onClick={handleClick}
         style={imageStyle}
