@@ -1,158 +1,146 @@
-import { cacheCVList, getCachedCVList } from "./db";
+import api from "../api/api";
+import {
+  cacheCVList,
+  getCachedCVList,
+  addToSyncQueue,
+  saveCVToDb,
+  getCVFromDb,
+} from "./db";
 
-const API_URL = "/api";
+// Pomocnicza funkcja do zabezpieczania struktury CV przed błędem undefined.length
+const sanitizeCVData = (cv) => {
+  if (!cv || typeof cv !== "object") return null;
+  return {
+    ...cv,
+    experience: Array.isArray(cv.experience) ? cv.experience : [],
+    education: Array.isArray(cv.education) ? cv.education : [],
+    skills: Array.isArray(cv.skills) ? cv.skills : [],
+    languages: Array.isArray(cv.languages) ? cv.languages : [],
+    courses: Array.isArray(cv.courses) ? cv.courses : [],
+    links: Array.isArray(cv.links) ? cv.links : [],
+  };
+};
 
-// POBIERZ CV (Zaktualizowane)
 export const getCVS = async () => {
-  const token = localStorage.getItem("token");
   try {
-    const response = await fetch(`${API_URL}/cv-list`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
+    const data = await api.get("/cv-list");
 
-    const data = await response.json();
+    if (Array.isArray(data)) {
+      // Zapisujemy skróconą listę
+      cacheCVList(data).catch((err) =>
+        console.warn("⚠️ Błąd zapisu listy CV:", err),
+      );
 
-    if (!response.ok) {
-      throw new Error(data.message || "Błąd odczytu danych");
+      // Pobieramy pełne CV dla każdego elementu z listy i zapisujemy w cv_list
+      data.forEach((summary) => {
+        const cvId = summary.id || summary._id;
+        if (cvId) {
+          api
+            .get(`/cv-full/${cvId}`)
+            .then((fullCv) => {
+              const cvData = fullCv.data || fullCv;
+              if (cvData) {
+                saveCVToDb(cvData).catch((err) =>
+                  console.warn(
+                    `⚠️ Błąd zapisu CV (ID: ${cvId}) w IndexedDB:`,
+                    err,
+                  ),
+                );
+              }
+            })
+            .catch(() => {});
+        }
+      });
+
+      return data;
     }
 
-    // ONLINE: Aktualizujemy lokalną bazę listą CV
-    await cacheCVList(data);
-
-    return data;
+    return [];
   } catch (error) {
-    console.warn("Błąd pobierania listy CV z serwera. Sprawdzam IndexedDB...", error);
-
-    // OFFLINE FALLBACK
-    const cachedCVs = await getCachedCVList();
-
-    // Jeśli mamy cokolwiek w IndexedDB, zwracamy to!
-    if (cachedCVs && cachedCVs.length > 0) {
-       return cachedCVs;
+    console.warn(
+      "🔴 Brak połączenia z serwerem. Pobieram z IndexedDB...",
+      error,
+    );
+    try {
+      const cached = await getCachedCVList();
+      return Array.isArray(cached) ? cached : [];
+    } catch (dbError) {
+      console.error("❌ Błąd odczytu z IndexedDB:", dbError);
+      return [];
     }
-
-    throw error;
   }
 };
-// // POBIERZ CV
-// export const getCVS = async () => {
-//   const token = localStorage.getItem("token");
-//   try {
-//     const response = await fetch(`${API_URL}/cv-list`, {
-//       method: "GET",
-//       headers: {
-//         "Content-Type": "application/json",
-//         Authorization: `Bearer ${token}`,
-//       },
-//     });
-
-//     const data = await response.json();
-
-//     if (!response.ok) {
-//       throw new Error(data.message || "Błąd odczytu danych");
-//     }
-
-//     return data;
-//   } catch (error) {
-//     throw error;
-//   }
-// };
-// ZAPISZ CV
 export const saveCV = async (cvData) => {
-  const token = localStorage.getItem("token");
   try {
-    const response = await fetch(`${API_URL}/save-cv`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-      body: JSON.stringify(cvData),
+    return await api.post("/save-cv", cvData);
+  } catch (error) {
+    console.warn(
+      "Brak sieci. Zapisuję/edytuję CV lokalnie w IndexedDB...",
+      error,
+    );
+
+    const currentList = (await getCachedCVList()) || [];
+    const isEditing = Boolean(cvData.id || cvData._id);
+    const targetId = cvData.id || cvData._id || `temp_${Date.now()}`;
+    const updatedCv = sanitizeCVData({
+      ...cvData,
+      id: targetId,
+      isOffline: true,
     });
 
-    // 1. Sprawdzamy czy odpowiedź jest poprawna (status 200-299)
-    if (!response.ok) {
-      // Próbujemy wyciągnąć komunikat błędu z JSONa z backendu
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || `Błąd serwera: ${response.message}`);
+    let updatedList;
+    if (isEditing) {
+      updatedList = currentList.map((item) =>
+        String(item.id) === String(targetId) ||
+        String(item._id) === String(targetId)
+          ? updatedCv
+          : item,
+      );
+    } else {
+      updatedList = [...currentList, updatedCv];
     }
 
-    // 2. Zwracamy dane (np. { message, cvId }), aby użyć ich w komponencie
-    return await response.json();
-  } catch (error) {
-    // Logujemy błąd dla programisty
-    console.error("Błąd podczas zapisywania CV:", error.message);
-    // Przekazujemy błąd dalej, aby komponent mógł wyświetlić np. Alert/Toast
-    throw error;
+    await cacheCVList(updatedList);
+    await addToSyncQueue({
+      type: "POST",
+      endpoint: "/save-cv",
+      payload: cvData,
+    });
+
+    return {
+      message: "Zapisano lokalnie (tryb offline)",
+      id: targetId,
+      data: updatedCv,
+    };
   }
 };
 
-// USUŃ CV
-export const deleteCv = async (id) => {
-  const token = localStorage.getItem("token");
-  try {
-    const response = await fetch(`${API_URL}/${id}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!response.ok) {
-      throw new Error(errorData.message || `Błąd serwera: ${response.message}`);
-    }
+export const deleteCv = (id) => api.delete(`/${id}`);
 
-    return await response.json();
-  } catch (error) {
-    console.error("Błąd podczas zapisywania CV:", error.message);
-    throw error;
-  }
-};
-
+// src/api/cvFunction.jsx
 export const getFullCV = async (id) => {
-  const token = localStorage.getItem("token");
   try {
-    const response = await fetch(`${API_URL}/cv-full/${id}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Błąd odczytu danych");
+    const fullCv = await api.get(`/cv/${id}`);
+    const cvData = fullCv.data || fullCv;
+    if (cvData) {
+      saveCVToDb(cvData).catch(() => {});
+    }
+    return cvData;
+  } catch (error) {
+    console.warn(`🔴 Offline: Pobieram pełne CV (ID: ${id}) z IndexedDB...`);
+    try {
+      const cachedCv = await getCVFromDb(Number(id)) || await getCVFromDb(String(id));
+      if (cachedCv) {
+        return cachedCv;
+      }
+    } catch (dbErr) {
+      console.error("Błąd odczytu z DB:", dbErr);
     }
 
-    return data;
-  } catch (error) {
-    throw error;
+    // Zamiast rzucać 'throw error' (co niszczy widok Reacta), zwracamy obiekt fallback
+    console.error("❌ Brak danych CV w IndexedDB!");
+    return null;
   }
 };
 
-export const copyCV = async (id) => {
-  const token = localStorage.getItem("token");
-  try {
-    const response = await fetch(`${API_URL}/duplicate/${id}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-      },
-    });
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || `Błąd serwera: ${response.message}`);
-    }
-    return await response.json();
-  } catch (error) {
-    console.error("Błąd podczas kopiowania CV:", error);
-    throw error;
-  }
-};
+export const copyCV = (id) => api.post(`/duplicate/${id}`);

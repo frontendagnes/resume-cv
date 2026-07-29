@@ -1,239 +1,241 @@
 /* ====== BASE ====== */
-.resume-paper.column-layout {
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    max-width: 820px;
-    margin: 0 auto;
-    background: #fff;
-    font-family: "Inter", "Segoe UI", sans-serif;
-    color: #1f2933;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
-    line-height: 1.35;
-}
+.theme-collumn {
+    .resume-paper.column-layout {
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        max-width: 820px;
+        margin: 0 auto;
+        background: #fff;
+        font-family: "Inter", "Segoe UI", sans-serif;
+        color: #1f2933;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        line-height: 1.35;
+    }
 
-/* ====== SIDEBAR ====== */
-.resume-sidebar {
-    background: #b0b0b0;
-    color: #1e293b;
-    padding: 1.5rem 1.2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
-}
+    /* ====== SIDEBAR ====== */
+    .resume-sidebar {
+        background: #b0b0b0;
+        color: #1e293b;
+        padding: 1.5rem 1.2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+    }
 
-.resume-sidebar h3 {
-    margin: 0;
-    padding: 0.6rem 0.8rem;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #000000;
-}
+    .resume-sidebar h3 {
+        margin: 0;
+        padding: 0.6rem 0.8rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #000000;
+    }
 
-.resume-sidebar h3::after {
-    content: ":";
-}
+    .resume-sidebar h3::after {
+        content: ":";
+    }
 
-/* Zdjęcie profilowe */
-.profile-container {
-    display: flex;
-    justify-content: center;
-}
+    /* Zdjęcie profilowe */
+    .profile-container {
+        display: flex;
+        justify-content: center;
+    }
 
-.modern-profile-img {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid rgba(255, 255, 255, 0.2);
-}
+    .modern-profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+    }
 
-/* Sekcje Sidebar */
-.sidebar-section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-}
+    /* Sekcje Sidebar */
+    .sidebar-section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
 
-.sidebar-title {
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    opacity: 0.65;
-}
+    .sidebar-title {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        opacity: 0.65;
+    }
 
-/* Kontakt */
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.8rem;
-    word-break: break-word;
-}
+    /* Kontakt */
+    .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.8rem;
+        word-break: break-word;
+    }
 
-.contact-item svg {
-    font-size: 15px;
-    opacity: 0.8;
-}
+    .contact-item svg {
+        font-size: 15px;
+        opacity: 0.8;
+    }
 
-/* Skille / Tagi z ♦ */
-.tag {
-    font-style: italic;
-    display: block;
-    padding-left: 1rem;
-    text-indent: -1rem;
-    line-height: 1.5;
-}
+    /* Skille / Tagi z ♦ */
+    .tag {
+        font-style: italic;
+        display: block;
+        padding-left: 1rem;
+        text-indent: -1rem;
+        line-height: 1.5;
+    }
 
-.tag::before {
-    content: "♦";
-    padding-right: 0.3rem;
-}
+    .tag::before {
+        content: "♦";
+        padding-right: 0.3rem;
+    }
 
-.tag-container-sidebar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem;
-}
+    .tag-container-sidebar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+    }
 
-.tag-sidebar {
-    background: rgba(255, 255, 255, 0.5);
-    padding: 0.2rem 0.45rem;
-    border-radius: 5px;
-    font-size: 0.7rem;
-    letter-spacing: 0.2px;
-}
+    .tag-sidebar {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 0.2rem 0.45rem;
+        border-radius: 5px;
+        font-size: 0.7rem;
+        letter-spacing: 0.2px;
+    }
 
-/* Języki */
-.sidebar-lang-item {
-    font-size: 0.75rem;
-    opacity: 0.9;
-}
+    /* Języki */
+    .sidebar-lang-item {
+        font-size: 0.75rem;
+        opacity: 0.9;
+    }
 
-/* ====== MAIN CONTENT ====== */
-.resume-main {
-    padding: 1rem 0.5rem;
-}
+    /* ====== MAIN CONTENT ====== */
+    .resume-main {
+        padding: 1rem 0.5rem;
+    }
 
-.main-header {
-    margin-bottom: 1.4rem;
-    position: relative;
-}
+    .main-header {
+        margin-bottom: 1.4rem;
+        position: relative;
+    }
 
-.main-header h1 {
-    margin: 0;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
+    .main-header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
 
-.job-title-main {
-    margin-top: 0.2rem;
-    font-size: 1.1rem;
-    color: #6b7280;
-}
+    .job-title-main {
+        margin-top: 0.2rem;
+        font-size: 1.1rem;
+        color: #6b7280;
+    }
 
-/* Linie dekoracyjne */
-.main-header,
-.section-title {
-    /* Tworzymy linię jako tło, które się nie powtarza */
-    background: linear-gradient(90deg, #6366f1, transparent) no-repeat;
+    /* Linie dekoracyjne */
+    .main-header,
+    .section-title {
+        /* Tworzymy linię jako tło, które się nie powtarza */
+        background: linear-gradient(90deg, #6366f1, transparent) no-repeat;
 
-    /* KLUCZ: Rozmiar tła (SZEROKOŚĆ 60px, WYSOKOŚĆ 2px) */
-    background-size: 60px 2px;
+        /* KLUCZ: Rozmiar tła (SZEROKOŚĆ 60px, WYSOKOŚĆ 2px) */
+        background-size: 60px 2px;
 
-    /* Pozycjonujemy linię na samym dole, po lewej stronie */
-    background-position: bottom left;
+        /* Pozycjonujemy linię na samym dole, po lewej stronie */
+        background-position: bottom left;
 
-    /* Odstęp wewnętrzny, żeby tekst nie dotykał linii */
-    padding-bottom: 4px;
+        /* Odstęp wewnętrzny, żeby tekst nie dotykał linii */
+        padding-bottom: 4px;
 
-    /* Margines dolny, żeby odsunąć treść pod nagłówkiem */
-    margin-bottom: 1.2rem;
+        /* Margines dolny, żeby odsunąć treść pod nagłówkiem */
+        margin-bottom: 1.2rem;
 
-    /* Upewniamy się, że tło nie zostanie ucięte */
-    display: block;
-}
+        /* Upewniamy się, że tło nie zostanie ucięte */
+        display: block;
+    }
 
-.main-header {
-    padding-bottom: 8px;
-    background-size: 80px 2px;
-    /* Nagłówek główny może mieć dłuższą linię */
-}
+    .main-header {
+        padding-bottom: 8px;
+        background-size: 80px 2px;
+        /* Nagłówek główny może mieć dłuższą linię */
+    }
 
-.resume-section {
-    margin-bottom: 1.4rem;
-}
+    .resume-section {
+        margin-bottom: 1.4rem;
+    }
 
-/* Poprawka: Pionowe centrowanie tytułu */
-.section-title {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 35px;
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    color: #6b7280;
-    margin-bottom: 0.6rem;
-}
+    /* Poprawka: Pionowe centrowanie tytułu */
+    .section-title {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 35px;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 1.2px;
+        color: #6b7280;
+        margin-bottom: 0.6rem;
+    }
 
-/* ====== TIMELINE ====== */
-.timeline {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    padding-left: 0.35rem;
-}
+    /* ====== TIMELINE ====== */
+    .timeline {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+        padding-left: 0.35rem;
+    }
 
-.timeline-classic {
-    border-left: 1px solid #6366f1;
-}
+    .timeline-classic {
+        border-left: 1px solid #6366f1;
+    }
 
-.timeline-item {
-    display: grid;
-    grid-template-columns: 110px 1fr;
-    gap: 0.8rem;
-    position: relative;
-}
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 110px 1fr;
+        gap: 0.8rem;
+        position: relative;
+    }
 
-.timeline-item::before {
-    content: "";
-    position: absolute;
-    left: -0.6rem;
-    top: 4px;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #6366f1;
-}
+    .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: -0.6rem;
+        top: 4px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #6366f1;
+    }
 
-.time-col {
-    font-size: 0.7rem;
-    color: #6b7280;
-    padding-left: 0.5rem;
-}
+    .time-col {
+        font-size: 0.7rem;
+        color: #6b7280;
+        padding-left: 0.5rem;
+    }
 
-.content-col .position {
-    font-weight: 600;
-    font-size: 0.88rem;
-    margin: 0;
-}
+    .content-col .position {
+        font-weight: 600;
+        font-size: 0.88rem;
+        margin: 0;
+    }
 
-.content-col .company {
-    margin: 0.15rem 0;
-    font-size: 0.8rem;
-    color: #374151;
-}
+    .content-col .company {
+        margin: 0.15rem 0;
+        font-size: 0.8rem;
+        color: #374151;
+    }
 
-.content-col .description {
-    margin-top: 0.25rem;
-    font-size: 0.75rem;
-    color: #4b5563;
-    line-height: 1.35;
-}
+    .content-col .description {
+        margin-top: 0.25rem;
+        font-size: 0.75rem;
+        color: #4b5563;
+        line-height: 1.35;
+    }
 
-.resume-footer-clause {
-    margin-top: 1.2rem;
-    font-size: 0.65rem;
-    color: #777;
+    .resume-footer-clause {
+        margin-top: 1.2rem;
+        font-size: 0.65rem;
+        color: #777;
+    }
 }

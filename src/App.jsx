@@ -10,7 +10,7 @@ import { renderLoader } from "./utility/renderLoader/renderLoader";
 import { routesConfig } from "../routes";
 import { fetchPersonalData } from "./api/fetchFunctions";
 import { useRegisterSW } from "virtual:pwa-register/react";
-
+import { initSyncListener, processSyncQueue } from "./api/syncSrevice";
 // components
 import Snackbar from "./components/Snackbar/Snackbar";
 import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
@@ -32,7 +32,15 @@ function App() {
       console.error("Błąd rejestracji SW:", error);
     },
   });
+  useEffect(() => {
+    // Rejestrujemy nasłuchiwanie na powrót internetu
+    initSyncListener();
 
+    // Opcjonalnie: przy starcie sprawdzamy czy coś nie zostało w kolejce
+    if (navigator.onLine) {
+      processSyncQueue();
+    }
+  }, []);
   // 1. Logika autologowania z obsługą trybu offline
   const handleAutoLogin = useCallback(async () => {
     const token = localStorage.getItem("token");

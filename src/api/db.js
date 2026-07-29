@@ -1,7 +1,7 @@
 // src/api/db.js
 
 const DB_NAME = "CV_Maker_DB";
-const DB_VERSION = 2;
+const DB_VERSION = 4;
 
 // 1. Inicjalizacja i tworzenie magazynów w bazie
 export const initDB = () => {
@@ -20,41 +20,30 @@ export const initDB = () => {
       if (!db.objectStoreNames.contains("personal_data")) {
         db.createObjectStore("personal_data", { keyPath: "id" });
       }
-      // ⬇️ NOWY MAGAZYN NA GALERIĘ ZDJĘĆ:
       if (!db.objectStoreNames.contains("gallery_images")) {
         db.createObjectStore("gallery_images", { keyPath: "id" });
+      }
+      if (!db.objectStoreNames.contains("sync_queue")) {
+        db.createObjectStore("sync_queue", { autoIncrement: true });
       }
     };
   });
 };
-
 // 2. Zapisywanie listy CV do cache
-export const cacheCVList = async (cvArray) => {
-  try {
-    const db = await initDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction("cv_list", "readwrite");
-      const store = tx.objectStore("cv_list");
+export const cacheCVList = async (list) => {
+  const db = await initDB();
+  const tx = db.transaction("cv_list", "readwrite");
+  const store = tx.objectStore("cv_list");
 
-      // Wyczyszczenie starych wpisów i zapisanie świeżej listy
-      store.clear();
-      cvArray.forEach((item) => {
-        // Upewniamy się, że obiekt ma pole id
-        const normalizedItem = {
-          ...item,
-          id: item.id || item._id || String(Date.now()),
-        };
-        store.put(normalizedItem);
-      });
-
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = (e) => reject(e);
-    });
-  } catch (err) {
-    console.error("Błąd zapisu CV do IndexedDB:", err);
+  for (const item of list) {
+    const existing = await store.get(item.id || item._id);
+    // Zapisujemy tylko jeśli w bazie nic nie ma LUB istniejący wpis też nie miał sekcji
+    if (!existing || !existing.experience) {
+      await store.put(item);
+    }
   }
+  return tx.done;
 };
-
 // 3. Odczytywanie listy CV z cache
 export const getCachedCVList = async () => {
   try {
@@ -165,4 +154,77 @@ export const getCachedGalleryImages = async () => {
     console.error("Błąd odczytu galerii z IndexedDB:", err);
     return [];
   }
+};
+
+// Dodanie operacji do kolejki synchronizacji
+export const addToSyncQueue = async (action) => {
+  const db = await initDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("sync_queue", "readwrite");
+    const store = tx.objectStore("sync_queue");
+    store.add({ ...action, timestamp: Date.now() });
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = (e) => reject(e);
+  });
+};
+
+// Pobranie wszystkich oczekujących operacji
+export const getSyncQueue = async () => {
+  try {
+    const db = await initDB();
+
+    // Jeśli z jakiegoś powodu tabela jeszcze nie istnieje, zwróć pustą tablicę zamiast błędu
+    if (!db.objectStoreNames.contains("sync_queue")) {
+      return [];
+    }
+
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("sync_queue", "readonly");
+      const store = tx.objectStore("sync_queue");
+      const request = store.getAll();
+
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = (e) => reject(e);
+    });
+  } catch (err) {
+    console.error("Błąd odczytu kolejki sync:", err);
+    return [];
+  }
+};
+
+// Wyczyszczenie całej kolejki po udanej synchronizacji
+export const clearSyncQueue = async () => {
+  const db = await initDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("sync_queue", "readwrite");
+    const store = tx.objectStore("sync_queue");
+    store.clear();
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = (e) => reject(e);
+  });
+};
+
+// Zapisuje pełny obiekt pojedynczego CV
+export const saveCVToDb = async (cv) => {
+  const db = await initDB();
+  const tx = db.transaction("cv_list", "readwrite");
+  const store = tx.objectStore("cv_list");
+  await store.put(cv);
+  return tx.done;
+};
+// Pobiera pełny obiekt CV po jego id
+export const getCVFromDb = (id) => {
+  return new Promise(async (resolve, reject) => {
+    try {
+      const db = await initDB();
+      const tx = db.transaction("cv_list", "readonly");
+      const store = tx.objectStore("cv_list");
+
+      const request = store.get(id);
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = (e) => reject(e.target.error);
+    } catch (err) {
+      reject(err);
+    }
+  });
 };

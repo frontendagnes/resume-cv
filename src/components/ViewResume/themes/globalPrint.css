@@ -1,0 +1,18 @@
+/* dodane na pozniej przy pracy ze stylami rodzielić ogólen style od tych bezpośrednio dla danego motywu @media print { */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm 14mm;
+    }
+
+    body,
+    html {
+        background: white !important;
+    }
+
+    /* Ukrywa przyciski interfejsu (np. ThemeSwitcher, Pobierz PDF) */
+    button,
+    .theme-switcher {
+        display: none !important;
+    }
+}
