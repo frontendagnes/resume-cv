@@ -10,7 +10,12 @@ import { renderLoader } from "./utility/renderLoader/renderLoader";
 import { routesConfig } from "../routes";
 import { fetchPersonalData } from "./api/fetchFunctions";
 import { useRegisterSW } from "virtual:pwa-register/react";
-import { initSyncListener, processSyncQueue } from "./api/syncSrevice";
+import {
+  initSyncListener,
+  processSyncQueue,
+  syncPendingRequests,
+} from "./api/syncSrevice";
+import useSyncStatus from "./hooks/useSyncStatus";
 // components
 import Snackbar from "./components/Snackbar/Snackbar";
 import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
@@ -20,6 +25,7 @@ function App() {
   const [{ user }, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
   const navigate = useNavigate();
+  const { isOnline, syncState, setSyncState } = useSyncStatus();
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
@@ -32,6 +38,30 @@ function App() {
       console.error("Błąd rejestracji SW:", error);
     },
   });
+
+  useEffect(() => {
+    if (!isOnline) return;
+
+    let isMounted = true;
+
+    const runSync = async () => {
+      try {
+        setSyncState("syncing");
+        await syncPendingRequests(); // <--- Wywołanie funkcji
+        if (isMounted) setSyncState("synced");
+      } catch (err) {
+        console.error("Błąd synchronizacji:", err);
+        if (isMounted) setSyncState("offline");
+      }
+    };
+
+    runSync();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isOnline]);
+
   useEffect(() => {
     // Rejestrujemy nasłuchiwanie na powrót internetu
     initSyncListener();

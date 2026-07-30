@@ -1,0 +1,57 @@
+/* src/components/SyncBadge/SyncBadge.css */
+
+.sync-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    /* Łagodne przejście pojawiania i zanikania */
+    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Klasa aktywująca stan wygaszenia */
+.sync-badge--fade {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Przykładowe kolory stanów (uzupełnij własnymi jeśli trzeba) */
+.sync-badge--idle {
+    color: #6c757d;
+    background-color: #f8f9fa;
+}
+
+.sync-badge--syncing {
+    color: #0d6efd;
+    background-color: #e7f1ff;
+}
+
+.sync-badge--synced {
+    color: #198754;
+    background-color: #e8f5e9;
+}
+
+.sync-badge--offline {
+    color: #fd7e14;
+    background-color: #fff3cd;
+}
+
+/* Animacja spina dla ikony ładowania */
+.sync-badge__spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

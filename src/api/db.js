@@ -228,3 +228,53 @@ export const getCVFromDb = (id) => {
     }
   });
 };
+
+// Pobiera nieprzesłane operacje z sync_queue wraz z ich unikalnymi kluczami ID
+export const getPendingFromDb = async () => {
+  try {
+    const db = await initDB();
+    if (!db.objectStoreNames.contains("sync_queue")) {
+      return [];
+    }
+
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("sync_queue", "readonly");
+      const store = tx.objectStore("sync_queue");
+
+      // Używamy openKeyCursor/openCursor, aby pobrać też klucz (ID) wygenerowany przez autoIncrement
+      const requests = [];
+      const cursorRequest = store.openCursor();
+
+      cursorRequest.onsuccess = (event) => {
+        const cursor = event.target.result;
+        if (cursor) {
+          requests.push({
+            id: cursor.key, // unikalny ID z IndexedDB
+            ...cursor.value,
+          });
+          cursor.continue();
+        } else {
+          resolve(requests);
+        }
+      };
+
+      cursorRequest.onerror = (e) => reject(e);
+    });
+  } catch (err) {
+    console.error("Błąd pobierania oczekujących zapytań z IndexedDB:", err);
+    return [];
+  }
+};
+
+// Usuwa pojedynczy wpis z sync_queue po pomyślnej synchronizacji z serwerem
+export const removeFromPendingDb = async (id) => {
+  const db = await initDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction("sync_queue", "readwrite");
+    const store = tx.objectStore("sync_queue");
+    const request = store.delete(id);
+
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = (e) => reject(e);
+  });
+};

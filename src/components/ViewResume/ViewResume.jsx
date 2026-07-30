@@ -1,5 +1,4 @@
 import "./ViewResume.css";
-// import "./themes/classic.css";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { getFullCV } from "../../api/cvFunction";

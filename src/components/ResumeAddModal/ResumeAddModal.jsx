@@ -6,6 +6,8 @@ import { initialState } from "./initialState.jsx";
 
 import { ALERT_ERROR } from "../../state/actionTypes.js";
 import { useStateValue } from "../../state/StateProvider.jsx";
+import useSyncStatus from "../../hooks/useSyncStatus.jsx";
+import { useAutoSave } from "../../hooks/useAutoSave.jsx";
 
 import { saveCV, getFullCV } from "../../api/cvFunction.jsx";
 import { RESUME_STEPS } from "../AddResumeSteps/resumeSteps.config.jsx";
@@ -20,13 +22,14 @@ import MultiStepper from "../MultiStepper/MultiStepper";
 import StepRenderer from "./StepRenderer.jsx";
 import StepActions from "./StepActions.jsx";
 import RenderLoader from "../RenderLoader/RenderLoader.jsx";
+import SyncBadge from "../SyncBadge/SyncBadge.jsx";
 function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
   const [, dispatch] = useStateValue();
   const isEditMode = cvId !== null;
   const [step, setStep] = useState(0);
   const [stepsErrors, setStepsErrors] = useState({});
   const [loading, setLoading] = useState(false);
-
+  const { isOnline, syncState, setSyncState } = useSyncStatus();
   const steps = RESUME_STEPS;
   const currentStep = steps[step];
 
@@ -51,7 +54,7 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
     setServerMessage,
     setErrors,
   } = formHelper;
-
+  useAutoSave(formData, isOnline, setSyncState, 1000);
   // console.log("Render ResumeAddModal >>>", formData);
   const fetchCVData = useCallback(async () => {
     if (!cvId) return;
@@ -142,6 +145,7 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
           <p className="step__required-info">
             <span className="asterisk">*</span> Pola obowiązkowe
           </p>
+          <SyncBadge syncState={syncState} variant="editor" />
           <CloseIcon onClick={closeModal} />
         </header>
 
