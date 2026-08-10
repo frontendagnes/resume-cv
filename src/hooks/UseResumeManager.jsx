@@ -18,6 +18,7 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
   // Fetch CVs
   const fetchResumes = useCallback(async () => {
     try {
+      setLoading(true);
       const response = await getCVS();
       setResumes(response);
     } catch (error) {
@@ -44,6 +45,14 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
 
   // Delete CV
   const deleteResume = useCallback(async (id) => {
+    // 1. BLOKADA OFFLINE: Przerwij akcję, jeśli brak sieci
+    if (!navigator.onLine) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Usuwanie jest niedostępne w trybie offline. Połącz się z siecią.",
+      });
+      return;
+    }
     try {
       setActionLoading(true);
       await deleteCv(id);

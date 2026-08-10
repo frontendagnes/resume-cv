@@ -45,6 +45,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webp}"],
         navigateFallback: "/index.html",
+        // navigateFallback: "index.htm/resume",
         navigateFallbackDenylist: [/^\/api/],
         runtimeCaching: [
           {

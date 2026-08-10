@@ -18,6 +18,11 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
       icon: <EditNoteIcon fontSize="small" />,
       className: "sync-badge--idle",
     },
+    unsaved: {
+      label: "Niezapisane zmiany",
+      icon: <EditNoteIcon fontSize="small" />,
+      className: "sync-badge--offline",
+    },
     syncing: {
       label: "Zapisywanie...",
       icon: <SyncIcon fontSize="small" className="sync-badge__spin" />,
@@ -29,7 +34,7 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
       className: "sync-badge--synced",
     },
     offline: {
-      label: "Zapisano lokalnie",
+      label: "Tryb offline",
       icon: <SaveOutlinedIcon fontSize="small" />,
       className: "sync-badge--offline",
     },
@@ -61,21 +66,24 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
   const config = variant === "editor" ? editorConfig : dashboardConfig;
   const current = config[syncState] || config.idle;
 
-  // Obsługa zanikania badge'a w edytorze
   useEffect(() => {
-    // W dashboardzie badge ma być widoczny zawsze
+    // W dashboardzie badge jest widoczny zawsze
     if (variant === "dashboard") {
       setIsVisible(true);
       return;
     }
 
-    // Gdy rozpoczynamy zapis lub jesteśmy offline - natychmiast pokaż badge
-    if (syncState === "syncing" || syncState === "offline") {
+    // Stany, które MUSZĄ być cały czas widoczne bez wygaszania
+    if (
+      syncState === "unsaved" ||
+      syncState === "syncing" ||
+      syncState === "offline"
+    ) {
       setIsVisible(true);
       return;
     }
 
-    // Gdy status przejdzie w 'synced' lub 'idle' - dajemy użytkownikowi 3 sekundy na zauważenie komunikatu, po czym go wygaszamy
+    // Dla stanów 'idle' oraz 'synced' - pokazujemy badge na 3 sekundy, a potem ukrywamy
     if (syncState === "synced" || syncState === "idle") {
       setIsVisible(true);
       const timer = setTimeout(() => {

@@ -10,13 +10,12 @@ import { renderLoader } from "./utility/renderLoader/renderLoader";
 import { routesConfig } from "../routes";
 import { fetchPersonalData } from "./api/fetchFunctions";
 import { useRegisterSW } from "virtual:pwa-register/react";
-import {
-  initSyncListener,
-  processSyncQueue,
-  syncPendingRequests,
-} from "./api/syncSrevice";
+
+// CUSTOM HOOKS
 import useSyncStatus from "./hooks/useSyncStatus";
-// components
+import useOfflineSync from "./hooks/useOfflineSync"; // Hook zarządzający zamianą temp_id -> real_id
+
+// COMPONENTS
 import Snackbar from "./components/Snackbar/Snackbar";
 import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
 import OfflineBanner from "./components/OfflineBanner/OfflineBanner";
@@ -25,7 +24,12 @@ function App() {
   const [{ user }, dispatch] = useStateValue();
   const [isAuthCheckFinished, setIsAuthCheckFinished] = useState(false);
   const navigate = useNavigate();
-  const { isOnline, syncState, setSyncState } = useSyncStatus();
+
+  // Włączenie automatycznej synchronizacji (podmiana temp_ id, tło)
+  useOfflineSync();
+
+  // Dostęp do statusu dla UI / Bannera
+  const { isOnline, syncState } = useSyncStatus();
 
   const {
     needRefresh: [needRefresh, setNeedRefresh],
@@ -39,38 +43,6 @@ function App() {
     },
   });
 
-  useEffect(() => {
-    if (!isOnline) return;
-
-    let isMounted = true;
-
-    const runSync = async () => {
-      try {
-        setSyncState("syncing");
-        await syncPendingRequests(); // <--- Wywołanie funkcji
-        if (isMounted) setSyncState("synced");
-      } catch (err) {
-        console.error("Błąd synchronizacji:", err);
-        if (isMounted) setSyncState("offline");
-      }
-    };
-
-    runSync();
-
-    return () => {
-      isMounted = false;
-    };
-  }, [isOnline]);
-
-  useEffect(() => {
-    // Rejestrujemy nasłuchiwanie na powrót internetu
-    initSyncListener();
-
-    // Opcjonalnie: przy starcie sprawdzamy czy coś nie zostało w kolejce
-    if (navigator.onLine) {
-      processSyncQueue();
-    }
-  }, []);
   // 1. Logika autologowania z obsługą trybu offline
   const handleAutoLogin = useCallback(async () => {
     const token = localStorage.getItem("token");
@@ -94,7 +66,6 @@ function App() {
         avatarUrl: data.avatarUrl,
       };
 
-      // NEW OFFLINE LOGIC: Zapamiętujemy profil w pamięci przeglądarki
       localStorage.setItem("cached_user", JSON.stringify(userData));
 
       dispatch({
@@ -104,8 +75,6 @@ function App() {
 
       try {
         const prefsData = await fetchPreferences();
-
-        // NEW OFFLINE LOGIC: Zapamiętujemy preferencje
         localStorage.setItem("cached_preferences", JSON.stringify(prefsData));
 
         dispatch({
@@ -124,7 +93,6 @@ function App() {
       const cachedUser = localStorage.getItem("cached_user");
       const cachedPrefs = localStorage.getItem("cached_preferences");
 
-      // Jeśli serwer odrzucił token (401/403) – czyścimy i wylogowujemy
       if (error.status === 401 || error.status === 403) {
         localStorage.removeItem("token");
         localStorage.removeItem("cached_user");
@@ -136,7 +104,6 @@ function App() {
         });
         navigate("/");
       } else if (cachedUser) {
-        // ✅ OFFLINE FALLBACK: Ładujemy usera zawsze, gdy serwer nie odpowiedział
         console.log("Ładuję dane użytkownika z cache offline...");
         dispatch({
           type: SET_USER,
@@ -159,11 +126,11 @@ function App() {
     handleAutoLogin();
   }, [handleAutoLogin]);
 
+  // 2. Pobieramy dane personalne (funkcja w fetchFunctions powinna sama decydować o IndexedDB vs API)
   useEffect(() => {
-    // Pobieramy dane personalne tylko gdy mamy sieć i zalogowanego usera
     if (isAuthCheckFinished && user && user.userId) {
       const token = localStorage.getItem("token");
-      if (token && navigator.onLine) {
+      if (token) {
         fetchPersonalData(dispatch);
       }
     }
@@ -173,7 +140,6 @@ function App() {
 
   return (
     <div className="app">
-      {/* Pasek aktualizacji PWA */}
       {needRefresh && (
         <div
           className="pwa-update-toast"

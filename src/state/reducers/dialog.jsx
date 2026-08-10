@@ -12,8 +12,8 @@ export const dialogReducer = (state = initialDialogState, action) => {
       return {
         open: true,
         title: action.title || "",
-        content: action.content || "",
-        actions: action.actions || null,
+        content: action.item || "",
+        actions: action.action || null,
       };
     case DELETE_DIALOG:
       return {

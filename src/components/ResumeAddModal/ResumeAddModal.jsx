@@ -4,10 +4,15 @@ import "../../styles/modalStyles.css";
 import "./ResumeAddModal.css";
 import { initialState } from "./initialState.jsx";
 
-import { ALERT_ERROR } from "../../state/actionTypes.js";
+import {
+  ALERT_ERROR,
+  OPEN_DIALOG,
+  CLOSE_DIALOG,
+  DELETE_DIALOG,
+} from "../../state/actionTypes.js";
 import { useStateValue } from "../../state/StateProvider.jsx";
 import useSyncStatus from "../../hooks/useSyncStatus.jsx";
-import { useAutoSave } from "../../hooks/useAutoSave.jsx";
+// import { useAutoSave } from "../../hooks/useAutoSave.jsx";
 
 import { saveCV, getFullCV } from "../../api/cvFunction.jsx";
 import { RESUME_STEPS } from "../AddResumeSteps/resumeSteps.config.jsx";
@@ -23,6 +28,7 @@ import StepRenderer from "./StepRenderer.jsx";
 import StepActions from "./StepActions.jsx";
 import RenderLoader from "../RenderLoader/RenderLoader.jsx";
 import SyncBadge from "../SyncBadge/SyncBadge.jsx";
+
 function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
   const [, dispatch] = useStateValue();
   const isEditMode = cvId !== null;
@@ -54,7 +60,45 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
     setServerMessage,
     setErrors,
   } = formHelper;
-  useAutoSave(formData, isOnline, setSyncState, 1000);
+
+  // useEffect(() => {
+  //   // if (!isOnline) return;
+
+  //   // Sprawdzamy czy użytkownik wpisał cokolwiek (np. imię, nazwisko, tytuł)
+  //   const isFormTouched = Boolean(
+  //     formData.title ||
+  //     formData.firstName ||
+  //     formData.lastName ||
+  //     formData.email,
+  //   );
+
+  //   if (isFormTouched && syncState === "idle") {
+  //     setSyncState("unsaved"); // Ustawiamy status oznaczający niezapisane zmiany
+  //   }
+  // }, [formData, isOnline, syncState, setSyncState]);
+  useEffect(() => {
+    // Jeśli już mamy stan "unsaved", nic więcej nie robimy (nie wywołujemy powtórnie setState)
+    if (syncState === "unsaved") return;
+
+    const isFormTouched = Boolean(
+      formData.title ||
+      formData.firstName ||
+      formData.lastName ||
+      formData.email,
+    );
+
+    if (isFormTouched && syncState === "idle") {
+      setSyncState("unsaved");
+    }
+  }, [
+    formData.title,
+    formData.firstName,
+    formData.lastName,
+    formData.email,
+    syncState,
+    setSyncState,
+  ]);
+  // useAutoSave(formData, isOnline, setSyncState, 1000);
   // console.log("Render ResumeAddModal >>>", formData);
   const fetchCVData = useCallback(async () => {
     if (!cvId) return;
@@ -108,12 +152,15 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
     try {
       console.log("Submited... CvsModal");
       // console.log("formData:", formData);
+      setSyncState("syncing");
       const payload = isEditMode ? { ...formData, id: cvId } : formData;
 
       await saveCV(payload);
+      setSyncState(isOnline ? "synced" : "offline");
       closeModal();
     } catch (error) {
       console.error("SubmitResume >>>", error);
+      setSyncState("idle");
       setServerMessage(error.message);
     }
   };
@@ -127,6 +174,22 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
     acc[index] = stepConfig.canProceed(formData);
     return acc;
   }, {});
+
+  const closeModalWithConfirmation = () => {
+    if (syncState === "unsaved" || syncState === "syncing") {
+      dispatch({
+        type: OPEN_DIALOG,
+        title: "Niezapisanie zmiany",
+        item: "Czy na pewno chcesz zamknąć okno? Stracisz wszystkie niezapisane dane.",
+        action: () => {
+          closeModal();
+          dispatch({ type: CLOSE_DIALOG });
+        },
+      });
+    } else {
+      closeModal();
+    }
+  };
 
   if (loading) return <RenderLoader />;
 
@@ -146,7 +209,7 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
             <span className="asterisk">*</span> Pola obowiązkowe
           </p>
           <SyncBadge syncState={syncState} variant="editor" />
-          <CloseIcon onClick={closeModal} />
+          <CloseIcon onClick={closeModalWithConfirmation} />
         </header>
 
         <MultiStepper

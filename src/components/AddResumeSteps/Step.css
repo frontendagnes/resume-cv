@@ -84,6 +84,9 @@
 }
 
 /* Step 3 - Skills & Extras */
+.step3__section{
+    padding-bottom: 15px;
+}
 .step3__input {
     display: flex;
     justify-content: center;

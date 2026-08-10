@@ -1,3 +1,4 @@
+
 // src/hooks/useSyncStatus.js
 import { useEffect, useState } from "react";
 import useOnlineStatus from "./useOnlineStatus";
@@ -5,7 +6,6 @@ import { syncPendingRequests } from "../api/syncSrevice.js";
 // synced (zielona ikona/pigułka) – wszystkie dane są na serwerze.
 // syncing (spinner) – trwa wysyłanie lokalnych zmian z IndexedDB do API.
 // offline (pomarańczowa/szara ikona) – brak sieci, nowe zmiany są zapisywane tylko lokalnie.
-
 
 function useSyncStatus() {
   const isOnline = useOnlineStatus();

@@ -5,9 +5,16 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import Avatar from "@mui/material/Avatar";
 //componenrs
 import Tooltip from "../Tooltip/Tooltip";
 const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
+  const imageSource =
+    cv.imagePath ||
+    cv.previewUrl ||
+    cv.image_path ||
+    cv.selectedImage?.previewUrl ||
+    cv.selectedImage?.image_path;
   return (
     <div className="resumeCard">
       <div className="resumeCard__info">
@@ -28,11 +35,26 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
               Dodano: {new Date(cv.createdAt).toLocaleDateString()}
             </p>
           </div>
-          <img
-            src={cv.imagePath}
-            alt="Zdjęcie z CV"
-            className="resumeCard__photo"
-          />
+          {imageSource ? (
+            <img
+              src={imageSource}
+              alt="Zdjęcie z CV"
+              className="resumeCard__photo"
+            />
+          ) : (
+            <Avatar
+              sx={{
+                width: 65,
+                height: 65,
+                position: "relative",
+                overflow: "hidden",
+                // Siłowe wyśrodkowanie kontenera
+                display: "inline-flex !important",
+                alignItems: "center !important",
+                justifyContent: "center !important",
+              }}
+            />
+          )}
         </div>
       </div>
 
