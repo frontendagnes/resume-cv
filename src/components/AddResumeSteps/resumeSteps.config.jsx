@@ -64,7 +64,7 @@ export const RESUME_STEPS = [
   {
     id: 3,
     key: "skills",
-    label: "Umiejętności",
+    label: "Umiejętności - Języki - Linki",
     component: StepSkills,
     getProps: (formHelper) => ({
       formData: formHelper.formData,

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import useForm from "../../hooks/useForm";
 import "../../styles/modalStyles.css";
 import "./ResumeAddModal.css";
@@ -13,7 +13,7 @@ import {
 import { useStateValue } from "../../state/StateProvider.jsx";
 import useSyncStatus from "../../hooks/useSyncStatus.jsx";
 // import { useAutoSave } from "../../hooks/useAutoSave.jsx";
-
+import { useClickAway } from "react-use";
 import { saveCV, getFullCV } from "../../api/cvFunction.jsx";
 import { RESUME_STEPS } from "../AddResumeSteps/resumeSteps.config.jsx";
 import { validateWizardSteps } from "./resumeAddModal.utils.jsx";
@@ -60,7 +60,10 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
     setServerMessage,
     setErrors,
   } = formHelper;
-
+  const modalRef = useRef(null);
+  useClickAway(modalRef, () => {
+    closeModalWithConfirmation();
+  });
   // useEffect(() => {
   //   // if (!isOnline) return;
 
@@ -198,18 +201,20 @@ function ResumeAddModal({ closeModal, cvId = null, isClosing }) {
       className={`modal__backdrop ${isClosing ? "modal__backdrop--closing" : ""}`}
     >
       <div
+        ref={modalRef}
         className={`modal resumeAddModal ${isClosing ? "modal--closing" : ""}`}
       >
         <header className="modal__header">
-          {/* <h3>Dodawanie nowego dokumentu</h3> */}
-          <h3>
-            {isEditMode ? "Edycja dokumentu" : "Dodawanie nowego dokumentu"}
-          </h3>
+          <div className="modal__header-title">
+            <h3>
+              {isEditMode ? "Edycja dokumentu" : "Dodawanie nowego dokumentu"}
+            </h3>
+            <SyncBadge syncState={syncState} variant="editor" />
+          </div>
+          <CloseIcon onClick={closeModalWithConfirmation} />
           <p className="step__required-info">
             <span className="asterisk">*</span> Pola obowiązkowe
           </p>
-          <SyncBadge syncState={syncState} variant="editor" />
-          <CloseIcon onClick={closeModalWithConfirmation} />
         </header>
 
         <MultiStepper

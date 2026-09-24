@@ -1,3 +1,9 @@
+.heroWrapper__syncBadge {
+    position: absolute;
+    right: 70px;
+    bottom: 10px;
+}
+
 .heroWrapper {
     width: 100%;
     max-width: 1600px;
