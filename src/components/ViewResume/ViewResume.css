@@ -57,14 +57,14 @@
     box-sizing: border-box;
 }
 
+/* USTAWIENIA STRONY */
+@page{
+    size: A4;
+    margin: 0;
+}
+
 /* 🔥 PRINT */
 @media print {
-
-    /* USTAWIENIA STRONY */
-    @page {
-        size: A4;
-        margin: 0;
-    }
 
     /* RESET + PODSTAWY */
     html,

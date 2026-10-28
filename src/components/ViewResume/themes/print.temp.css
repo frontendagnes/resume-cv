@@ -1,11 +1,11 @@
 /* 🔥 PRINT */
-@media print {
+/* USTAWIENIA STRONY */
+@page {
+    size: A4;
+    margin: 0;
+}
 
-    /* USTAWIENIA STRONY */
-    @page {
-        size: A4;
-        margin: 0;
-    }
+@media print {
 
     /* RESET + PODSTAWY */
     html,

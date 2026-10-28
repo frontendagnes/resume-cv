@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useCallback, useState } from "react";
 import "./App.css";
 import "./styles/variables.css";
+import "animate.css";
 import { fetchUserData } from "./api/authFunctions";
 import { fetchPreferences } from "./api/preferencesFunctions";
 import { SET_USER, ALERT_ERROR, SET_PREFERENCES } from "./state/actionTypes";

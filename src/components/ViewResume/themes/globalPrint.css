@@ -1,9 +1,10 @@
 /* dodane na pozniej przy pracy ze stylami rodzielić ogólen style od tych bezpośrednio dla danego motywu @media print { */
+@page{
+    size: A4;
+    margin: 12mm 14mm;
+}
+
 @media print {
-    @page {
-        size: A4;
-        margin: 12mm 14mm;
-    }
 
     body,
     html {

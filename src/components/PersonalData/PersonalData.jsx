@@ -4,13 +4,12 @@ import { useStateValue } from "../../state/StateProvider";
 import useForm from "../../hooks/useForm";
 import { validatePersonalData } from "./validationPerson";
 import { savePersonalData } from "../../api/personalFunctions";
-import { saveCVToDb } from "../../api/db.js";
-
-//components
+// import { saveCVToDb } from "../../api/db/cv.js";
 import { fetchPersonalData } from "../../api/fetchFunctions";
 import PersonalDataList from "../PersonalDataList/PersonalDataList";
 import PersonalDataModal from "./PersonalDataModal";
 import PersonalDataHero from "./PersonalDataHero";
+import OfflineAlert from "../OfflineAlert/OfflineAlert";
 const initialState = {
   firstName: "",
   lastName: "",
@@ -36,7 +35,6 @@ function PersonalData() {
     setTestValue,
     antySpamError,
   } = useForm(initialState, validatePersonalData);
-
   const closeModal = () => {
     setIsClosing(true);
     setTimeout(() => {
@@ -64,55 +62,6 @@ function PersonalData() {
       setServerMessage(error.message || "Błąd zapisu danych personalnych");
     }
   };
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setServerMessage("");
-
-  //   if (!validateForm()) {
-  //     return;
-  //   }
-
-  //   // Przygotowanie pełnego obiektu dla IndexedDB
-  //   const localCvPayload = {
-  //     ...formData,
-  //     id: formData.id || `temp_${Date.now()}`,
-  //     createdAt: formData.createdAt || new Date().toISOString(),
-  //     updatedAt: new Date().toISOString(),
-  //   };
-
-  //   try {
-  //     // 1. Zawsze zapisujemy w lokalnej bazie IndexedDB (dzięki temu UI widzi CV offline)
-  //     await saveCVToDb(localCvPayload);
-
-  //     // 2. Jeśli jesteśmy online, wysyłamy na serwer
-  //     if (navigator.onLine) {
-  //       await savePersonalData(formData);
-  //       await fetchPersonalData(dispatch);
-  //     } else {
-  //       // Opcjonalnie: zarejestruj w kolejce do sync gdy wróci sieć
-  //     }
-
-  //     setFormData(initialState);
-  //     closeModal();
-  //   } catch (error) {
-  //     setServerMessage(error.message);
-  //   }
-  // };
-  // const handleSubmit = async (e) => {
-  //   e.preventDefault();
-  //   setServerMessage("");
-  //   if (!validateForm()) {
-  //     return;
-  //   }
-  //   try {
-  //     await savePersonalData(formData);
-  //     await fetchPersonalData(dispatch);
-  //     setFormData(initialState);
-  //   } catch (error) {
-  //     setServerMessage(error.message);
-  //   }
-  //   closeModal();
-  // };
 
   return (
     <div className="personalData">
@@ -133,6 +82,7 @@ function PersonalData() {
       )}
       <div className="personalData__list">
         <h3>Lista dostępnych danych</h3>
+        <OfflineAlert content="W trybie offline możesz jedynie dodawać i edytować dane personalne. Nie możesz usuwać ani ustawiać danych domyślnych." />
         <PersonalDataList />
       </div>
     </div>

@@ -15,6 +15,17 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
     cv.image_path ||
     cv.selectedImage?.previewUrl ||
     cv.selectedImage?.image_path;
+
+    const formatDate = (dateString) => {
+      const date = new Date(dateString);
+      return date.toLocaleDateString("pl-PL", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
   return (
     <div className="resumeCard">
       <div className="resumeCard__info">
@@ -32,7 +43,8 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
               {cv.targetPosition || "Nie określono"}
             </p>
             <p className="resumeCard__date">
-              Dodano: {new Date(cv.createdAt).toLocaleDateString()}
+              {/* Dodano: {new Date(cv.createdAt).toLocaleDateString()} */}
+              Dodano: {formatDate(cv.createdAt)}
             </p>
           </div>
           {imageSource ? (

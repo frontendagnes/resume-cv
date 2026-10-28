@@ -3,6 +3,8 @@ import react from "@vitejs/plugin-react";
 import path from "path";
 import { defineConfig } from "vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+import { visualizer } from "rollup-plugin-visualizer";
 // import viteTsconfigPaths from "vite-tsconfig-paths";
 
 export default defineConfig({
@@ -10,6 +12,12 @@ export default defineConfig({
   base: "/",
   plugins: [
     react(),
+    // visualizer({
+    //   filename: "stats.html",
+    //   open: true, // automatycznie otworzy raport w przeglądarce po buildzie
+    //   gzipSize: true,
+    //   brotliSize: true,
+    // }),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",
@@ -69,6 +77,12 @@ export default defineConfig({
       },
     }),
   ],
+  css: {
+    lightningcss: {
+      // Ignoruje błędy niedozwolonych/nieznanych reguł @page
+      errorRecovery: true,
+    },
+  },
   // test: {
   //   environment: "jsdom",
   //   globals: true,
@@ -81,24 +95,50 @@ export default defineConfig({
     port: 3500,
     host: true,
     proxy: {
-      "/api": { target: "http://localhost:5000", changeOrigin: true },
-      "/uploads": { target: "http://localhost:5000", changeOrigin: true }, // 👈 Dodaj folder ze zdjęciami
+      "/api": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+      "/uploads": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
     },
   },
+
   preview: {
     port: 4173, // domyślny port preview w Vite
     proxy: {
       "/api": { target: "http://localhost:5000", changeOrigin: true },
-      "/uploads": { target: "http://localhost:5000", changeOrigin: true }, // 👈 Dodaj folder ze zdjęciami
+      "/uploads": { target: "http://localhost:5000", changeOrigin: true }, // 👈 folder ze zdjęciami
     },
   },
   build: {
     outDir: "build",
     assetsDir: "assets",
+    cssMinify: "esbuild", // Wyłącza Lightning CSS na rzecz esbuild (naprawia błąd @page w minifikacji CSS)
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            // Przypisz ściśle tylko react, react-dom i scheduler do react-vendor
+            if (
+              id.includes("/node_modules/react/") ||
+              id.includes("/node_modules/react-dom/") ||
+              id.includes("/node_modules/scheduler/")
+            ) {
+              return "react-vendor";
+            }
+            // Cała reszta trafia do ogólnego vendor
+            return "vendor";
+          }
+        },
+      },
+    },
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"), // Użycie import.meta.dirname zamiast __dirname
     },
   },
 });

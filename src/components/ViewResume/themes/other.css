@@ -127,6 +127,7 @@ CONTENT
     padding-left: 5px;
     /* padding-bottom: 6px; */
 }
+
 .section-title::after {
     content: "";
     display: block;
@@ -135,6 +136,7 @@ CONTENT
     background: var(--text-muted);
     margin-top: 4px;
 }
+
 /* =========================
 TIMELINE
 ========================= */
@@ -243,13 +245,12 @@ PRINT
 /* =========================
 PRINT OPTIMIZATION
 ========================= */
+@page{
+    size: A4;
+    margin: 8mm;
+}
 
 @media print {
-
-    @page {
-        size: A4;
-        margin: 8mm;
-    }
 
     body {
         background: white;

@@ -11,11 +11,11 @@ import usePagination from "../../hooks/usePagination";
 import { useStateValue } from "../../state/StateProvider";
 import { deletePersonalData } from "../../api/personalFunctions";
 import { fetchPersonalData } from "../../api/fetchFunctions";
-
 import {
   updateDefaultPersonal,
   fetchPreferences,
 } from "../../api/preferencesFunctions";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 //components
 import PersonalDataEditModal from "../PersonalDataEditModal/PersonalDataEditModal";
 import PersonalDataItem from "./PersonalDataItem";
@@ -23,6 +23,7 @@ import PaginationUX from "../PaginationUX/PaginationUX";
 function PersonalDataList() {
   const [editItem, setEditItem] = useState(null);
   const [{ personalData, preferences }, dispatch] = useStateValue();
+  const isOnline = useOnlineStatus();
 
   const ITEM_PER_PAGE =
     parseInt(import.meta.env.VITE_APP_ITEM_PER_PAGE, 10) || 4;
@@ -31,6 +32,13 @@ function PersonalDataList() {
     usePagination(personalData, ITEM_PER_PAGE);
 
   const handleConfirmDelete = (personaId) => {
+    if (!isOnline) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "W trybie offline nie można usuwać danych osobowych. Proszę połączyć się z internetem i spróbować ponownie.",
+      });
+      return;
+    }
     dispatch({
       type: DELETE_DIALOG,
       title: "Danych Personalnych",
@@ -57,6 +65,13 @@ function PersonalDataList() {
   };
 
   const handleSetDefault = async (personalId) => {
+    if (!isOnline) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "W trybie offline nie można ustawiać danych domyślnych. Proszę połączyć się z internetem i spróbować ponownie.",
+      });
+      return;
+    }
     try {
       await updateDefaultPersonal(personalId);
       const freshPrefs = await fetchPreferences();

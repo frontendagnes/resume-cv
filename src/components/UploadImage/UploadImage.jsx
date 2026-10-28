@@ -1,9 +1,19 @@
 import "./UploadImage.css";
+
+import useOnlineStatus from "../../hooks/useOnlineStatus";
+//mui
 import DeleteIcon from "@mui/icons-material/Delete";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import IconButton from "@mui/material/IconButton";
 
-function UploadImage({ handleSubmit, handleImageChange, preview, onRemove, loading }) {
+function UploadImage({
+  handleSubmit,
+  handleImageChange,
+  preview,
+  onRemove,
+  loading,
+}) {
+  const isOnline = useOnlineStatus();
   const handleRemove = () => {
     onRemove(null);
     document.getElementById("file-upload").value = "";
@@ -12,18 +22,32 @@ function UploadImage({ handleSubmit, handleImageChange, preview, onRemove, loadi
     <div className="uploadImage">
       <form onSubmit={handleSubmit} className="uploadImage__form">
         {/* 1. SEKCJA WYBORU */}
-        <div className="uploadImage__inputSection">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            id="file-upload"
-            className="input-hidden"
-            aria-label="Wybierz zdjęcie"
-          />
-          <label htmlFor="file-upload" className="custom-file-upload">
-            <CloudUploadIcon /> Wybierz zdjęcie
-          </label>
+        {/* --- WRAPPER Z ANIMACJĄ --- */}
+        <div className="uploadImage__sectionSwitcher">
+          {/* SEKCJA ONLINE (Wybór pliku) */}
+          <div
+            className={`uploadImage__inputSection ${isOnline ? "is-visible" : ""}`}
+          >
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              id="file-upload"
+              className="input-hidden"
+              aria-label="Wybierz zdjęcie"
+              disabled={!isOnline} // ważne: dezaktywuj input offline
+            />
+            <label htmlFor="file-upload" className="custom-file-upload">
+              <CloudUploadIcon /> Wybierz zdjęcie
+            </label>
+          </div>
+
+          {/* SEKCJA OFFLINE (Komunikat) */}
+          <div
+            className={`uploadImage__offline ${!isOnline ? "is-visible" : ""}`}
+          >
+            Offline: dodanie nowego zdjęcia nie jest możliwe
+          </div>
         </div>
 
         {/* 2. SEKCJA PODGLĄDU (pojawia się pod przyciskiem wyboru) */}

@@ -24,12 +24,15 @@ function SelectField({ options, label, name, value, onChange, error }) {
         onChange={onChange}
         label={label}
         sx={selectStyle}
+        MenuProps={{
+          disablePortal: true,
+        }}
       >
         <MenuItem value="">
           <em>{label}</em>
         </MenuItem>
         {options.map((opt) => (
-          <MenuItem key={opt.value} value={opt.value} sx={{zIndex: "999"}}>
+          <MenuItem key={opt.value} value={opt.value} sx={{ zIndex: "999" }}>
             {opt.value || opt.label}
           </MenuItem>
         ))}

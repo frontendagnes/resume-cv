@@ -1,75 +1,95 @@
+//personalFunctions.jsx
 import api from "../api/api";
 
-import { cachePersonalData, getCachedPersonalData, addToSyncQueue } from "./db";
+import {
+  cachePersonalData,
+  cacheServerPersonalData,
+  getCachedPersonalData,
+  addToSyncQueue,
+  removePersonalOperationsFromQueue,
+} from "./db";
 
 // ============================================================
-// NORMALIZACJA
+// POMOCNICZA FUNKCJA - LOKALNE ID
 // ============================================================
 
-const normalizePersonalData = (data) => {
-  if (!data || typeof data !== "object") {
-    return {};
-  }
-
-  return {
-    ...data,
-
-    firstName: data.firstName ?? data.first_name ?? "",
-
-    lastName: data.lastName ?? data.last_name ?? "",
-
-    email: data.email ?? "",
-    phone: data.phone ?? "",
-    city: data.city ?? "",
-  };
+const createLocalPersonalId = () => {
+  return `personal_temp_${Date.now()}_${Math.random()
+    .toString(36)
+    .slice(2, 8)}`;
 };
 
 // ============================================================
-// SAVE PERSONAL DATA
+// 1. ZAPIS NOWYCH DANYCH PERSONALNYCH
 // ============================================================
 
 export const savePersonalData = async (formData) => {
-  const dataToSend = normalizePersonalData(formData);
+  if (!formData || typeof formData !== "object") {
+    throw new Error("Brak danych personalnych.");
+  }
+
+  const dataToSend = {
+    firstName: formData.firstName || "",
+    lastName: formData.lastName || "",
+    email: formData.email || "",
+    phone: formData.phone || "",
+    city: formData.city || "",
+  };
+
+  // ----------------------------------------------------------
+  // Jeżeli rekord ma już ID, zachowujemy je.
+  //
+  // Jeżeli nie ma ID, tworzymy lokalne ID TEMP.
+  // ----------------------------------------------------------
+
+  const localId = formData.id || formData._id || createLocalPersonalId();
+
+  const operationKey = `personal:create:${localId}`;
+
+  const localData = {
+    ...dataToSend,
+    id: localId,
+    isOffline: !navigator.onLine,
+    syncStatus: "pending",
+    createdAt: formData.createdAt || new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
 
   // ==========================================================
   // OFFLINE
   // ==========================================================
 
   if (!navigator.onLine) {
-    console.warn("📴 Offline: zapisuję dane personalne lokalnie");
+    console.warn("📴 Tryb offline. Zapisuję dane personalne lokalnie...");
 
-    const localData = {
-      ...dataToSend,
-
-      // Jeśli mamy ID, zachowujemy je.
-      // Jeśli nie, używamy stałego lokalnego ID.
-      id: dataToSend.id || dataToSend._id || "current",
-
-      isOffline: true,
-      updatedAt: new Date().toISOString(),
-    };
+    // --------------------------------------------------------
+    // 1. IndexedDB
+    // --------------------------------------------------------
 
     await cachePersonalData(localData);
+
+    // --------------------------------------------------------
+    // 2. Kolejka synchronizacji
+    //
+    // NOWY rekord musi mieć POST.
+    // --------------------------------------------------------
 
     await addToSyncQueue({
       type: "POST",
       endpoint: "/personal/save-personal",
-
       payload: {
         ...dataToSend,
       },
-
       entity: "personal",
-
-      localId: localData.id || "current",
-
-      operationKey: "personal:save",
-
-      timestamp: Date.now(),
+      localId,
+      operationKey,
+      retryCount: 0,
+      nextAttemptAt: 0,
     });
 
     return {
       message: "Zapisano lokalnie (tryb offline)",
+      id: localId,
       data: localData,
     };
   }
@@ -83,99 +103,138 @@ export const savePersonalData = async (formData) => {
 
     const savedData = response?.data || response;
 
+    // --------------------------------------------------------
+    // Backend nadaje prawdziwe ID.
+    // --------------------------------------------------------
+
     if (savedData) {
+      const realId = savedData.id || savedData._id || localId;
+
       await cachePersonalData({
-        ...dataToSend,
         ...savedData,
+        id: realId,
         isOffline: false,
+        syncStatus: "synced",
       });
+
+      // ------------------------------------------------------
+      // Jeżeli w kolejce została stara operacja dla tego ID,
+      // nie powinna już zostać ponownie wysłana.
+      // ------------------------------------------------------
+
+      await removePersonalOperationsFromQueue(localId);
+
+      if (realId && String(realId) !== String(localId)) {
+        await removePersonalOperationsFromQueue(realId);
+      }
     }
 
     return response;
   } catch (error) {
-    console.warn("🌐 Błąd sieci. Zapisuję dane personalne lokalnie.", error);
+    // ========================================================
+    // ONLINE → BŁĄD → FALLBACK OFFLINE
+    // ========================================================
 
-    // Błędy walidacji/autoryzacji nie powinny być
-    // traktowane jako offline.
-    if (
-      error?.status &&
-      error.status >= 400 &&
-      error.status < 500 &&
-      error.status !== 408 &&
-      error.status !== 429
-    ) {
-      throw error;
-    }
-
-    const localData = {
-      ...dataToSend,
-
-      id: dataToSend.id || dataToSend._id || "current",
-
-      isOffline: true,
-      updatedAt: new Date().toISOString(),
-    };
+    console.warn(
+      "🌐 Błąd połączenia. Zapisuję dane personalne lokalnie...",
+      error,
+    );
 
     await cachePersonalData(localData);
 
     await addToSyncQueue({
       type: "POST",
       endpoint: "/personal/save-personal",
-
       payload: {
         ...dataToSend,
       },
-
       entity: "personal",
-
-      localId: localData.id || "current",
-
-      operationKey: "personal:save",
-
-      timestamp: Date.now(),
+      localId,
+      operationKey,
+      retryCount: 0,
+      nextAttemptAt: 0,
     });
 
     return {
-      message: "Zapisano lokalnie (brak połączenia)",
+      message: "Zapisano lokalnie (tryb offline)",
+      id: localId,
       data: localData,
     };
   }
 };
 
 // ============================================================
-// GET PERSONAL DATA
+// 2. POBRANIE DANYCH PERSONALNYCH
+// ============================================================
+//
+// forceServer = true
+//
+// oznacza:
+//
+// "Nie korzystaj z fallbacku IndexedDB.
+//  Muszę wiedzieć, czy GET z serwera faktycznie się udał."
+//
+// Jest to potrzebne przy pierwszej inicjalizacji użytkownika.
 // ============================================================
 
-export const getPersonalData = async () => {
+export const getPersonalData = async (forceServer = false) => {
   try {
     const response = await api.get("/personal/personal-data");
 
     const resultData = response?.data || response;
 
-    if (resultData) {
-      await cachePersonalData(resultData);
-    }
+    // --------------------------------------------------------
+    // SERWER JEST ŹRÓDŁEM PRAWDY PRZY ODCZYCIE.
+    // --------------------------------------------------------
+
+    await cacheServerPersonalData(resultData);
 
     return resultData;
   } catch (error) {
-    console.warn("🔴 Brak sieci. Odczytuję dane personalne z IndexedDB.");
+    console.warn(
+      "📴 Błąd sieci podczas pobierania danych personalnych:",
+      error,
+    );
+
+    if (forceServer) {
+      throw error;
+    }
 
     const cachedData = await getCachedPersonalData();
 
     if (Array.isArray(cachedData) && cachedData.length > 0) {
-      return cachedData.length === 1 ? cachedData[0] : cachedData;
+      return cachedData;
     }
 
     throw error;
   }
 };
-
 // ============================================================
-// UPDATE PERSONAL DATA
+// 3. EDYCJA KONKRETNYCH DANYCH PERSONALNYCH
 // ============================================================
 
 export const updatePersonalData = async (personalId, formData) => {
-  const normalizedData = normalizePersonalData(formData);
+  if (!personalId) {
+    throw new Error("Brak ID danych personalnych.");
+  }
+
+  const operationKey = `personal:update:${personalId}`;
+
+  const dataToSend = {
+    firstName: formData.firstName ?? formData.first_name ?? "",
+    lastName: formData.lastName ?? formData.last_name ?? "",
+    email: formData.email ?? "",
+    phone: formData.phone ?? "",
+    city: formData.city ?? "",
+  };
+
+  const localData = {
+    ...dataToSend,
+    id: personalId,
+    isOffline: !navigator.onLine,
+    syncStatus: "pending",
+    updatedAt: new Date().toISOString(),
+  };
 
   // ==========================================================
   // ONLINE
@@ -185,32 +244,47 @@ export const updatePersonalData = async (personalId, formData) => {
     try {
       const response = await api.put(
         `/personal/personal-data/${personalId}`,
-        normalizedData,
+        dataToSend,
       );
 
-      const savedData = response?.data || response;
+      const savedData = response?.data || {
+        ...dataToSend,
+        id: personalId,
+      };
 
       await cachePersonalData({
-        ...normalizedData,
         ...savedData,
-        id: savedData?.id || savedData?._id || personalId,
+        id: savedData.id || savedData._id || personalId,
         isOffline: false,
+        syncStatus: "synced",
       });
+
+      await removePersonalOperationsFromQueue(personalId);
 
       return response;
     } catch (error) {
-      // Błąd HTTP 4xx nie jest automatycznie offline.
-      if (
-        error?.status &&
-        error.status >= 400 &&
-        error.status < 500 &&
-        error.status !== 408 &&
-        error.status !== 429
-      ) {
-        throw error;
-      }
+      console.warn(
+        "🌐 Nie udało się zaktualizować danych online. Zapisuję lokalnie...",
+        error,
+      );
 
-      console.warn("🌐 Brak sieci. Kolejkuję edycję danych personalnych.");
+      await cachePersonalData(localData);
+
+      await addToSyncQueue({
+        type: "PUT",
+        endpoint: `/personal/personal-data/${personalId}`,
+        payload: dataToSend,
+        entity: "personal",
+        localId: personalId,
+        operationKey,
+        retryCount: 0,
+        nextAttemptAt: 0,
+      });
+
+      return {
+        message: "Edycja zapisana lokalnie",
+        ...localData,
+      };
     }
   }
 
@@ -218,188 +292,417 @@ export const updatePersonalData = async (personalId, formData) => {
   // OFFLINE
   // ==========================================================
 
-  const localData = {
-    ...normalizedData,
-
-    id: personalId || normalizedData.id || normalizedData._id || "current",
-
-    isOffline: true,
-
-    updatedAt: new Date().toISOString(),
-  };
+  console.warn("📴 Offline. Kolejkuję edycję danych personalnych...");
 
   await cachePersonalData(localData);
 
   await addToSyncQueue({
     type: "PUT",
-    endpoint: `/personal/personal-data/${localData.id}`,
-
-    payload: normalizedData,
-
+    endpoint: `/personal/personal-data/${personalId}`,
+    payload: dataToSend,
     entity: "personal",
-
-    localId: localData.id,
-
-    operationKey: `personal:${localData.id}`,
-
-    timestamp: Date.now(),
+    localId: personalId,
+    operationKey,
+    retryCount: 0,
+    nextAttemptAt: 0,
   });
 
   return {
     message: "Edycja zapisana lokalnie",
-    data: localData,
+    ...localData,
   };
 };
 
 // ============================================================
-// DELETE
+// 4. USUNIĘCIE DANYCH PERSONALNYCH
 // ============================================================
 
-export const deletePersonalData = (personalId) =>
-  api.delete(`/personal/delete-personal/${personalId}`);
+export const deletePersonalData = async (personalId) => {
+  if (!personalId) {
+    throw new Error("Brak ID danych personalnych.");
+  }
 
-// // src/api/personalFunctions.jsx
+  const response = await api.delete(`/personal/delete-personal/${personalId}`);
+
+  return response;
+};
+
+
+
+
 // import api from "../api/api";
-// import { cachePersonalData, getCachedPersonalData, addToSyncQueue } from "./db";
 
-// // 1. ZAPIS NOWYCH DANYCH OSOBOWYCH (Offline-first z kolejką)
+// import {
+//   cachePersonalData,
+//   cacheServerPersonalData,
+//   getCachedPersonalData,
+//   addToSyncQueue,
+//   removePersonalOperationsFromQueue,
+// } from "./db";
+
+// // ============================================================
+// // POMOCNICZA FUNKCJA - LOKALNE ID
+// // ============================================================
+
+// const createLocalPersonalId = () => {
+//   return `personal_temp_${Date.now()}_${Math.random()
+//     .toString(36)
+//     .slice(2, 8)}`;
+// };
+
+// // ============================================================
+// // 1. ZAPIS NOWYCH DANYCH PERSONALNYCH
+// // ============================================================
+
 // export const savePersonalData = async (formData) => {
-//   const dataToSend = {
-//     firstName: formData.firstName,
-//     lastName: formData.lastName,
-//     email: formData.email,
-//     phone: formData.phone,
-//     city: formData.city,
-//   };
-
-//   // 1. FAST-PATH OFFLINE: Zapis natychmiastowy bez czekania na błąd sieci
-//   if (!navigator.onLine) {
-//     console.warn(
-//       "Tryb offline. Zapisuję dane personalne do kolejki offline...",
-//     );
-
-//     await cachePersonalData(dataToSend);
-//     await addToSyncQueue({
-//       type: "POST",
-//       endpoint: "/personal/save-personal",
-//       payload: dataToSend,
-//     });
-
-//     return { message: "Zapisano lokalnie (tryb offline)", ...dataToSend };
+//   if (!formData || typeof formData !== "object") {
+//     throw new Error("Brak danych personalnych.");
 //   }
 
-//   // 2. ŚCIEŻKA ONLINE z Twoim bezpiecznym fallbackiem
+//   const dataToSend = {
+//     firstName: formData.firstName || "",
+//     lastName: formData.lastName || "",
+//     email: formData.email || "",
+//     phone: formData.phone || "",
+//     city: formData.city || "",
+//   };
+
+//   // ----------------------------------------------------------
+//   // Każdy nowy rekord offline dostaje własne ID.
+//   // ----------------------------------------------------------
+
+//   const localId = formData.id || formData._id || createLocalPersonalId();
+
+//   const operationKey = `personal:create:${localId}`;
+
+//   const localData = {
+//     ...dataToSend,
+
+//     id: localId,
+
+//     isOffline: !navigator.onLine,
+
+//     syncStatus: "pending",
+
+//     createdAt: formData.createdAt || new Date().toISOString(),
+
+//     updatedAt: new Date().toISOString(),
+//   };
+
+//   // ==========================================================
+//   // OFFLINE
+//   // ==========================================================
+
+//   if (!navigator.onLine) {
+//     console.warn("📴 Tryb offline. Zapisuję dane personalne lokalnie...");
+
+//     // --------------------------------------------------------
+//     // 1. IndexedDB
+//     // --------------------------------------------------------
+
+//     await cachePersonalData(localData);
+
+//     // --------------------------------------------------------
+//     // 2. Kolejka synchronizacji
+//     // --------------------------------------------------------
+
+//     await addToSyncQueue({
+//       type: "POST",
+
+//       endpoint: "/personal/save-personal",
+
+//       payload: {
+//         ...dataToSend,
+//       },
+
+//       entity: "personal",
+
+//       localId,
+
+//       operationKey,
+
+//       retryCount: 0,
+
+//       nextAttemptAt: 0,
+//     });
+
+//     return {
+//       message: "Zapisano lokalnie (tryb offline)",
+
+//       id: localId,
+
+//       data: localData,
+//     };
+//   }
+
+//   // ==========================================================
+//   // ONLINE
+//   // ==========================================================
+
 //   try {
 //     const response = await api.post("/personal/save-personal", dataToSend);
 
-//     // ONLINE: Aktualizujemy od razu cache w IndexedDB
-//     await cachePersonalData(response.data || response);
+//     const savedData = response?.data || response;
+
+//     const realId = savedData?.id || savedData?._id || null;
+
+//     if (realId) {
+//       await removePersonalOperationsFromQueue(realId);
+//     }
+
+//     // --------------------------------------------------------
+//     // Backend nadaje prawdziwe ID.
+//     // --------------------------------------------------------
+
+//     if (savedData) {
+//       await cachePersonalData({
+//         ...savedData,
+
+//         isOffline: false,
+
+//         syncStatus: "synced",
+//       });
+//     }
 
 //     return response;
 //   } catch (error) {
+//     // ========================================================
+//     // ONLINE → BŁĄD → FALLBACK OFFLINE
+//     // ========================================================
+
 //     console.warn(
-//       "Błąd połączenia. Zapisuję dane personalne do kolejki offline...",
+//       "🌐 Błąd połączenia. Zapisuję dane personalne lokalnie...",
 //       error,
 //     );
 
-//     await cachePersonalData(dataToSend);
+//     await cachePersonalData(localData);
+
 //     await addToSyncQueue({
 //       type: "POST",
+
 //       endpoint: "/personal/save-personal",
-//       payload: dataToSend,
+
+//       payload: {
+//         ...dataToSend,
+//       },
+
+//       entity: "personal",
+
+//       localId,
+
+//       operationKey,
+
+//       retryCount: 0,
+
+//       nextAttemptAt: 0,
 //     });
 
-//     return { message: "Zapisano lokalnie (tryb offline)", ...dataToSend };
+//     return {
+//       message: "Zapisano lokalnie (tryb offline)",
+
+//       id: localId,
+
+//       data: localData,
+//     };
 //   }
 // };
-// // export const savePersonalData = async (formData) => {
-// //   const dataToSend = {
-// //     firstName: formData.firstName,
-// //     lastName: formData.lastName,
-// //     email: formData.email,
-// //     phone: formData.phone,
-// //     city: formData.city,
-// //   };
 
-// //   try {
-// //     const response = await api.post("/personal/save-personal", dataToSend);
+// // ============================================================
+// // 2. POBRANIE DANYCH PERSONALNYCH
+// // ============================================================
+// //
+// // forceServer = true
+// //
+// // oznacza:
+// //
+// // "Nie korzystaj z fallbacku IndexedDB.
+// //  Muszę wiedzieć, czy GET z serwera faktycznie się udał."
+// //
+// // Jest to potrzebne przy pierwszej inicjalizacji użytkownika.
+// // ============================================================
 
-// //     // ONLINE: Aktualizujemy od razu cache w IndexedDB
-// //     await cachePersonalData(response.data || response);
-
-// //     return response;
-// //   } catch (error) {
-// //     console.warn(
-// //       "Brak sieci. Zapisuję dane personalne do kolejki offline...",
-// //       error,
-// //     );
-
-// //     // 1. Aktualizujemy podgląd lokalnie w IndexedDB
-// //     await cachePersonalData(dataToSend);
-
-// //     // 2. Dodajemy zadanie do kolejki synchronizacji
-// //     await addToSyncQueue({
-// //       type: "POST",
-// //       endpoint: "/personal/save-personal",
-// //       payload: dataToSend,
-// //     });
-
-// //     return { message: "Zapisano lokalnie (tryb offline)", ...dataToSend };
-// //   }
-// // };
-
-// // 2. POBRANIE DANYCH OSOBOWYCH (Z fallbackiem do IndexedDB)
-// export const getPersonalData = async () => {
+// export const getPersonalData = async (forceServer = false) => {
 //   try {
-//     const data = await api.get("/personal/personal-data");
-//     const resultData = data.data || data;
+//     const response = await api.get("/personal/personal-data");
 
-//     // ONLINE: Aktualizujemy lokalną bazę
-//     await cachePersonalData(resultData);
+//     const resultData = response?.data || response;
+
+//     // --------------------------------------------------------
+//     // Dane pobrane z serwera oznaczamy jako zsynchronizowane.
+//     // --------------------------------------------------------
+
+//     await cacheServerPersonalData(resultData);
 
 //     return resultData;
 //   } catch (error) {
-//     console.warn("Błąd sieci. Odczytuję dane osobowe z IndexedDB...", error);
+//     console.warn(
+//       "📴 Błąd sieci podczas pobierania danych personalnych:",
+//       error,
+//     );
 
-//     // OFFLINE FALLBACK
+//     // --------------------------------------------------------
+//     // Podczas pierwszej inicjalizacji nie wolno udawać,
+//     // że GET się udał tylko dlatego, że mamy cache.
+//     // --------------------------------------------------------
+
+//     if (forceServer) {
+//       throw error;
+//     }
+
+//     // --------------------------------------------------------
+//     // Normalne działanie offline:
+//     // korzystamy z IndexedDB.
+//     // --------------------------------------------------------
+
 //     const cachedData = await getCachedPersonalData();
-//     if (cachedData && cachedData.length > 0) {
-//       return cachedData.length === 1 ? cachedData[0] : cachedData;
+
+//     if (Array.isArray(cachedData) && cachedData.length > 0) {
+//       return cachedData;
 //     }
 
 //     throw error;
 //   }
 // };
 
-// // 3. EDYCJA DANYCH OSOBOWYCH (Offline-first)
+// // ============================================================
+// // 3. EDYCJA KONKRETNYCH DANYCH PERSONALNYCH
+// // ============================================================
+
 // export const updatePersonalData = async (personalId, formData) => {
-//   try {
-//     const response = await api.put(
-//       `/personal/personal-data/${personalId}`,
-//       formData,
-//     );
-
-//     // ONLINE: Zapisujemy zaktualizowane dane w cache
-//     await cachePersonalData(formData);
-
-//     return response;
-//   } catch (error) {
-//     console.warn("Brak sieci. Kolejkuję edycję danych personalnych...", error);
-
-//     // 1. Zapis lokalny
-//     await cachePersonalData(formData);
-
-//     // 2. Kolejka synchronizacji (PUT)
-//     await addToSyncQueue({
-//       type: "PUT",
-//       endpoint: `/personal/personal-data/${personalId}`,
-//       payload: formData,
-//     });
-
-//     return { message: "Edycja zapisana lokalnie", ...formData };
+//   if (!personalId) {
+//     throw new Error("Brak ID danych personalnych.");
 //   }
+
+//   const operationKey = `personal:update:${personalId}`;
+
+//   const localData = {
+//     ...formData,
+
+//     id: personalId,
+
+//     isOffline: !navigator.onLine,
+
+//     syncStatus: "pending",
+
+//     updatedAt: new Date().toISOString(),
+//   };
+
+//   // ==========================================================
+//   // ONLINE
+//   // ==========================================================
+
+//   if (navigator.onLine) {
+//     try {
+//       const response = await api.put(
+//         `/personal/personal-data/${personalId}`,
+//         formData,
+//       );
+
+//       const savedData = response?.data || {
+//         ...formData,
+//         id: personalId,
+//       };
+
+//       // ------------------------------------------------------
+//       // Sukces → zapisujemy konkretny rekord jako synced.
+//       // ------------------------------------------------------
+
+//       await cachePersonalData({
+//         ...savedData,
+
+//         id: savedData.id || savedData._id || personalId,
+
+//         isOffline: false,
+
+//         syncStatus: "synced",
+//       });
+
+//       return response;
+//     } catch (error) {
+//       console.warn(
+//         "🌐 Nie udało się zaktualizować danych online. Zapisuję lokalnie...",
+//         error,
+//       );
+
+//       // ------------------------------------------------------
+//       // FALLBACK OFFLINE
+//       // ------------------------------------------------------
+
+//       await cachePersonalData(localData);
+
+//       await addToSyncQueue({
+//         type: "PUT",
+
+//         endpoint: `/personal/personal-data/${personalId}`,
+
+//         payload: formData,
+
+//         entity: "personal",
+
+//         localId: personalId,
+
+//         operationKey,
+
+//         retryCount: 0,
+
+//         nextAttemptAt: 0,
+//       });
+
+//       return {
+//         message: "Edycja zapisana lokalnie",
+
+//         ...localData,
+//       };
+//     }
+//   }
+
+//   // ==========================================================
+//   // OFFLINE
+//   // ==========================================================
+
+//   console.warn("📴 Offline. Kolejkuję edycję danych personalnych...");
+
+//   // ----------------------------------------------------------
+//   // Najpierw zapis lokalny.
+//   // ----------------------------------------------------------
+
+//   await cachePersonalData(localData);
+
+//   // ----------------------------------------------------------
+//   // Następnie kolejka.
+//   // ----------------------------------------------------------
+
+//   await addToSyncQueue({
+//     type: "PUT",
+
+//     endpoint: `/personal/personal-data/${personalId}`,
+
+//     payload: formData,
+
+//     entity: "personal",
+
+//     localId: personalId,
+
+//     operationKey,
+
+//     retryCount: 0,
+
+//     nextAttemptAt: 0,
+//   });
+
+//   return {
+//     message: "Edycja zapisana lokalnie",
+
+//     ...localData,
+//   };
 // };
 
-// // 4. USUNIĘCIE DANYCH OSOBOWYCH
-// export const deletePersonalData = (personalId) =>
-//   api.delete(`/personal/delete-personal/${personalId}`);
+// // ============================================================
+// // 4. USUNIĘCIE DANYCH PERSONALNYCH
+// // ============================================================
+
+// export const deletePersonalData = async (personalId) => {
+//   const response = await api.delete(`/personal/delete-personal/${personalId}`);
+
+//   return response;
+// };

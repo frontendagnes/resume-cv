@@ -4,7 +4,7 @@ import useItemsPerPage from "../../hooks/useItemsPerPage";
 import ImageItem from "./ImageItem";
 import EmptyContainer from "./EmptyContainer";
 import PaginationUX from "../PaginationUX/PaginationUX";
-
+import OfflineAlert from "../OfflineAlert/OfflineAlert";
 function GalleryList({
   images,
   handleDelete,
@@ -20,6 +20,7 @@ function GalleryList({
 
   return (
     <>
+      <OfflineAlert />
       {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}
       <div className="gallery__grid">
         {images.length > 0 ? (
