@@ -7,9 +7,7 @@
     flex-flow: column wrap;
     gap: 10px;
     padding: 0 10px;
-    /* Padding góra/dół przenosimy do animacji */
     overflow: hidden;
-    /* Ukrywa tekst, gdy wysokość spada do 0 */
     transition: max-height 0.5s ease, padding 0.5s ease, opacity 0.4s ease;
 }
 
@@ -24,13 +22,15 @@
 /* Stan OFFLINE (Rozwinięty) */
 .offlineAlert__status--offline {
     max-height: 200px;
-    /* Podaj wartość trochę większą niż spodziewany tekst */
     padding-top: 20px;
     padding-bottom: 20px;
     opacity: 1;
 }
 
-/* Twój styl dla paragrafu */
-.offlineAlert__status--offline p:last-child {
+.offlineAlert__message {
+    color: var(--text-muted)
+}
+
+.offlineAlert__alert {
     color: var(--primary-dark);
 }

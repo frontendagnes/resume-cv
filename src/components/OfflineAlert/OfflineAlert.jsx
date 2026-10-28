@@ -9,11 +9,11 @@ function OfflineAlert({ content }) {
     <div
       className={`${isOnline ? "offlineAlert__status" : "offlineAlert__status--offline"}`}
     >
-      <p>
+      <p className="offlineAlert__message">
         Jesteś offline. Zmiany zostaną zapisane lokalnie i zsynchronizowane z
         serwerem, gdy połączenie zostanie przywrócone.
       </p>
-      {content && <p>{content}</p>}
+      {content && <p className="offlineAlert__alert">{content}</p>}
     </div>
   );
 }
