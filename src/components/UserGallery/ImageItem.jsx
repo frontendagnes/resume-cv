@@ -3,6 +3,8 @@ import "./ImageItem.css";
 import { useStateValue } from "../../state/StateProvider.jsx";
 import useAvatarActions from "../../hooks/useAvatarActions.jsx";
 import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
+import {ALERT_ERROR} from "../../state/actionTypes.js";
 //mui
 import DeleteIcon from "@mui/icons-material/Delete";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
@@ -19,9 +21,9 @@ function ImageItem({
   // isDefault,
   // onSetDefault,
 }) {
-  const [{ user }] = useStateValue();
+  const [{ user }, dispatch] = useStateValue();
   const { setAsAvatar } = useAvatarActions();
-
+  const isOnline = useOnlineStatus();
   const isAvatar = user && user.avatarUrl === image.image_path;
 
   const handleSelect = () => {
@@ -34,6 +36,15 @@ function ImageItem({
   };
   const handleSetAsAvatar = (e) => {
     e.stopPropagation();
+
+    if (!isOnline) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Nie można ustawić zdjęcia jako avatar w trybie offline. Spróbuj ponownie po przywróceniu połączenia.",
+      });
+      return;
+    }
+
     setAsAvatar(image.id);
   };
   return (

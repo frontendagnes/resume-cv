@@ -8,7 +8,6 @@ import {
   ALERT_ERROR,
   OPEN_DIALOG,
   CLOSE_DIALOG,
-  DELETE_DIALOG,
 } from "../../state/actionTypes.js";
 import { useStateValue } from "../../state/StateProvider.jsx";
 import useSyncStatus from "../../hooks/useSyncStatus.jsx";

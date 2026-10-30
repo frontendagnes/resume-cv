@@ -7,6 +7,7 @@ import {
   CLOSE_DIALOG,
   ALERT_ERROR,
 } from "../state/actionTypes";
+import { useOnlineStatus } from "./useOnlineStatus";
 import { deleteCv, getCVS, copyCV } from "../api/cvFunction";
 
 const useResumeManager = (refreshTrigger, onCountUpdate) => {
@@ -14,7 +15,7 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState(false);
-
+  const isOnline = useOnlineStatus(); // Hook do sprawdzania statusu online/offline
   // Fetch CVs
   const fetchResumes = useCallback(async () => {
     try {
@@ -45,14 +46,6 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
 
   // Delete CV
   const deleteResume = useCallback(async (id) => {
-    // 1. BLOKADA OFFLINE: Przerwij akcję, jeśli brak sieci
-    // if (!navigator.onLine) {
-    //   dispatch({
-    //     type: ALERT_ERROR,
-    //     item: "Usuwanie jest niedostępne w trybie offline. Połącz się z siecią.",
-    //   });
-    //   return;
-    // }
     try {
       setActionLoading(true);
       await deleteCv(id);
@@ -75,6 +68,14 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
   // Show delete confirmation
   const confirmDelete = useCallback(
     (cvId) => {
+      // 1. BLOKADA OFFLINE: Przerwij akcję, jeśli brak sieci
+      if (!isOnline) {
+        dispatch({
+          type: ALERT_ERROR,
+          item: "Usuwanie jest niedostępne w trybie offline. Połącz się z siecią.",
+        });
+        return;
+      }
       dispatch({
         type: DELETE_DIALOG,
         title: "CV",
@@ -82,7 +83,7 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
         actions: () => deleteResume(cvId),
       });
     },
-    [deleteResume],
+    [deleteResume, isOnline],
   ); // ✅ deleteResume jest stabilny
 
   // Copy CV
