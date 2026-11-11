@@ -10,7 +10,7 @@ import PaginationUX from "../PaginationUX/PaginationUX.jsx";
 const ResumeList = ({ onModal, onEdit, refreshTrigger, onCountUpdate }) => {
   const navigate = useNavigate();
   const ITEM_PER_PAGE =
-    parseInt(import.meta.env.VITE_APP_ITEM_PER_PAGE, 10) || 4;
+    Number.parseInt(import.meta.env.VITE_APP_ITEM_PER_PAGE, 10) || 4;
   const { resumes, loading, actionLoading, confirmDelete, copyResume } =
     useResumeManager(refreshTrigger, onCountUpdate);
 

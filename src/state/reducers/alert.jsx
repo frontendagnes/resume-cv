@@ -26,7 +26,7 @@ export const alertReducer = (state = initialAlertState, action) => {
       return {
         ...state,
         open: true,
-        message: `UPS... coś poszło nie tak - ${action.item}`,
+        message: `${action.item}`,
         type: "error",
       };
     case ALERT_DELETE:

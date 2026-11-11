@@ -1,14 +1,14 @@
 // hooks/useCVManager.js
-import { useState, useCallback, useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { copyCV, deleteCv, getCVS } from "../api/cvFunction";
 import { useStateValue } from "../state/StateProvider";
 import {
-  ALERT_SUCCESS,
-  DELETE_DIALOG,
-  CLOSE_DIALOG,
   ALERT_ERROR,
+  ALERT_SUCCESS,
+  CLOSE_DIALOG,
+  DELETE_DIALOG,
 } from "../state/actionTypes";
 import { useOnlineStatus } from "./useOnlineStatus";
-import { deleteCv, getCVS, copyCV } from "../api/cvFunction";
 
 const useResumeManager = (refreshTrigger, onCountUpdate) => {
   const [, dispatch] = useStateValue();
@@ -34,7 +34,7 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
 
   // Initial fetch + refresh on trigger
   useEffect(() => {
-    fetchResumes();
+    void fetchResumes();
   }, [fetchResumes, refreshTrigger]);
 
   // Update count callback
@@ -89,6 +89,13 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
   // Copy CV
   const copyResume = useCallback(
     async (id) => {
+      if (!isOnline) {
+        dispatch({
+          type: ALERT_ERROR,
+          item: "Kopiowanie jest niedostępne w trybie offline. Połącz się z siecią.",
+        });
+        return;
+      }
       try {
         setActionLoading(true);
         await copyCV(id);
@@ -106,7 +113,7 @@ const useResumeManager = (refreshTrigger, onCountUpdate) => {
         setActionLoading(false);
       }
     },
-    [fetchResumes],
+    [fetchResumes, isOnline, dispatch],
   ); // ✅ fetchResumes jest stabilny
 
   return {

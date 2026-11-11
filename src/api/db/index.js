@@ -24,7 +24,12 @@ export {
 // GALERIA
 // ============================================================
 
-export { cacheGalleryImages, getCachedGalleryImages } from "./gallery";
+export {
+  cacheGalleryImages,
+  getCachedGalleryImages,
+  cacheGalleryBlob,
+  getCachedGalleryBlob,
+} from "./gallery";
 
 // ============================================================
 // DANE PERSONALNE
@@ -54,4 +59,6 @@ export {
   removeFromPendingDb,
   removeCVOperationsFromQueue,
   clearSyncQueue,
+  normalizeCVSaveOperationsInQueue,
+  removeCVQueueOperationIfUnchanged,
 } from "./syncQueue";

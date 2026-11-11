@@ -1,4 +1,3 @@
-/* src/components/SyncBadge/SyncBadge.css */
 
 .sync-badge {
     display: inline-flex;
@@ -8,20 +7,63 @@
     border-radius: 12px;
     font-size: 0.85rem;
     font-weight: 500;
-    /* Łagodne przejście pojawiania i zanikania */
-    transition: opacity 0.5s ease-in-out, visibility 0.5s ease-in-out;
+
     opacity: 1;
     visibility: visible;
-    opacity:0.7;
+
+    /* Płynne przejścia kolorów i wyglądu */
+    transition:
+        opacity 0.35s ease,
+        background-color 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s ease;
+
+    transform: translateY(0) scale(1);
 }
 
-/* Klasa aktywująca stan wygaszenia */
+/* Znikanie badge */
 .sync-badge--fade {
     opacity: 0;
     visibility: hidden;
+    transform: translateY(-4px) scale(0.97);
 }
 
-/* Przykładowe kolory stanów (uzupełnij własnymi jeśli trzeba) */
+/* Animacja nowej ikony i tekstu */
+.sync-badge__animate {
+    animation: syncBadgeEnter 0.5s ease both;
+}
+
+/* Ikona */
+.sync-badge__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Tekst */
+.sync-badge__text {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Delikatne wejście nowej zawartości */
+@keyframes syncBadgeEnter {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+        filter: blur(2px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Kolory stanów */
 .sync-badge--idle {
     color: #6c757d;
     background-color: #f8f9fa;
@@ -42,9 +84,9 @@
     background-color: #fff3cd;
 }
 
-/* Animacja spina dla ikony ładowania */
+/* Obracająca się ikona synchronizacji */
 .sync-badge__spin {
-    animation: spin 1s linear infinite;
+    animation: spin 2s linear infinite;
 }
 
 @keyframes spin {
@@ -54,5 +96,15 @@
 
     to {
         transform: rotate(360deg);
+    }
+}
+
+/* Obsługa ograniczenia animacji w systemie użytkownika */
+@media (prefers-reduced-motion: reduce) {
+    .sync-badge,
+    .sync-badge__animate,
+    .sync-badge__spin {
+        animation: none;
+        transition: none;
     }
 }

@@ -2,7 +2,15 @@ import ButtonApp from "../ButtonApp/ButtonApp";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 import SaveIcon from "@mui/icons-material/Save";
-function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
+function StepActions({
+  step,
+  stepsLength,
+  onPrev,
+  onNext,
+  canNext,
+  isEdit,
+  isFormChanged,
+}) {
   const isLastStep = step === stepsLength - 1;
 
   const handlePrev = (e) => {
@@ -62,6 +70,7 @@ function StepActions({ step, stepsLength, onPrev, onNext, canNext, isEdit }) {
           type="submit"
           text="Edytuj"
           style={{ backgroundColor: "var(--info)" }}
+          disabled={!isFormChanged}
         />
       )}
     </div>

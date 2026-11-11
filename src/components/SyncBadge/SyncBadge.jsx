@@ -1,8 +1,7 @@
-// src/components/SyncBadge/SyncBadge.jsx
 import { useEffect, useState } from "react";
 import "./SyncBadge.css";
 
-// mui
+// MUI
 import CloudDoneOutlinedIcon from "@mui/icons-material/CloudDoneOutlined";
 import SyncIcon from "@mui/icons-material/Sync";
 import CloudOffOutlinedIcon from "@mui/icons-material/CloudOffOutlined";
@@ -56,6 +55,11 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
       icon: <SyncIcon fontSize="small" className="sync-badge__spin" />,
       className: "sync-badge--syncing",
     },
+    pending: {
+      label: "Oczekujące zmiany",
+      icon: <SyncIcon fontSize="small" />,
+      className: "sync-badge--offline",
+    },
     offline: {
       label: "Tryb offline",
       icon: <CloudOffOutlinedIcon fontSize="small" />,
@@ -67,13 +71,11 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
   const current = config[syncState] || config.idle;
 
   useEffect(() => {
-    // W dashboardzie badge jest widoczny zawsze
     if (variant === "dashboard") {
       setIsVisible(true);
       return;
     }
 
-    // Stany, które MUSZĄ być cały czas widoczne bez wygaszania
     if (
       syncState === "unsaved" ||
       syncState === "syncing" ||
@@ -83,9 +85,9 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
       return;
     }
 
-    // Dla stanów 'idle' oraz 'synced' - pokazujemy badge na 3 sekundy, a potem ukrywamy
     if (syncState === "synced" || syncState === "idle") {
       setIsVisible(true);
+
       const timer = setTimeout(() => {
         setIsVisible(false);
       }, 3000);
@@ -96,11 +98,24 @@ function SyncBadge({ syncState, variant = "dashboard" }) {
 
   return (
     <div
-      className={`sync-badge ${current.className} ${!isVisible ? "sync-badge--fade" : ""}`}
+      className={`sync-badge ${current.className} ${
+        !isVisible ? "sync-badge--fade" : ""
+      }`}
       title={current.label}
     >
-      <span className="sync-badge__icon">{current.icon}</span>
-      <span className="sync-badge__text">{current.label}</span>
+      <span
+        key={`icon-${syncState}`}
+        className="sync-badge__icon sync-badge__animate"
+      >
+        {current.icon}
+      </span>
+
+      <span
+        key={`text-${syncState}`}
+        className="sync-badge__text sync-badge__animate"
+      >
+        {current.label}
+      </span>
     </div>
   );
 }

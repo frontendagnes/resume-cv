@@ -5,27 +5,34 @@ import { useCallback, useEffect, useRef } from "react";
 import api from "../api/api";
 
 import {
-  cachePersonalData,
+  getPendingFromDb,
+  updateSyncQueueItem,
+  removeFromPendingDb,
+  removeCVOperationsFromQueue,
+  saveCVToDb,
+  // getCVFromDb,
   deleteCVFromDb,
   deletePersonalDataFromDb,
-  getPendingFromDb,
-  isPersonalDataInitialized,
+  cachePersonalData,
+  // isPersonalDataInitialized,
   markPersonalDataInitialized,
-  removeCVOperationsFromQueue,
-  removeFromPendingDb,
   removeInvalidPersonalPostOperations,
-  removePersonalOperationsAlreadySynced,
   removePersonalOperationsFromQueue,
-  saveCVToDb,
-  updateSyncQueueItem,
+  removePersonalOperationsAlreadySynced,
+  normalizeCVSaveOperationsInQueue,
+  removeCVQueueOperationIfUnchanged,
 } from "../api/db";
 
-import { fetchPersonalData } from "../api/fetchFunctions.jsx";
 import { getPersonalData } from "../api/personalFunctions";
+
+import { fetchPersonalData } from "../api/fetchFunctions.jsx";
+
 import { useStateValue } from "../state/StateProvider.jsx";
 
 const MAX_RETRIES = 5;
+
 const BASE_RETRY_DELAY = 2000;
+
 const MAX_RETRY_DELAY = 5 * 60 * 1000;
 
 // ============================================================
@@ -54,12 +61,14 @@ const getServerId = (data) => {
 // WALIDACJA POST PERSONAL
 // ============================================================
 //
-// POST PersonalData może dotyczyć wyłącznie lokalnego
-// rekordu tymczasowego:
+// POST PersonalData jest poprawny tylko wtedy,
+// gdy dotyczy lokalnego rekordu TEMP.
 //
-// personal_temp_123
+// Nie chcemy nigdy wysłać:
 //
-// Nie wolno wysyłać POST-a dla prawdziwego ID.
+// POST personal/123
+//
+// ponieważ rekord z prawdziwym ID już istnieje.
 // ============================================================
 
 const isValidPersonalPost = (operation) => {
@@ -73,77 +82,7 @@ const isValidPersonalPost = (operation) => {
 };
 
 // ============================================================
-// WYKRYCIE TRWAŁEGO BŁĘDU DUPLIKATU PERSONAL DATA
-// ============================================================
-//
-// Tego rodzaju błędów NIE RETRYUJEMY.
-//
-// Backend informuje wtedy, że rekord nie może zostać
-// utworzony, ponieważ email lub numer telefonu już istnieje.
-//
-// Przykładowy backendowy komunikat:
-//
-// "Ten numer telefonu już istnieje w Twoich profilach."
-//
-// ============================================================
-
-const isPermanentPersonalDuplicateError = (error) => {
-  const status =
-    error?.status || error?.statusCode || error?.response?.status || 0;
-
-  const message = String(
-    error?.message ||
-      error?.response?.data?.message ||
-      error?.response?.data?.error ||
-      "",
-  ).toLowerCase();
-
-  // ----------------------------------------------------------
-  // Typowe statusy walidacji / konfliktu
-  // ----------------------------------------------------------
-
-  const isValidationStatus = status === 400 || status === 409;
-
-  // ----------------------------------------------------------
-  // DUPLIKAT NUMERU TELEFONU
-  // ----------------------------------------------------------
-
-  const duplicatePhone =
-    message.includes("numer telefonu już istnieje") ||
-    message.includes("telefon już istnieje") ||
-    message.includes("phone already exists") ||
-    message.includes("phone already exist");
-
-  // ----------------------------------------------------------
-  // DUPLIKAT E-MAILA
-  // ----------------------------------------------------------
-
-  const duplicateEmail =
-    message.includes("email już istnieje") ||
-    message.includes("e-mail już istnieje") ||
-    message.includes("adres email już istnieje") ||
-    message.includes("adres e-mail już istnieje") ||
-    message.includes("email already exists") ||
-    message.includes("e-mail already exists") ||
-    message.includes("email already exist");
-
-  // ----------------------------------------------------------
-  // Niektóre backendy zwracają samo 400/409 z treścią
-  // zawierającą "telefon", "phone", "email" lub "e-mail".
-  // ----------------------------------------------------------
-
-  const genericPersonalValidation =
-    isValidationStatus &&
-    (message.includes("telefon") ||
-      message.includes("phone") ||
-      message.includes("email") ||
-      message.includes("e-mail"));
-
-  return duplicatePhone || duplicateEmail || genericPersonalValidation;
-};
-
-// ============================================================
-// HOOK
+// INICJALIZACJA PERSONAL DATA
 // ============================================================
 
 export const useOfflineSync = () => {
@@ -153,19 +92,7 @@ export const useOfflineSync = () => {
 
   const userId = state?.user?.userId || null;
 
-  // ----------------------------------------------------------
-  // Zabezpieczenie przed uruchomieniem kilku synchronizacji
-  // równocześnie.
-  // ----------------------------------------------------------
-
   const syncInProgressRef = useRef(false);
-
-  // ----------------------------------------------------------
-  // Zapamiętujemy użytkownika, dla którego inicjalizacja
-  // została już wykonana w bieżącej sesji Reacta.
-  //
-  // Trwały status znajduje się również w IndexedDB.
-  // ----------------------------------------------------------
 
   const personalInitialSyncUserRef = useRef(null);
 
@@ -178,95 +105,53 @@ export const useOfflineSync = () => {
       return false;
     }
 
-    const normalizedUserId = String(userId);
-
-    // ------------------------------------------------------
-    // Jeżeli w tej sesji już wykonaliśmy inicjalizację,
-    // nie robimy jej drugi raz.
-    // ------------------------------------------------------
-
-    if (personalInitialSyncUserRef.current === normalizedUserId) {
-      return true;
-    }
-
     try {
-      // ----------------------------------------------------
-      // NAJPIERW SPRAWDZAMY INDEXEDDB
-      // ----------------------------------------------------
-      //
-      // To jest trwała informacja, że ten użytkownik został
-      // już raz pobrany z serwera.
-      // ----------------------------------------------------
+      console.log("👤 Pobieram aktualne PersonalData z serwera...");
 
-      const alreadyInitialized = await isPersonalDataInitialized(userId);
-
-      if (alreadyInitialized) {
-        console.log(
-          "✅ PersonalData było już wcześniej zainicjalizowane. Pomijam GET.",
-        );
-
-        personalInitialSyncUserRef.current = normalizedUserId;
-
-        return true;
-      }
-
-      // ----------------------------------------------------
-      // PIERWSZE POBRANIE DLA TEGO UŻYTKOWNIKA
-      // ----------------------------------------------------
-
-      console.log(
-        "👤 Pierwsza inicjalizacja PersonalData. Pobieram dane z serwera...",
-      );
+      // ======================================================
+      // 1. NAJPIERW GET
+      // ======================================================
 
       const serverData = await getPersonalData(true);
 
-      // ----------------------------------------------------
-      // USUWAMY OPERACJE, KTÓRE NIE SĄ JUŻ POTRZEBNE
-      //
-      // Ta funkcja musi zostawić wyłącznie naprawdę nowe
-      // TEMP POST-y oraz rzeczywiście niezsynchronizowane
-      // PUT-y.
-      // ----------------------------------------------------
+      // ======================================================
+      // 2. USUWAMY Z KOLEJKI OPERACJE,
+      //    KTÓRE NIE SĄ JUŻ POTRZEBNE
+      // ======================================================
 
       await removePersonalOperationsAlreadySynced(serverData);
 
-      // ----------------------------------------------------
-      // USUWAMY STARE NIEPRAWIDŁOWE POST-Y
-      // ----------------------------------------------------
+      // ======================================================
+      // 3. STARE BŁĘDNE POST-Y
+      // ======================================================
 
       await removeInvalidPersonalPostOperations();
 
-      // ----------------------------------------------------
-      // OZNACZAMY PERSONAL DATA JAKO ZAINICJALIZOWANE
-      // ----------------------------------------------------
+      // ======================================================
+      // 4. OZNACZAMY INICJALIZACJĘ
+      // ======================================================
 
       await markPersonalDataInitialized(userId);
 
-      personalInitialSyncUserRef.current = normalizedUserId;
+      personalInitialSyncUserRef.current = String(userId);
 
-      console.log("✅ Pierwsza inicjalizacja PersonalData zakończona.");
+      console.log(
+        "✅ PersonalData pobrane z serwera. Brak automatycznego zapisu.",
+      );
 
       return true;
     } catch (error) {
-      console.warn("⚠️ Nie udało się zainicjalizować PersonalData.", error);
+      console.warn("⚠️ Nie udało się pobrać PersonalData z serwera.", error);
 
       return false;
     }
   }, [isLoggedIn, userId]);
 
   // ==========================================================
-  // GŁÓWNA SYNCHRONIZACJA KOLEJKI
+  // SYNCHRONIZACJA KOLEJKI
   // ==========================================================
 
   const syncOfflineData = useCallback(async () => {
-    // ------------------------------------------------------
-    // NIE URUCHAMIAMY:
-    // - przed zalogowaniem
-    // - bez userId
-    // - offline
-    // - gdy synchronizacja już trwa
-    // ------------------------------------------------------
-
     if (
       !isLoggedIn ||
       !userId ||
@@ -282,7 +167,7 @@ export const useOfflineSync = () => {
 
     try {
       // ----------------------------------------------------
-      // NAJPIERW PERSONAL DATA
+      // NAJPIERW INICJALIZACJA PERSONAL DATA
       // ----------------------------------------------------
 
       const initialized = await initializePersonalData();
@@ -294,6 +179,19 @@ export const useOfflineSync = () => {
 
         return;
       }
+
+      // ----------------------------------------------------
+      // NORMALIZACJA OPERACJI CV
+      // ----------------------------------------------------
+      //
+      // Wszystkie operacje zapisu CV muszą być wykonywane
+      // przez POST /save-cv.
+      //
+      // Normalizacja usuwa również starsze, zdublowane
+      // operacje zapisu CV.
+      // ----------------------------------------------------
+
+      await normalizeCVSaveOperationsInQueue();
 
       // ----------------------------------------------------
       // POBIERAMY AKTUALNĄ KOLEJKĘ
@@ -308,7 +206,7 @@ export const useOfflineSync = () => {
       }
 
       // ----------------------------------------------------
-      // NAJSTARSZE OPERACJE WYKONUJEMY PIERWSZE
+      // Najstarsze operacje wykonujemy pierwsze.
       // ----------------------------------------------------
 
       pending.sort(
@@ -329,7 +227,9 @@ export const useOfflineSync = () => {
         }
 
         // --------------------------------------------------
-        // NIEPRAWIDŁOWY POST PERSONAL
+        // Stary / błędny POST PersonalData.
+        //
+        // POST może dotyczyć wyłącznie personal_temp_*.
         // --------------------------------------------------
 
         if (
@@ -345,7 +245,7 @@ export const useOfflineSync = () => {
         }
 
         // --------------------------------------------------
-        // RETRY JESZCZE NIE JEST GOTOWY
+        // Operacja ma jeszcze poczekać z retry.
         // --------------------------------------------------
 
         if ((operation.nextAttemptAt || 0) > Date.now()) {
@@ -360,25 +260,84 @@ export const useOfflineSync = () => {
             type: operation.type,
           });
 
-          const response = await executeOperation(operation);
+          let operationToExecute = operation;
 
-          // ==================================================
+          // =================================================
+          // NORMALIZACJA ZAPISU CV
+          // =================================================
+          //
+          // Backend obsługuje zapis i aktualizację CV
+          // przez POST /save-cv.
+          //
+          // Dla CV TEMP nie wysyłamy lokalnego ID.
+          //
+          // Dla istniejącego CV przekazujemy prawdziwe ID
+          // w payloadzie.
+          // =================================================
+
+          if (
+            operation.entity === "cv" &&
+            ["POST", "PUT"].includes(operation.type)
+          ) {
+            const localId = String(operation.localId || "");
+
+            const payload = {
+              ...(operation.payload || {}),
+            };
+
+            if (localId.startsWith("temp_")) {
+              delete payload.id;
+            } else if (localId) {
+              payload.id = localId;
+            }
+
+            operationToExecute = {
+              ...operation,
+              type: "POST",
+              endpoint: "/save-cv",
+              payload,
+            };
+          }
+          console.log("🔍 OPERACJA PO NORMALIZACJI:", {
+            originalType: operation.type,
+            finalType: operationToExecute.type,
+            originalEndpoint: operation.endpoint,
+            finalEndpoint: operationToExecute.endpoint,
+            entity: operationToExecute.entity,
+            localId: operationToExecute.localId,
+            payloadId: operationToExecute.payload?.id,
+          });
+          const response = await executeOperation(operationToExecute);
+
+          // =================================================
           // CV
-          // ==================================================
+          // =================================================
 
           if (operation.entity === "cv") {
             if (operation.type === "DELETE") {
               await handleSuccessfulCVDelete(operation);
+
+              await removeFromPendingDb(operation.id);
             } else {
-              await handleSuccessfulCV(operation, response);
+              await handleSuccessfulCV(operationToExecute, response);
+
+              // ------------------------------------------------
+              // Usuwamy operację tylko wtedy, gdy od momentu
+              // jej pobrania z kolejki nie została zmieniona.
+              // ------------------------------------------------
+
+              await removeCVQueueOperationIfUnchanged(
+                operation.id,
+                operation.updatedAt,
+              );
             }
 
             cvChanged = true;
           }
 
-          // ==================================================
+          // =================================================
           // PERSONAL DATA
-          // ==================================================
+          // =================================================
 
           if (operation.entity === "personal") {
             await handleSuccessfulPersonal(operation, response);
@@ -387,89 +346,26 @@ export const useOfflineSync = () => {
           }
 
           // --------------------------------------------------
-          // UDANA OPERACJA
+          // Usuwamy AKTUALNĄ operację.
+          //
+          // handleSuccessfulPersonal dodatkowo usuwa
+          // pozostałe stare operacje dla tego rekordu.
           // --------------------------------------------------
 
-          await removeFromPendingDb(operation.id);
+          if (operation.entity !== "cv") {
+            await removeFromPendingDb(operation.id);
+          }
         } catch (error) {
           console.error(`❌ Błąd operacji ${operation.id}:`, error);
 
           const status =
             error?.status || error?.statusCode || error?.response?.status || 0;
 
-          const errorMessage = String(
-            error?.message ||
-              error?.response?.data?.message ||
-              error?.response?.data?.error ||
-              "",
-          );
+          const errorMessage = String(error?.message || "");
 
-          // ==================================================
-          // PERSONAL POST + TRWAŁY DUPLIKAT
-          // ==================================================
-          //
-          // KLUCZOWA POPRAWKA.
-          //
-          // Nie retryujemy:
-          //
-          // "Ten numer telefonu już istnieje..."
-          //
-          // ani:
-          //
-          // "Ten email już istnieje..."
-          //
-          // Zamiast tego kasujemy WSZYSTKIE operacje
-          // dla tego samego localId.
-          //
-          // Jest to szczególnie ważne, gdy IndexedDB
-          // zawiera już np.:
-          //
-          // 194
-          // 195
-          // 196
-          // 197
-          // ...
-          //
-          // wszystkie dla tego samego:
-          //
-          // personal_temp_1786534308792_lpdcwv
-          //
-          // ==================================================
-
-          if (
-            operation.entity === "personal" &&
-            operation.type === "POST" &&
-            isPermanentPersonalDuplicateError(error)
-          ) {
-            console.warn(
-              "🧹 Wykryto trwały konflikt PersonalData. Usuwam wszystkie operacje tego rekordu z kolejki:",
-              {
-                localId: operation.localId,
-                operationId: operation.id,
-                message: errorMessage,
-                status,
-              },
-            );
-
-            if (operation.localId) {
-              await removePersonalOperationsFromQueue(operation.localId);
-            } else {
-              await removeFromPendingDb(operation.id);
-            }
-
-            // ----------------------------------------------
-            // Po konflikcie odświeżymy stan PersonalData.
-            // Nie dodajemy ponownie operacji do kolejki.
-            // ----------------------------------------------
-
-            personalChanged = true;
-
-           break;
-          }
-
-          // ==================================================
-          // 404 / BRAK ZASOBU
-          // ==================================================
+          // --------------------------------------------------
+          // Wykrywanie 404 / brak zasobu
+          // --------------------------------------------------
 
           const isNotFound =
             status === 404 ||
@@ -501,13 +397,16 @@ export const useOfflineSync = () => {
               await removeFromPendingDb(operation.id);
             }
 
-            // Tablica pending jest już nieaktualna,
-            // więc kończymy ten cykl.
+            // ------------------------------------------------
+            // Tablica pending jest już nieaktualna.
+            // Kończymy ten cykl.
+            // ------------------------------------------------
+
             break;
           }
 
           // ==================================================
-          // POZOSTAŁE BŁĘDY → RETRY
+          // RETRY
           // ==================================================
 
           const retryCount = (operation.retryCount || 0) + 1;
@@ -515,7 +414,9 @@ export const useOfflineSync = () => {
           if (retryCount > MAX_RETRIES) {
             await updateSyncQueueItem(operation.id, {
               retryCount,
+
               nextAttemptAt: Date.now() + 60 * 60 * 1000,
+
               lastError: {
                 message: errorMessage || "Nieznany błąd",
                 status,
@@ -529,7 +430,9 @@ export const useOfflineSync = () => {
 
           await updateSyncQueueItem(operation.id, {
             retryCount,
+
             nextAttemptAt: Date.now() + delay,
+
             lastError: {
               message: errorMessage || "Nieznany błąd",
               status,
@@ -552,10 +455,8 @@ export const useOfflineSync = () => {
       // PERSONAL DATA SYNCHRONIZOWANE
       // ======================================================
       //
-      // GET wykonujemy tylko wtedy, gdy:
-      // - rzeczywiście wykonaliśmy zmianę PersonalData,
-      // - albo wykryliśmy konflikt i wyczyściliśmy lokalną
-      //   kolejkę.
+      // GET wykonujemy ponownie TYLKO jeżeli rzeczywiście
+      // wykonaliśmy operację PersonalData.
       // ======================================================
 
       if (personalChanged) {
@@ -604,12 +505,16 @@ export const useOfflineSync = () => {
 // ============================================================
 
 const executeOperation = async (operation) => {
+
   if (!operation) {
     throw new Error("Brak operacji.");
   }
 
   const { type, endpoint, payload } = operation;
-
+console.log("🚀 EXECUTE OPERATION:", {
+  type,
+  endpoint,
+});
   switch (type) {
     case "POST":
       return api.post(endpoint, payload);
@@ -650,15 +555,13 @@ const handleSuccessfulCV = async (operation, response) => {
 
   await saveCVToDb({
     ...(operation.payload || {}),
+
     ...savedCV,
+
     id: finalId,
+
     isOffline: false,
   });
-
-  // --------------------------------------------------------
-  // Jeżeli CV było TEMP, usuwamy jego lokalny rekord
-  // po otrzymaniu prawdziwego ID.
-  // --------------------------------------------------------
 
   if (
     localId &&
@@ -684,19 +587,24 @@ const handleSuccessfulPersonal = async (operation, response) => {
   const finalId = realId || localId;
 
   // --------------------------------------------------------
-  // Zapisujemy dane zwrócone przez serwer.
+  // Zapisujemy stan zwrócony przez serwer.
   // --------------------------------------------------------
 
   await cachePersonalData({
     ...(operation.payload || {}),
+
     ...savedData,
+
     id: finalId,
+
     isOffline: false,
+
     syncStatus: "synced",
   });
 
   // --------------------------------------------------------
-  // TEMP -> prawdziwe ID
+  // Jeżeli był to lokalny TEMP,
+  // usuwamy lokalny rekord TEMP.
   // --------------------------------------------------------
 
   if (
@@ -709,8 +617,10 @@ const handleSuccessfulPersonal = async (operation, response) => {
   }
 
   // --------------------------------------------------------
-  // Udana synchronizacja oznacza, że wszystkie stare
-  // operacje tego lokalnego rekordu są już niepotrzebne.
+  // KLUCZOWE:
+  //
+  // Udana synchronizacja oznacza, że nie potrzebujemy
+  // żadnej starej operacji dla tego rekordu.
   // --------------------------------------------------------
 
   if (localId) {
@@ -718,7 +628,9 @@ const handleSuccessfulPersonal = async (operation, response) => {
   }
 
   // --------------------------------------------------------
-  // Czyścimy również operacje zapisane już pod prawdziwym ID.
+  // Jeżeli backend nadał prawdziwe ID,
+  // czyścimy również ewentualne operacje zapisane
+  // już pod prawdziwym ID.
   // --------------------------------------------------------
 
   if (realId && String(realId) !== String(localId)) {
