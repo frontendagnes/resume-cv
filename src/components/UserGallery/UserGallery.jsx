@@ -2,9 +2,11 @@ import "./UserGallery.css";
 
 import useImage from "../../hooks/useImage";
 import { useStateValue } from "../../state/StateProvider";
+
 //components
 import GalleryHero from "./GalleryHero/GalleryHero";
 import GalleryList from "./GalleryList";
+
 function UserGallery() {
   const [{ preferences }] = useStateValue();
   const {
@@ -17,9 +19,7 @@ function UserGallery() {
     listLoading,
     setPreview,
   } = useImage();
-
   if (listLoading) return <p>Ładowanie zdjęć...</p>;
-
   return (
     <div className="gallery">
       <GalleryHero

@@ -14,10 +14,10 @@ export { initDB } from "./core";
 
 export {
   cacheCVList,
-  getCachedCVList,
-  saveCVToDb,
-  getCVFromDb,
   deleteCVFromDb,
+  getCachedCVList,
+  getCVFromDb,
+  saveCVToDb
 } from "./cv";
 
 // ============================================================
@@ -25,10 +25,17 @@ export {
 // ============================================================
 
 export {
-  cacheGalleryImages,
-  getCachedGalleryImages,
   cacheGalleryBlob,
+  cacheGalleryImages,
+  cleanupGalleryBlobIfUnused,
+  deleteCachedGalleryBlob,
+  deleteGalleryImageMetadata,
   getCachedGalleryBlob,
+  getCachedGalleryImages,
+  isGalleryImageDeleted,
+  isGalleryImageInGallery,
+  isGalleryImageReferenced,
+  isGalleryImageUsedInCV
 } from "./gallery";
 
 // ============================================================
@@ -38,13 +45,13 @@ export {
 export {
   cachePersonalData,
   cacheServerPersonalData,
+  deletePersonalDataFromDb,
   getCachedPersonalData,
   isPersonalDataInitialized,
   markPersonalDataInitialized,
-  removePersonalOperationsAlreadySynced,
   removeInvalidPersonalPostOperations,
-  removePersonalOperationsFromQueue,
-  deletePersonalDataFromDb,
+  removePersonalOperationsAlreadySynced,
+  removePersonalOperationsFromQueue
 } from "./personal";
 
 // ============================================================
@@ -53,12 +60,13 @@ export {
 
 export {
   addToSyncQueue,
-  getSyncQueue,
-  getPendingFromDb,
-  updateSyncQueueItem,
-  removeFromPendingDb,
-  removeCVOperationsFromQueue,
   clearSyncQueue,
+  getPendingFromDb,
+  getSyncQueue,
   normalizeCVSaveOperationsInQueue,
+  removeCVOperationsFromQueue,
   removeCVQueueOperationIfUnchanged,
+  removeFromPendingDb,
+  updateSyncQueueItem
 } from "./syncQueue";
+

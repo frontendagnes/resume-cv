@@ -1,18 +1,16 @@
 import "./ImageItem.css";
 
-import { useStateValue } from "../../state/StateProvider.jsx";
-import useAvatarActions from "../../hooks/useAvatarActions.jsx";
-import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
-import { useOnlineStatus } from "../../hooks/useOnlineStatus";
-import { ALERT_ERROR } from "../../state/actionTypes.js";
-
-// MUI
-import DeleteIcon from "@mui/icons-material/Delete";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
-
+// MUI
+import DeleteIcon from "@mui/icons-material/Delete";
+import useAvatarActions from "../../hooks/useAvatarActions.jsx";
+import { useOnlineStatus } from "../../hooks/useOnlineStatus";
+import { ALERT_ERROR } from "../../state/actionTypes.js";
+import { useStateValue } from "../../state/StateProvider.jsx";
 // Components
 import Tooltip from "../Tooltip/Tooltip";
+import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
 
 function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
   const [{ user }, dispatch] = useStateValue();
@@ -41,6 +39,13 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
     });
   };
 
+  const handleSelectKeyDown = (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+
+    e.preventDefault();
+    handleSelect();
+  };
+
   // ============================================================
   // USTAWIANIE AVATARA
   // ============================================================
@@ -65,7 +70,9 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
       className={`gallery__item ${isSelected ? "selected" : ""} ${
         isAvatar ? "is-avatar" : ""
       }`}
+      tabIndex={0}
       onClick={handleSelect}
+      onKeyDown={handleSelectKeyDown}
     >
       {isAvatar && (
         <div className="avatar-badge">

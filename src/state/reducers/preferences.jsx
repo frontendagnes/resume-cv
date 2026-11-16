@@ -1,4 +1,4 @@
-import { SET_PREFERENCES, DELETE_PREFERENCES } from "../actionTypes";
+import {DELETE_PREFERENCES, SET_PREFERENCES  } from "../actionTypes";
 
 export const initialStatePreferences = {
   defaultPersonalId: null,
@@ -11,7 +11,7 @@ export const initialStatePreferences = {
   defaultImageUrl: null,
 };
 
-export const preferencesReducer = (state = initialUserState, action) => {
+export const preferencesReducer = (state = initialStatePreferences, action) => {
   switch (action.type) {
     case SET_PREFERENCES:
       return {

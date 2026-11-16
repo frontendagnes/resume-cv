@@ -1,14 +1,15 @@
 // Step1 - image selection
+// biome-ignore assist/source/organizeImports: imports are intentionally grouped by section
 import { useCallback } from "react"; // Dodano useCallback
-import "./Step.css";
-import { useStateValue } from "../../state/StateProvider";
-import useImage from "../../hooks/useImage";
 //mui
 import ImageIcon from "@mui/icons-material/Image";
+import useImage from "../../hooks/useImage";
+import { useStateValue } from "../../state/StateProvider";
+import "./Step.css";
 //components
-import GalleryList from "../UserGallery/GalleryList";
-import UploadImageCompact from "../UploadImageCompact/UploadImageCompact";
 import ButtonApp from "../ButtonApp/ButtonApp";
+import UploadImageCompact from "../UploadImageCompact/UploadImageCompact";
+import GalleryList from "../UserGallery/GalleryList";
 import Step1Header from "./SubComponents/Step1Header";
 
 function StepImage({ onSelectedImage, formData }) {
@@ -58,7 +59,7 @@ function StepImage({ onSelectedImage, formData }) {
           variant="secondary"
           style={{ marginBottom: "15px" }}
           className="defaultBtn"
-          startIcon={<ImageIcon color="secondary"/>}
+          startIcon={<ImageIcon color="secondary" />}
         />
       )}
 

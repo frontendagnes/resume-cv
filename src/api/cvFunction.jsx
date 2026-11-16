@@ -1,15 +1,13 @@
 //cvFunction.jsx
-
 import api from "../api/api";
-
 import {
-  cacheCVList,
-  getCachedCVList,
   addToSyncQueue,
-  saveCVToDb,
-  getCVFromDb,
+  cacheCVList,
   deleteCVFromDb,
+  getCachedCVList,
+  getCVFromDb,
   removeCVOperationsFromQueue,
+  saveCVToDb,
 } from "./db";
 
 // ============================================================
@@ -411,7 +409,10 @@ export const getFullCV = async (id) => {
 
     return cvData;
   } catch (error) {
-    console.warn(`🔴 Offline: Pobieram pełne CV (ID: ${id}) z IndexedDB...`);
+    console.warn(
+      `🔴 Offline: Pobieram pełne CV (ID: ${id}) z IndexedDB...`,
+      error.message,
+    );
 
     try {
       const cachedCv =

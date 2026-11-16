@@ -1,5 +1,5 @@
 const DB_NAME = "CV_Maker_DB";
-const DB_VERSION = 12;
+const DB_VERSION = 13;
 
 export const initDB = () => {
   return new Promise((resolve, reject) => {
@@ -27,7 +27,9 @@ export const initDB = () => {
       if (!db.objectStoreNames.contains("gallery_blobs")) {
         db.createObjectStore("gallery_blobs", { keyPath: "id" });
       }
-
+      if (!db.objectStoreNames.contains("gallery_deleted")) {
+        db.createObjectStore("gallery_deleted", { keyPath: "id" });
+      }
       if (!db.objectStoreNames.contains("sync_queue")) {
         db.createObjectStore("sync_queue", { autoIncrement: true });
       }
