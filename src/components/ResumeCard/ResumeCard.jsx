@@ -1,37 +1,53 @@
 import "./ResumeCard.css";
-//mui
-import { IconButton } from "@mui/material";
-import VisibilityIcon from "@mui/icons-material/Visibility";
-import EditIcon from "@mui/icons-material/Edit";
-import DeleteIcon from "@mui/icons-material/Delete";
+
+// MUI
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import { IconButton } from "@mui/material";
 import Avatar from "@mui/material/Avatar";
-//componenrs
+
+// Hooks
+import useGalleryImage from "../../hooks/useGalleryImage";
+
+// Components
 import Tooltip from "../Tooltip/Tooltip";
+
 const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
-  const imageSource =
+  const imagePath =
     cv.imagePath ||
     cv.previewUrl ||
     cv.image_path ||
     cv.selectedImage?.previewUrl ||
+    cv.selectedImage?.imagePath ||
     cv.selectedImage?.image_path;
 
-    const formatDate = (dateString) => {
-      const date = new Date(dateString);
-      return date.toLocaleDateString("pl-PL", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    }
+  const imageId = cv.imageId ?? cv.selectedImage?.id;
+
+  const { imageSrc, handleImageError } = useGalleryImage(imageId, imagePath, {
+    fallbackOnError: true,
+  });
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+
+    return date.toLocaleDateString("pl-PL", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
   return (
     <div className="resumeCard">
       <div className="resumeCard__info">
         <div className="resumeCard__header">
           <h3>{cv.title || "Bez tytułu"}</h3>
         </div>
+
         <span className="resumeCard__name">
           {cv.firstName} {cv.lastName}
         </span>
@@ -42,16 +58,18 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
               <strong>Stanowisko: </strong>{" "}
               {cv.targetPosition || "Nie określono"}
             </p>
+
             <p className="resumeCard__date">
-              {/* Dodano: {new Date(cv.createdAt).toLocaleDateString()} */}
               Dodano: {formatDate(cv.createdAt)}
             </p>
           </div>
-          {imageSource ? (
+
+          {imageSrc ? (
             <img
-              src={imageSource}
+              src={imageSrc}
               alt="Zdjęcie z CV"
               className="resumeCard__photo"
+              onError={handleImageError}
             />
           ) : (
             <Avatar
@@ -60,7 +78,6 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
                 height: 65,
                 position: "relative",
                 overflow: "hidden",
-                // Siłowe wyśrodkowanie kontenera
                 display: "inline-flex !important",
                 alignItems: "center !important",
                 justifyContent: "center !important",
@@ -80,6 +97,7 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
             <VisibilityIcon />
           </IconButton>
         </Tooltip>
+
         <Tooltip text="Edytuj">
           <IconButton
             className="action-btn edit"
@@ -89,6 +107,7 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
             <EditIcon />
           </IconButton>
         </Tooltip>
+
         <Tooltip text="Kopiuj">
           <IconButton
             className="action-btn view"
@@ -98,6 +117,7 @@ const ResumeCard = ({ cv, onPreview, onEdit, onDelete, onCopy }) => {
             <ContentCopyIcon />
           </IconButton>
         </Tooltip>
+
         <Tooltip text="Usuń">
           <IconButton
             className="action-btn delete"

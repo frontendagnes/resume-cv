@@ -1,9 +1,16 @@
 import CloseIcon from "@mui/icons-material/Close";
 import ButtonApp from "../../ButtonApp/ButtonApp";
+import useGalleryImage from "../../../hooks/useGalleryImage";
+
 function Step1Header({ formData, clearSelection }) {
+  const imageId = formData.selectedImage?.id;
+  const imagePath = formData.selectedImage?.imagePath;
+
+  const { imageSrc } = useGalleryImage(imageId, imagePath);
+
   return (
     <div className="step1__header">
-      {!formData.selectedImage?.id ? (
+      {!imageId ? (
         <p className="step-info">
           Wybierz zdjęcie ze swojej galerii lub wgraj nowe. Możesz też pominąć
           ten krok, aby stworzyć CV bez zdjęcia.
@@ -11,9 +18,9 @@ function Step1Header({ formData, clearSelection }) {
       ) : (
         <div className="step1__selected-info">
           <span>Wybrano zdjęcie do dokumentu</span>
-          {formData.selectedImage?.imagePath && (
-            <img src={formData.selectedImage?.imagePath} />
-          )}
+
+          {imageSrc && <img src={imageSrc} alt="Wybrane zdjęcie do CV" />}
+
           <ButtonApp
             onClick={clearSelection}
             text="Usuń z CV"

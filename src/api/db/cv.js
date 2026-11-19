@@ -1,4 +1,3 @@
-//cv.js
 import { initDB } from "./core";
 import { getTimestamp, normalizeDate } from "./utils";
 
@@ -9,48 +8,13 @@ import { getTimestamp, normalizeDate } from "./utils";
 export const cacheCVList = async (list) => {
   const db = await initDB();
 
+  const safeList = Array.isArray(list) ? list : [];
+
   return new Promise((resolve, reject) => {
     const tx = db.transaction("cv_list", "readwrite");
     const store = tx.objectStore("cv_list");
 
-    const safeList = Array.isArray(list) ? list : [];
-
-    for (const item of safeList) {
-      const id = item?.id || item?._id;
-
-      if (!id) {
-        continue;
-      }
-
-      const request = store.get(id);
-
-      request.onsuccess = () => {
-        const existing = request.result;
-
-        // Jeżeli lokalnie mamy pełne CV,
-        // nie nadpisujemy go skróconym rekordem z /cv-list.
-        if (!existing || !existing.experience) {
-          store.put({
-            ...item,
-            id,
-          });
-
-          return;
-        }
-
-        store.put({
-          ...existing,
-          ...item,
-          id,
-          createdAt: existing.createdAt || item.createdAt,
-          updatedAt: item.updatedAt || existing.updatedAt,
-          isOffline:
-            typeof existing.isOffline !== "undefined"
-              ? existing.isOffline
-              : item.isOffline,
-        });
-      };
-    }
+    const request = store.getAll();
 
     tx.oncomplete = () => {
       resolve(true);
@@ -58,6 +22,138 @@ export const cacheCVList = async (list) => {
 
     tx.onerror = (event) => {
       reject(event.target.error);
+    };
+
+    tx.onabort = (event) => {
+      reject(
+        event.target.error ||
+          new Error("Transakcja cacheCVList została przerwana."),
+      );
+    };
+
+    request.onerror = (event) => {
+      reject(event.target.error);
+    };
+
+    request.onsuccess = () => {
+      try {
+        const existingList = Array.isArray(request.result)
+          ? request.result
+          : [];
+
+        // --------------------------------------------------------
+        // 1. Przygotowanie aktualnej listy z serwera
+        // --------------------------------------------------------
+
+        const serverById = new Map();
+
+        for (const item of safeList) {
+          const id = item?.id ?? item?._id;
+
+          if (id === undefined || id === null || id === "") {
+            continue;
+          }
+
+          serverById.set(String(id), {
+            id,
+            item,
+          });
+        }
+
+        // --------------------------------------------------------
+        // 2. Indeks istniejących rekordów lokalnych
+        // --------------------------------------------------------
+
+        const existingById = new Map();
+
+        for (const existing of existingList) {
+          const id = existing?.id;
+
+          if (id === undefined || id === null) {
+            continue;
+          }
+
+          existingById.set(String(id), existing);
+        }
+
+        // --------------------------------------------------------
+        // 3. Usuwanie lokalnych rekordów nieobecnych na serwerze
+        // --------------------------------------------------------
+
+        for (const existing of existingList) {
+          const localId = existing?.id;
+
+          if (localId === undefined || localId === null) {
+            continue;
+          }
+
+          const normalizedId = String(localId);
+          const serverRecord = serverById.get(normalizedId);
+
+          // Rekord nie istnieje już na serwerze.
+          if (!serverRecord) {
+            const isTemporary = normalizedId.startsWith("temp_");
+            const isOffline = existing.isOffline === true;
+
+            // Chronimy CV utworzone lokalnie lub oczekujące
+            // na synchronizację.
+            if (!isTemporary && !isOffline) {
+              store.delete(localId);
+
+              console.log(
+                `🗑️ Usunięto nieaktualne CV ${normalizedId} z IndexedDB.`,
+              );
+            }
+
+            continue;
+          }
+
+          // Ten sam identyfikator może występować jako liczba
+          // albo tekst. Usuwamy stary klucz, jeśli typ się różni.
+          if (localId !== serverRecord.id) {
+            store.delete(localId);
+          }
+        }
+
+        // --------------------------------------------------------
+        // 4. Dodawanie i aktualizowanie rekordów z serwera
+        // --------------------------------------------------------
+
+        for (const [normalizedId, serverRecord] of serverById) {
+          const { id, item } = serverRecord;
+
+          const existing = existingById.get(normalizedId);
+
+          // Brak lokalnego rekordu lub brak pełnych danych CV.
+          if (!existing || !existing.experience) {
+            store.put({
+              ...item,
+              id,
+            });
+
+            continue;
+          }
+
+          // Zachowujemy pełne lokalne dane CV,
+          // aktualizując metadane otrzymane z serwera.
+          store.put({
+            ...existing,
+            ...item,
+            id,
+
+            createdAt: existing.createdAt || item.createdAt,
+
+            updatedAt: item.updatedAt || existing.updatedAt,
+
+            isOffline:
+              typeof existing.isOffline !== "undefined"
+                ? existing.isOffline
+                : item.isOffline,
+          });
+        }
+      } catch (error) {
+        reject(error);
+      }
     };
   });
 };
@@ -243,24 +339,34 @@ export const getCVFromDb = async (id) => {
 // ============================================================
 
 export const deleteCVFromDb = async (id) => {
-  if (!id) {
+  if (id === undefined || id === null || id === "") {
     return false;
   }
 
   const db = await initDB();
+  const normalizedId = String(id);
 
   return new Promise((resolve, reject) => {
     const tx = db.transaction("cv_list", "readwrite");
     const store = tx.objectStore("cv_list");
 
-    const request = store.delete(id);
+    let deletedCount = 0;
+
+    const request = store.getAll();
 
     request.onsuccess = () => {
-      if (typeof id === "string" && /^\d+$/.test(id)) {
-        const numericId = Number(id);
+      const records = Array.isArray(request.result)
+        ? request.result
+        : [];
 
-        if (numericId !== id) {
-          store.delete(numericId);
+      for (const record of records) {
+        if (
+          record?.id !== undefined &&
+          record?.id !== null &&
+          String(record.id) === normalizedId
+        ) {
+          store.delete(record.id);
+          deletedCount++;
         }
       }
     };
@@ -270,13 +376,22 @@ export const deleteCVFromDb = async (id) => {
     };
 
     tx.oncomplete = () => {
-      console.log(`🗑️ CV ${id} usunięte z IndexedDB.`);
+      console.log(
+        `🗑️ Usuwanie CV ${normalizedId} z IndexedDB. Usunięte rekordy: ${deletedCount}`,
+      );
 
-      resolve(true);
+      resolve(deletedCount > 0);
     };
 
     tx.onerror = (event) => {
       reject(event.target.error);
+    };
+
+    tx.onabort = (event) => {
+      reject(
+        event.target.error ||
+          new Error("Transakcja usuwania CV została przerwana."),
+      );
     };
   });
 };

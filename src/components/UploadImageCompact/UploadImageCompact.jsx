@@ -4,7 +4,9 @@ import useImage from "../../hooks/useImage";
 import CheckIcon from "@mui/icons-material/Check";
 import CloseIcon from "@mui/icons-material/Close";
 import { IconButton } from "@mui/material";
-function UploadImageCompact({ onUploaded }) {
+//components
+import Tooltip from "../Tooltip/Tooltip.jsx";
+function UploadImageCompact({ onUploaded, isOnline }) {
   const { handleImageChange, handleSubmit, preview, clearPreview, loading } =
     useImage();
 
@@ -16,18 +18,29 @@ function UploadImageCompact({ onUploaded }) {
 
   return (
     <div className="uploadImageCompact">
-      <div className="uploadImageCompact-input">
-        <input
-          type="file"
-          accept="image/*"
-          id="file-upload"
-          className="input-hidden"
-          onChange={handleImageChange}
-        />
-        <label htmlFor="file-upload" className="compact-upload-btn">
-          + Dodaj zdjęcie
-        </label>
-      </div>
+      <Tooltip
+        text={
+          loading
+            ? "Trwa przesyłanie zdjęcia..."
+            : !isOnline
+              ? "Brak połączenia z internetem. Spróbuj ponownie później."
+              : ""
+        }
+      >
+        <div className="uploadImageCompact-input">
+          <input
+            type="file"
+            accept="image/*"
+            id="file-upload"
+            className="input-hidden"
+            onChange={handleImageChange}
+            disabled={loading || !isOnline}
+          />
+          <label htmlFor="file-upload" className="compact-upload-btn">
+            + Dodaj zdjęcie
+          </label>
+        </div>
+      </Tooltip>
       {preview && (
         <img src={preview} alt="preview" className="compact-preview" />
       )}
@@ -51,7 +64,6 @@ function UploadImageCompact({ onUploaded }) {
               "&:hover": {
                 backgroundColor: "var(--error-bg)",
               },
-
             }}
           >
             <CloseIcon />

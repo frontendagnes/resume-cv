@@ -1,5 +1,4 @@
 // src/api/authFunctions.jsx
-
 import api from "./api";
 import { ALERT_LOGOUT, DELETE_USER } from "../state/actionTypes";
 

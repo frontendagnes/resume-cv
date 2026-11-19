@@ -1,7 +1,8 @@
 import { forwardRef } from "react";
 import { CLOSE_DIALOG } from "../../state/actionTypes";
 import { useStateValue } from "../../state/StateProvider";
-//mui
+
+// MUI
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
@@ -28,7 +29,6 @@ export default function AlertDialogSlide() {
       keepMounted
       onClose={handleClose}
       aria-describedby="alert-dialog-slide-description"
-      // Stylizacja kontenera Dialogu
       PaperProps={{
         sx: {
           borderRadius: "var(--radius)",
@@ -52,14 +52,17 @@ export default function AlertDialogSlide() {
       <DialogContent>
         <DialogContentText
           id="alert-dialog-slide-description"
-          sx={{ color: "var(--text-muted)", fontSize: "0.95rem" }}
+          sx={{
+            color: "var(--text-muted)",
+            fontSize: "0.95rem",
+            whiteSpace: "pre-line",
+          }}
         >
           {dialog.content}
         </DialogContentText>
       </DialogContent>
 
       <DialogActions sx={{ padding: "16px 24px" }}>
-        {/* Przycisk NIE - styl typu outline */}
         <Button
           onClick={handleClose}
           sx={{
@@ -75,7 +78,6 @@ export default function AlertDialogSlide() {
           Nie
         </Button>
 
-        {/* Przycisk TAK - główny akcent aplikacji */}
         <Button
           onClick={dialog.actions}
           variant="contained"

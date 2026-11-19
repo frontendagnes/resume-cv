@@ -95,9 +95,7 @@ export const isGalleryImageDeleted = async (id) => {
       tx.onabort = (event) => {
         reject(
           event.target.error ||
-            new Error(
-              "Odczyt rejestru usuniętych zdjęć został przerwany.",
-            ),
+            new Error("Odczyt rejestru usuniętych zdjęć został przerwany."),
         );
       };
     });
@@ -395,61 +393,22 @@ export const cacheGalleryBlob = async (id, blob) => {
     const db = await initDB();
 
     return await new Promise((resolve, reject) => {
-      // Sprawdzamy rejestr usuniętych zdjęć oraz referencje
-      // w tej samej transakcji, w której zapisujemy Bloba.
-      //
-      // Dzięki temu usunięcie zdjęcia nie może zostać
-      // przeoczone pomiędzy sprawdzeniem a zapisem.
-
       const tx = db.transaction(
-        ["gallery_deleted", "gallery_blobs", "gallery_images", "cv_list"],
+        ["gallery_deleted", "gallery_blobs"],
         "readwrite",
       );
 
       const deletedStore = tx.objectStore("gallery_deleted");
       const blobStore = tx.objectStore("gallery_blobs");
-      const imageStore = tx.objectStore("gallery_images");
-      const cvStore = tx.objectStore("cv_list");
 
       const deletedRequest = deletedStore.get(normalizedId);
-      const imagesRequest = imageStore.getAll();
-      const cvsRequest = cvStore.getAll();
 
-      let deletedRecord;
-      let images = null;
-      let cvs = null;
-      let finished = false;
+      let saved = false;
 
-      const trySave = () => {
-        if (
-          finished ||
-          deletedRecord === undefined ||
-          images === null ||
-          cvs === null
-        ) {
-          return;
-        }
-
-        finished = true;
-
-        const isDeleted = Boolean(deletedRecord);
-
-        const isInGallery = images.some(
-          (image) => normalizeImageId(image?.id || image?._id) === normalizedId,
-        );
-
-        const isUsedInCV = cvs.some(
-          (cv) => normalizeImageId(cv?.selectedImage?.id) === normalizedId,
-        );
-
-        const isDefault = isDefaultImage(normalizedId);
-
-        // Zdjęcie usunięte z galerii może zachować Blob,
-        // jeśli nadal jest wykorzystywane przez CV
-        // lub ustawienia domyślne.
-
-        if (isDeleted && !isInGallery && !isUsedInCV && !isDefault) {
-          resolve(false);
+      deletedRequest.onsuccess = () => {
+        // Zdjęcie zostało usunięte.
+        // Nie pozwalamy na ponowne zapisanie jego Bloba.
+        if (deletedRequest.result) {
           return;
         }
 
@@ -460,39 +419,16 @@ export const cacheGalleryBlob = async (id, blob) => {
           type: blob.type,
           cachedAt: new Date().toISOString(),
         });
-      };
 
-      deletedRequest.onsuccess = () => {
-        deletedRecord = deletedRequest.result || null;
-        trySave();
-      };
-
-      imagesRequest.onsuccess = () => {
-        images = imagesRequest.result || [];
-        trySave();
-      };
-
-      cvsRequest.onsuccess = () => {
-        cvs = cvsRequest.result || [];
-        trySave();
+        saved = true;
       };
 
       deletedRequest.onerror = (event) => {
         reject(event.target.error);
       };
 
-      imagesRequest.onerror = (event) => {
-        reject(event.target.error);
-      };
-
-      cvsRequest.onerror = (event) => {
-        reject(event.target.error);
-      };
-
       tx.oncomplete = () => {
-        // Jeśli zapis został pominięty, wynik pozostaje false.
-        // Jeśli blobStore.put został wykonany, zapis się powiódł.
-        resolve(!!finished);
+        resolve(saved);
       };
 
       tx.onerror = (event) => {
@@ -513,6 +449,135 @@ export const cacheGalleryBlob = async (id, blob) => {
   }
 };
 
+// export const cacheGalleryBlob = async (id, blob) => {
+//   try {
+//     const normalizedId = normalizeImageId(id);
+
+//     if (!normalizedId || !(blob instanceof Blob)) {
+//       return false;
+//     }
+
+//     const db = await initDB();
+
+//     return await new Promise((resolve, reject) => {
+//       // Sprawdzamy rejestr usuniętych zdjęć oraz referencje
+//       // w tej samej transakcji, w której zapisujemy Bloba.
+//       //
+//       // Dzięki temu usunięcie zdjęcia nie może zostać
+//       // przeoczone pomiędzy sprawdzeniem a zapisem.
+
+//       const tx = db.transaction(
+//         ["gallery_deleted", "gallery_blobs", "gallery_images", "cv_list"],
+//         "readwrite",
+//       );
+
+//       const deletedStore = tx.objectStore("gallery_deleted");
+//       const blobStore = tx.objectStore("gallery_blobs");
+//       const imageStore = tx.objectStore("gallery_images");
+//       const cvStore = tx.objectStore("cv_list");
+
+//       const deletedRequest = deletedStore.get(normalizedId);
+//       const imagesRequest = imageStore.getAll();
+//       const cvsRequest = cvStore.getAll();
+
+//       let deletedRecord;
+//       let images = null;
+//       let cvs = null;
+//       let finished = false;
+
+//       const trySave = () => {
+//         if (
+//           finished ||
+//           deletedRecord === undefined ||
+//           images === null ||
+//           cvs === null
+//         ) {
+//           return;
+//         }
+
+//         finished = true;
+
+//         const isDeleted = Boolean(deletedRecord);
+
+//         const isInGallery = images.some(
+//           (image) => normalizeImageId(image?.id || image?._id) === normalizedId,
+//         );
+
+//         const isUsedInCV = cvs.some(
+//           (cv) => normalizeImageId(cv?.selectedImage?.id) === normalizedId,
+//         );
+
+//         const isDefault = isDefaultImage(normalizedId);
+
+//         // Zdjęcie usunięte z galerii może zachować Blob,
+//         // jeśli nadal jest wykorzystywane przez CV
+//         // lub ustawienia domyślne.
+
+//         if (isDeleted && !isInGallery && !isUsedInCV && !isDefault) {
+//           resolve(false);
+//           return;
+//         }
+
+//         blobStore.put({
+//           id: normalizedId,
+//           blob,
+//           size: blob.size,
+//           type: blob.type,
+//           cachedAt: new Date().toISOString(),
+//         });
+//       };
+
+//       deletedRequest.onsuccess = () => {
+//         deletedRecord = deletedRequest.result || null;
+//         trySave();
+//       };
+
+//       imagesRequest.onsuccess = () => {
+//         images = imagesRequest.result || [];
+//         trySave();
+//       };
+
+//       cvsRequest.onsuccess = () => {
+//         cvs = cvsRequest.result || [];
+//         trySave();
+//       };
+
+//       deletedRequest.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+
+//       imagesRequest.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+
+//       cvsRequest.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+
+//       tx.oncomplete = () => {
+//         // Jeśli zapis został pominięty, wynik pozostaje false.
+//         // Jeśli blobStore.put został wykonany, zapis się powiódł.
+//         resolve(!!finished);
+//       };
+
+//       tx.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+
+//       tx.onabort = (event) => {
+//         reject(
+//           event.target.error ||
+//             new Error("Transakcja zapisu Bloba została przerwana."),
+//         );
+//       };
+//     });
+//   } catch (err) {
+//     console.error("Błąd zapisu pliku zdjęcia do IndexedDB:", err);
+
+//     return false;
+//   }
+// };
+
 // ============================================================
 // ODCZYT PLIKU ZDJĘCIA Z INDEXEDDB
 // ============================================================
@@ -528,20 +593,50 @@ export const getCachedGalleryBlob = async (id) => {
     const db = await initDB();
 
     return await new Promise((resolve, reject) => {
-      const tx = db.transaction("gallery_blobs", "readonly");
-      const store = tx.objectStore("gallery_blobs");
-      const request = store.get(normalizedId);
+      const tx = db.transaction(
+        ["gallery_deleted", "gallery_blobs"],
+        "readonly",
+      );
 
-      request.onsuccess = () => {
-        resolve(request.result?.blob || null);
+      const deletedStore = tx.objectStore("gallery_deleted");
+      const blobStore = tx.objectStore("gallery_blobs");
+
+      const deletedRequest = deletedStore.get(normalizedId);
+
+      let result = null;
+
+      deletedRequest.onsuccess = () => {
+        if (deletedRequest.result) {
+          return;
+        }
+
+        const blobRequest = blobStore.get(normalizedId);
+
+        blobRequest.onsuccess = () => {
+          result = blobRequest.result?.blob || null;
+        };
+
+        blobRequest.onerror = (event) => {
+          reject(event.target.error);
+        };
       };
 
-      request.onerror = (event) => {
+      deletedRequest.onerror = (event) => {
         reject(event.target.error);
+      };
+
+      tx.oncomplete = () => {
+        resolve(result);
       };
 
       tx.onerror = (event) => {
         reject(event.target.error);
+      };
+
+      tx.onabort = (event) => {
+        reject(
+          event.target.error || new Error("Odczyt Bloba został przerwany."),
+        );
       };
     });
   } catch (err) {
@@ -550,6 +645,40 @@ export const getCachedGalleryBlob = async (id) => {
     return null;
   }
 };
+
+// export const getCachedGalleryBlob = async (id) => {
+//   try {
+//     const normalizedId = normalizeImageId(id);
+
+//     if (!normalizedId) {
+//       return null;
+//     }
+
+//     const db = await initDB();
+
+//     return await new Promise((resolve, reject) => {
+//       const tx = db.transaction("gallery_blobs", "readonly");
+//       const store = tx.objectStore("gallery_blobs");
+//       const request = store.get(normalizedId);
+
+//       request.onsuccess = () => {
+//         resolve(request.result?.blob || null);
+//       };
+
+//       request.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+
+//       tx.onerror = (event) => {
+//         reject(event.target.error);
+//       };
+//     });
+//   } catch (err) {
+//     console.error("Błąd odczytu pliku zdjęcia z IndexedDB:", err);
+
+//     return null;
+//   }
+// };
 
 // ============================================================
 // USUWANIE BLOB Z INDEXEDDB
@@ -569,7 +698,13 @@ export const deleteCachedGalleryBlob = async (id) => {
       const tx = db.transaction("gallery_blobs", "readwrite");
       const store = tx.objectStore("gallery_blobs");
 
+      // Usuwamy Blob zapisany pod kluczem tekstowym.
       store.delete(normalizedId);
+
+      // Usuwamy również starszy zapis pod kluczem liczbowym.
+      if (/^\d+$/.test(normalizedId)) {
+        store.delete(Number(normalizedId));
+      }
 
       tx.oncomplete = () => resolve(true);
 
@@ -588,7 +723,6 @@ export const deleteCachedGalleryBlob = async (id) => {
     return false;
   }
 };
-
 // ============================================================
 // USUWANIE BLOB, JEŚLI NIE MA JUŻ ŻADNYCH REFERENCJI
 // ============================================================
@@ -696,7 +830,6 @@ export const cleanupGalleryBlobIfUnused = async (id) => {
     return false;
   }
 };
-
 // ============================================================
 // USUWANIE METADANYCH ZDJĘCIA Z GALERII
 // ============================================================
@@ -711,31 +844,41 @@ export const deleteGalleryImageMetadata = async (id) => {
 
     const db = await initDB();
 
-    // Usuwamy metadane i zapisujemy trwałe oznaczenie
-    // usunięcia w jednej transakcji.
-
-    const deleted = await new Promise((resolve, reject) => {
+    return await new Promise((resolve, reject) => {
       const tx = db.transaction(
-        ["gallery_images", "gallery_deleted"],
+        ["gallery_images", "gallery_deleted", "gallery_blobs"],
         "readwrite",
       );
 
       const imageStore = tx.objectStore("gallery_images");
       const deletedStore = tx.objectStore("gallery_deleted");
+      const blobStore = tx.objectStore("gallery_blobs");
 
-      // Obsługa ID tekstowego i numerycznego.
+      // Usuwamy metadane pod kluczem tekstowym.
       imageStore.delete(normalizedId);
 
+      // Usuwamy również starsze metadane pod kluczem liczbowym.
       if (/^\d+$/.test(normalizedId)) {
         imageStore.delete(Number(normalizedId));
       }
 
+      // Bezwarunkowo usuwamy Blob pod kluczem tekstowym.
+      blobStore.delete(normalizedId);
+
+      // Usuwamy również Blob zapisany pod kluczem liczbowym.
+      if (/^\d+$/.test(normalizedId)) {
+        blobStore.delete(Number(normalizedId));
+      }
+
+      // Zapisujemy trwałe oznaczenie usunięcia.
       deletedStore.put({
         id: normalizedId,
         deletedAt: new Date().toISOString(),
       });
 
-      tx.oncomplete = () => resolve(true);
+      tx.oncomplete = () => {
+        resolve(true);
+      };
 
       tx.onerror = (event) => {
         reject(event.target.error);
@@ -744,165 +887,13 @@ export const deleteGalleryImageMetadata = async (id) => {
       tx.onabort = (event) => {
         reject(
           event.target.error ||
-            new Error("Transakcja usuwania metadanych została przerwana."),
+            new Error("Transakcja usuwania zdjęcia została przerwana."),
         );
       };
     });
-
-    if (!deleted) {
-      return false;
-    }
-
-    // Po usunięciu metadanych sprawdzamy,
-    // czy Blob jest jeszcze potrzebny CV lub preferencjom.
-
-    await cleanupGalleryBlobIfUnused(normalizedId);
-
-    return true;
   } catch (err) {
     console.error("Błąd usuwania metadanych zdjęcia z galerii:", err);
 
     return false;
   }
 };
-
-
-// //gallery.js
-// import { initDB } from "./core";
-
-// // ============================================================
-// // 10. GALERIA
-// // ============================================================
-
-// // ZAPIS METADANYCH ZDJĘĆ
-// export const cacheGalleryImages = async (images) => {
-//   try {
-//     const db = await initDB();
-
-//     return new Promise((resolve, reject) => {
-//       const tx = db.transaction("gallery_images", "readwrite");
-
-//       const store = tx.objectStore("gallery_images");
-
-//       store.clear();
-
-//       const list = Array.isArray(images) ? images : [images];
-
-//       list.forEach((img, idx) => {
-//         const item = {
-//           ...img,
-//           id: img.id || img._id || `img_${idx}`,
-//         };
-
-//         store.put(item);
-//       });
-
-//       tx.oncomplete = () => {
-//         resolve(true);
-//       };
-
-//       tx.onerror = (event) => {
-//         reject(event.target.error);
-//       };
-//     });
-//   } catch (err) {
-//     console.error("Błąd zapisu galerii do IndexedDB:", err);
-
-//     return false;
-//   }
-// };
-
-// // ODCZYT METADANYCH ZDJĘĆ
-// export const getCachedGalleryImages = async () => {
-//   try {
-//     const db = await initDB();
-
-//     return new Promise((resolve, reject) => {
-//       const tx = db.transaction("gallery_images", "readonly");
-
-//       const store = tx.objectStore("gallery_images");
-
-//       const request = store.getAll();
-
-//       request.onsuccess = () => {
-//         resolve(request.result || []);
-//       };
-
-//       request.onerror = (event) => {
-//         reject(event.target.error);
-//       };
-//     });
-//   } catch (err) {
-//     console.error("Błąd odczytu galerii z IndexedDB:", err);
-
-//     return [];
-//   }
-// };
-
-// // ============================================================
-// // ZAPIS PLIKU ZDJĘCIA JAKO BLOB
-// // ============================================================
-
-// export const cacheGalleryBlob = async (id, blob) => {
-//   try {
-//     if (!id || !(blob instanceof Blob)) {
-//       return false;
-//     }
-
-//     const db = await initDB();
-
-//     return new Promise((resolve, reject) => {
-//       const tx = db.transaction("gallery_blobs", "readwrite");
-
-//       const store = tx.objectStore("gallery_blobs");
-
-//       store.put({
-//         id: String(id),
-//         blob,
-//         size: blob.size,
-//         type: blob.type,
-//         cachedAt: new Date().toISOString(),
-//       });
-
-//       tx.oncomplete = () => resolve(true);
-
-//       tx.onerror = (event) => reject(event.target.error);
-//     });
-//   } catch (err) {
-//     console.error("Błąd zapisu pliku zdjęcia do IndexedDB:", err);
-
-//     return false;
-//   }
-// };
-
-// // ============================================================
-// // ODCZYT PLIKU ZDJĘCIA Z INDEXEDDB
-// // ============================================================
-
-// export const getCachedGalleryBlob = async (id) => {
-//   try {
-//     if (!id) return null;
-
-//     const db = await initDB();
-
-//     return new Promise((resolve, reject) => {
-//       const tx = db.transaction("gallery_blobs", "readonly");
-
-//       const store = tx.objectStore("gallery_blobs");
-
-//       const request = store.get(String(id));
-
-//       request.onsuccess = () => {
-//         resolve(request.result?.blob || null);
-//       };
-
-//       request.onerror = (event) => {
-//         reject(event.target.error);
-//       };
-//     });
-//   } catch (err) {
-//     console.error("Błąd odczytu pliku zdjęcia z IndexedDB:", err);
-
-//     return null;
-//   }
-// };

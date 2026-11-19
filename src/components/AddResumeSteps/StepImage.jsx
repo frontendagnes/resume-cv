@@ -1,11 +1,13 @@
 // Step1 - image selection
 // biome-ignore assist/source/organizeImports: imports are intentionally grouped by section
 import { useCallback } from "react"; // Dodano useCallback
+import "./Step.css";
+import useImage from "../../hooks/useImage";
+import useOnlineStatus from "../../hooks/useOnlineStatus";
+import { useStateValue } from "../../state/StateProvider";
+import { ALERT_ERROR } from "../../state/actionTypes";
 //mui
 import ImageIcon from "@mui/icons-material/Image";
-import useImage from "../../hooks/useImage";
-import { useStateValue } from "../../state/StateProvider";
-import "./Step.css";
 //components
 import ButtonApp from "../ButtonApp/ButtonApp";
 import UploadImageCompact from "../UploadImageCompact/UploadImageCompact";
@@ -13,7 +15,8 @@ import GalleryList from "../UserGallery/GalleryList";
 import Step1Header from "./SubComponents/Step1Header";
 
 function StepImage({ onSelectedImage, formData }) {
-  const [{ preferences }] = useStateValue();
+  const [{ preferences }, dispatch] = useStateValue();
+  const isOnline = useOnlineStatus();
   const { handleConfirmDelete: handleDelete, images } = useImage();
 
   // Używamy useCallback, aby referencja funkcji była stała
@@ -26,7 +29,16 @@ function StepImage({ onSelectedImage, formData }) {
     },
     [onSelectedImage],
   );
-
+  const handleCompactImagePick = (imageObj) => {
+    if (!isOnline) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Brak połączenia z internetem. Spróbuj ponownie później.",
+      });
+      return;
+    }
+    handleImagePick(imageObj);
+  };
   const clearSelection = useCallback(() => {
     onSelectedImage((prev) => ({
       ...prev,
@@ -64,8 +76,9 @@ function StepImage({ onSelectedImage, formData }) {
       )}
 
       <UploadImageCompact
+        isOnline={isOnline}
         onUploaded={(img) =>
-          handleImagePick({ id: img.id, imagePath: img.image_path })
+          handleCompactImagePick({ id: img.id, imagePath: img.image_path })
         }
       />
 

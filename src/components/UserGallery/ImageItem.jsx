@@ -98,7 +98,7 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
       <img src={imageSource} alt="User upload" />
 
       <p>
-        Wgrano:{" "}
+        Wgrano:
         {image.uploaded_at
           ? new Date(image.uploaded_at).toLocaleDateString()
           : "Brak daty"}

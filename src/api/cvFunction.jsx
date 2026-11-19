@@ -395,7 +395,7 @@ export const deleteCv = async (id) => {
 
 export const getFullCV = async (id) => {
   try {
-    const fullCv = await api.get(`/cv/${id}`);
+    const fullCv = await api.get(`/cv-full/${id}`);
 
     const cvData = fullCv?.data || fullCv;
 
