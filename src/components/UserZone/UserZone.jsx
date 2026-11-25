@@ -13,7 +13,7 @@ import AccountItem from "./AccountItem.jsx";
 import LogoutItem from "./LogoutItem.jsx";
 
 function UserZone() {
-  const [{ user }, dispatch] = useStateValue();
+  const [{ user, preferences }, dispatch] = useStateValue();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef(null);
 
@@ -26,7 +26,12 @@ function UserZone() {
   return (
     <div className="userZone" ref={menuRef}>
       {/* Trigger: Avatar i Nazwa */}
-      <AvatarName toggleMenu={toggleMenu} user={user} isMenuOpen={isMenuOpen} />
+      <AvatarName
+        toggleMenu={toggleMenu}
+        user={user}
+        preferences={preferences}
+        isMenuOpen={isMenuOpen}
+      />
 
       {/* Rozwijane Menu (Dropdown) */}
       {isMenuOpen && (

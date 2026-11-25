@@ -18,6 +18,7 @@ function UserGallery() {
     uploadLoading, // Zmienione
     listLoading,
     setPreview,
+    deletingImageId,
   } = useImage();
   if (listLoading) return <p>Ładowanie zdjęć...</p>;
   return (
@@ -35,6 +36,7 @@ function UserGallery() {
           images={images}
           handleDelete={handleDelete}
           defaultImageId={preferences.defaultImageId} // Przekazujemy ID domyślnego
+          deletingImageId={deletingImageId} // Przekazujemy ID usuwanego zdjęcia
         />
       </div>
     </div>

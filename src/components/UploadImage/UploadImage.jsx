@@ -1,10 +1,12 @@
 import "./UploadImage.css";
 
 import useOnlineStatus from "../../hooks/useOnlineStatus";
-//mui
+
+// MUI
 import DeleteIcon from "@mui/icons-material/Delete";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import IconButton from "@mui/material/IconButton";
+import CircularProgress from "@mui/material/CircularProgress";
 
 function UploadImage({
   handleSubmit,
@@ -14,19 +16,22 @@ function UploadImage({
   loading,
 }) {
   const isOnline = useOnlineStatus();
+
   const handleRemove = () => {
     onRemove(null);
     document.getElementById("file-upload").value = "";
   };
+
   return (
     <div className="uploadImage">
       <form onSubmit={handleSubmit} className="uploadImage__form">
         {/* 1. SEKCJA WYBORU */}
-        {/* --- WRAPPER Z ANIMACJĄ --- */}
         <div className="uploadImage__sectionSwitcher">
-          {/* SEKCJA ONLINE (Wybór pliku) */}
+          {/* SEKCJA ONLINE */}
           <div
-            className={`uploadImage__inputSection ${isOnline ? "is-visible" : ""}`}
+            className={`uploadImage__inputSection ${
+              isOnline ? "is-visible" : ""
+            }`}
           >
             <input
               type="file"
@@ -35,14 +40,19 @@ function UploadImage({
               id="file-upload"
               className="input-hidden"
               aria-label="Wybierz zdjęcie"
-              disabled={!isOnline} // ważne: dezaktywuj input offline
+              disabled={!isOnline || loading}
             />
-            <label htmlFor="file-upload" className="custom-file-upload">
-              <CloudUploadIcon /> Wybierz zdjęcie
+
+            <label
+              htmlFor="file-upload"
+              className={`custom-file-upload ${loading ? "is-disabled" : ""}`}
+            >
+              <CloudUploadIcon />
+              Wybierz zdjęcie
             </label>
           </div>
 
-          {/* SEKCJA OFFLINE (Komunikat) */}
+          {/* SEKCJA OFFLINE */}
           <div
             className={`uploadImage__offline ${!isOnline ? "is-visible" : ""}`}
           >
@@ -50,15 +60,17 @@ function UploadImage({
           </div>
         </div>
 
-        {/* 2. SEKCJA PODGLĄDU (pojawia się pod przyciskiem wyboru) */}
+        {/* 2. PODGLĄD */}
         {preview && (
           <div className="preview-container">
             <div className="preview-image-wrapper">
               <img src={preview} alt="Podgląd" className="resume-image" />
+
               <div className="preview-delete-overlay">
                 <IconButton
                   onClick={handleRemove}
                   size="small"
+                  disabled={loading}
                   sx={{
                     backgroundColor: "var(--white)",
                     "&:hover": { backgroundColor: "#fee" },
@@ -72,14 +84,25 @@ function UploadImage({
           </div>
         )}
 
-        {/* 3. SEKCJA ZATWIERDZENIA (na samym dole) */}
+        {/* 3. ZATWIERDZENIE */}
         <div className="uploadImage__submitSection">
           <button
             type="submit"
             className="upload-submit-btn"
-            disabled={!preview || loading}
+            disabled={!preview || loading || !isOnline}
           >
-            Wgraj zdjęcie
+            {loading ? (
+              <>
+                <CircularProgress
+                  size={18}
+                  thickness={5}
+                  sx={{ color: "inherit", mr: 1 }}
+                />
+                Przesyłanie...
+              </>
+            ) : (
+              "Wgraj zdjęcie"
+            )}
           </button>
         </div>
       </form>

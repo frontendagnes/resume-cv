@@ -10,6 +10,12 @@ function useGalleryImage(imageId, imagePath, options = {}) {
   const [cachedImage, setCachedImage] = useState(null);
   const [fallbackTarget, setFallbackTarget] = useState(null);
 
+  useEffect(() => {
+    if (isOnline) {
+      setFallbackTarget(null);
+    }
+  }, [isOnline]);
+
   // ============================================================
   // CZY NALEŻY POBRAĆ BLOB Z INDEXEDDB?
   // ============================================================

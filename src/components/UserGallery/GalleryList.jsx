@@ -12,6 +12,7 @@ function GalleryList({
   selectImage,
   selectedImageId,
   defaultImageId,
+  deletingImageId,
 }) {
   const itemsPerPage = useItemsPerPage();
 
@@ -33,6 +34,7 @@ function GalleryList({
               selectImage={selectImage}
               isSelected={image.id === selectedImageId}
               isDefault={image.id === defaultImageId}
+              deletingImageId={deletingImageId}
             />
           ))
         ) : (

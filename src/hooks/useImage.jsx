@@ -16,7 +16,6 @@ import {
 } from "../api/imageFunctions";
 
 import {
-  ADD_IMAGE,
   ALERT_ERROR,
   CLOSE_DIALOG,
   DELETE_DIALOG,
@@ -178,7 +177,7 @@ function useImage() {
 
   const [uploadLoading, setUploadLoading] = useState(false);
   const [listLoading, setListLoading] = useState(false);
-
+  const [deletingImageId, setDeletingImageId] = useState(null);
   // Lokalne adresy Blobów, używane wyłącznie do wyświetlania zdjęć.
   const [localImageUrls, setLocalImageUrls] = useState({});
 
@@ -421,7 +420,10 @@ function useImage() {
     // Zapisujemy oryginalny plik bezpośrednio jako Blob.
     // Nie musimy ponownie pobierać go z serwera.
     try {
-      const blobSaved = await cacheGalleryBlob(newImage.id, originalFile);
+      const blobSaved = await cacheGalleryBlob(
+        newImage.id,
+        new Blob([originalFile], { type: originalFile.type }),
+      );
 
       if (!blobSaved) {
         console.warn(
@@ -462,82 +464,120 @@ function useImage() {
   // ==========================================================
   // ZAPIS ZDJĘCIA
   // ==========================================================
+  // ==========================================================
+  // ZAPIS ZDJĘCIA
+  // ==========================================================
 
   const handleSubmit = async (e) => {
     if (e) {
       e.preventDefault();
     }
 
-    if (!rawFile && !preview) {
+    if (!rawFile) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Wybierz zdjęcie przed rozpoczęciem uploadu.",
+      });
+
+      return null;
+    }
+
+    if (!isOnline) {
+      dispatch({
+        type: ALERT_ERROR,
+        item: "Nie można wgrać zdjęcia w trybie offline. Spróbuj ponownie po przywróceniu połączenia.",
+      });
+
       return null;
     }
 
     setUploadLoading(true);
 
+    let uploadSucceeded = false;
+
     try {
-      let serverData = null;
+      // --------------------------------------------------------
+      // 1. UPLOAD DO CLOUDINARY I ZAPIS W BACKENDZIE
+      // --------------------------------------------------------
 
-      // Próba wysłania pliku na backend, jeśli jest sieć.
-      if (navigator.onLine && rawFile) {
-        serverData = await handleFileUpload(rawFile);
-      }
-
-      // Budujemy obiekt zdjęcia kompatybilny z online i offline.
-      const newImage = {
-        id: serverData?.imageId ?? `img_temp_${Date.now()}`,
-        image_path: serverData?.url || preview,
-        previewUrl: preview,
-        uploaded_at: new Date().toISOString(),
-        isPendingSync: !serverData,
-      };
+      const serverData = await handleFileUpload(rawFile);
 
       if (
-        serverData &&
-        serverData.imageId !== null &&
-        typeof serverData.imageId !== "undefined"
+        !serverData ||
+        serverData.imageId === null ||
+        typeof serverData.imageId === "undefined" ||
+        !serverData.url
       ) {
-        // Po udanym uploadzie:
-        // 1. Pobieramy aktualną listę zdjęć.
-        // 2. Aktualizujemy metadane IndexedDB.
-        // 3. Zapisujemy oryginalny plik jako Blob.
-        // 4. Aktualizujemy stan Reacta.
+        throw new Error(
+          "Backend nie zwrócił prawidłowych danych zapisanego zdjęcia.",
+        );
+      }
+
+      uploadSucceeded = true;
+
+      const newImage = {
+        id: serverData.imageId,
+        image_path: serverData.url,
+        previewUrl: preview,
+        uploaded_at: new Date().toISOString(),
+        isPendingSync: false,
+      };
+
+      // --------------------------------------------------------
+      // 2. AKTUALIZACJA GALERII I CACHE
+      // --------------------------------------------------------
+
+      try {
         await refreshGalleryAfterUpload(newImage, rawFile);
-      } else {
-        // Zachowujemy dotychczasową obsługę lokalnego zdjęcia.
+      } catch (cacheError) {
+        // Upload na serwerze już się powiódł.
+        // Błąd lokalnego cache nie może powodować ponownego
+        // przesyłania tego samego zdjęcia.
+
+        console.warn(
+          "Zdjęcie zapisano na serwerze, ale wystąpił problem z aktualizacją lokalnej galerii:",
+          cacheError,
+        );
+
+        // Dodajemy zapisane zdjęcie do stanu aplikacji,
+        // aby użytkownik od razu je zobaczył.
         dispatch({
-          type: ADD_IMAGE,
-          image: newImage,
+          type: SET_IMAGES,
+          images: [
+            newImage,
+            ...images.filter(
+              (image) => normalizeId(image.id) !== normalizeId(newImage.id),
+            ),
+          ],
         });
+
+        // Ponawiamy pobranie galerii bez blokowania uploadu.
+        void loadImages();
       }
 
       return newImage;
     } catch (err) {
       console.error("Błąd uploadu zdjęcia:", err);
 
-      // Zachowujemy lokalny podgląd, jeśli upload się nie powiedzie.
-      if (preview) {
-        const fallbackImage = {
-          id: `img_temp_${Date.now()}`,
-          image_path: preview,
-          previewUrl: preview,
-          uploaded_at: new Date().toISOString(),
-          isPendingSync: true,
-        };
-
-        return fallbackImage;
-      }
-
       dispatch({
         type: ALERT_ERROR,
         item: err.message || "Nie udało się wgrać zdjęcia.",
       });
+
+      // Nie kasujemy rawFile ani preview.
+      // Użytkownik może ponowić upload bez wybierania pliku ponownie.
+
+      return null;
     } finally {
-      setRawFile(null);
-      setPreview(null);
       setUploadLoading(false);
+
+      // Czyścimy dane dopiero po rzeczywistym zapisaniu zdjęcia.
+      if (uploadSucceeded) {
+        setRawFile(null);
+        setPreview(null);
+      }
     }
   };
-
   // ==========================================================
   // POTWIERDZENIE USUWANIA
   // ==========================================================
@@ -616,7 +656,7 @@ function useImage() {
       if (!image) {
         throw new Error("Nie znaleziono zdjęcia w galerii.");
       }
-
+      setDeletingImageId(normalizedId);
       const isTemporary = normalizedId.startsWith("img_temp_");
 
       const wasDefaultLocally = isDefaultImage(normalizedId, preferences);
@@ -741,6 +781,7 @@ function useImage() {
         item: `Nie udało się usunąć zdjęcia. ${err.message || ""}`,
       });
     } finally {
+      setDeletingImageId(null);
       dispatch({
         type: CLOSE_DIALOG,
       });
@@ -768,6 +809,7 @@ function useImage() {
     setPreview,
     uploadLoading,
     listLoading,
+    deletingImageId,
     handleImageChange,
     handleSubmit,
     handleConfirmDelete,

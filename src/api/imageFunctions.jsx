@@ -316,22 +316,109 @@ const cacheMissingGalleryImages = async (imagesList) => {
 // ============================================================
 // UPLOAD ZDJĘCIA
 // ============================================================
+// ============================================================
+// UPLOAD ZDJĘCIA DO CLOUDINARY I ZAPIS W BACKENDZIE
+// ============================================================
 
 export const handleFileUpload = async (file) => {
+  if (!file) {
+    throw new Error("Nie wybrano pliku do przesłania.");
+  }
+
+  // Backend dopuszcza maksymalnie 2 MB.
+  const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
+
+  if (file.size > MAX_UPLOAD_SIZE) {
+    throw new Error("Maksymalny rozmiar zdjęcia wynosi 2 MB.");
+  }
+
+  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
+
+  if (file.type && !allowedTypes.includes(file.type.toLowerCase())) {
+    throw new Error("Dozwolone formaty zdjęć: JPG, JPEG, PNG i WebP.");
+  }
+
+  // ----------------------------------------------------------
+  // 1. POBRANIE PODPISU Z BACKENDU
+  // ----------------------------------------------------------
+
+  const signatureResponse = await api.post("/images/upload-signature");
+
+  const signatureData = signatureResponse?.data ?? signatureResponse;
+
+  if (
+    !signatureData?.cloudName ||
+    !signatureData?.apiKey ||
+    !signatureData?.timestamp ||
+    !signatureData?.publicId ||
+    !signatureData.assetFolder ||
+    !signatureData?.signature
+  ) {
+    throw new Error(
+      "Backend nie zwrócił prawidłowych danych podpisu Cloudinary.",
+    );
+  }
+
+  // ----------------------------------------------------------
+  // 2. PRZYGOTOWANIE DANYCH DO CLOUDINARY
+  // ----------------------------------------------------------
+
   const formData = new FormData();
 
-  formData.append("image", file);
+  formData.append("file", file);
+  formData.append("api_key", signatureData.apiKey);
+  formData.append("timestamp", String(signatureData.timestamp));
+  formData.append("public_id", signatureData.publicId);
+  formData.append("overwrite", "false");
+  formData.append("signature", signatureData.signature);
+  formData.append("asset_folder", signatureData.assetFolder);
 
-  const response = await api.post("/images/upload", formData);
+  const cloudinaryUrl = `https://api.cloudinary.com/v1_1/${encodeURIComponent(
+    signatureData.cloudName,
+  )}/image/upload`;
 
-  // Backend zwraca:
-  // {
-  //   message: "Zdjęcie zapisane!",
-  //   imageId: 34,
-  //   url: "..."
-  // }
-  //
-  // Axios przechowuje tę odpowiedź w response.data.
+  // ----------------------------------------------------------
+  // 3. BEZPOŚREDNI UPLOAD DO CLOUDINARY
+  // ----------------------------------------------------------
+
+  const cloudinaryResponse = await fetch(cloudinaryUrl, {
+    method: "POST",
+    body: formData,
+  });
+
+  let cloudinaryData;
+
+  try {
+    cloudinaryData = await cloudinaryResponse.json();
+  } catch {
+    throw new Error("Cloudinary zwróciło nieprawidłową odpowiedź.");
+  }
+
+  if (!cloudinaryResponse.ok) {
+    console.error("Cloudinary Upload Error:", cloudinaryData);
+
+    throw new Error(
+      cloudinaryData?.error?.message ||
+        "Nie udało się przesłać zdjęcia do Cloudinary.",
+    );
+  }
+
+  // Sprawdzamy, czy Cloudinary zwróciło właściwy zasób.
+  if (
+    !cloudinaryData?.public_id ||
+    cloudinaryData.public_id !== signatureData.publicId ||
+    !cloudinaryData?.secure_url
+  ) {
+    throw new Error("Cloudinary nie zwróciło prawidłowych danych zdjęcia.");
+  }
+
+  // ----------------------------------------------------------
+  // 4. REJESTRACJA ZDJĘCIA W BACKENDZIE
+  // ----------------------------------------------------------
+
+  const response = await api.post("/images/upload", {
+    public_id: cloudinaryData.public_id,
+  });
 
   const serverData = response?.data ?? response;
 
@@ -346,6 +433,7 @@ export const handleFileUpload = async (file) => {
     );
   }
 
+  // Zachowujemy dotychczasowy format odpowiedzi.
   return serverData;
 };
 

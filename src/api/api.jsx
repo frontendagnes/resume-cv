@@ -1,6 +1,11 @@
 // api.js
+// Odbieramy adres z zmiennych środowiskowych Vite i czyścimy ewentualny slash na końcu
+const rawBaseUrl = import.meta.env.VITE_APP_BASE_URL || "";
+const cleanBaseUrl = rawBaseUrl.replace(/\/+$/, "");
 
-const API_URL = "/api";
+// Jeśli zmienna istnieje, składamy np. "https://resume-backend-gx4k.onrender.com/api"
+// Jeśli zmienna jest pusta (np. w dev bez env), zostaje sam `/api`
+const API_URL = cleanBaseUrl ? `${cleanBaseUrl}/api` : "/api";
 
 // ============================================================
 // 1. DEFINICJA NIESTANDARDOWEGO BŁĘDU
@@ -14,6 +19,20 @@ class ApiError extends Error {
     this.data = data;
   }
 }
+// const API_URL = "/api";
+
+// // ============================================================
+// // 1. DEFINICJA NIESTANDARDOWEGO BŁĘDU
+// // ============================================================
+
+// class ApiError extends Error {
+//   constructor(message, status, data) {
+//     super(message);
+//     this.name = "ApiError";
+//     this.status = status;
+//     this.data = data;
+//   }
+// }
 
 // ============================================================
 // 2. GŁÓWNA FUNKCJA WYKONAWCZA (ŻĄDANIE)

@@ -2,17 +2,28 @@ import "./ImageItem.css";
 
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+
 // MUI
 import DeleteIcon from "@mui/icons-material/Delete";
+import CircularProgress from "@mui/material/CircularProgress";
+
 import useAvatarActions from "../../hooks/useAvatarActions.jsx";
 import { useOnlineStatus } from "../../hooks/useOnlineStatus";
 import { ALERT_ERROR } from "../../state/actionTypes.js";
 import { useStateValue } from "../../state/StateProvider.jsx";
+
 // Components
 import Tooltip from "../Tooltip/Tooltip";
 import { defaultStyleAvatar, defaultStyleDelete } from "./muiStyle.jsx";
 
-function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
+function ImageItem({
+  image,
+  handleDelete,
+  isSelect,
+  selectImage,
+  isSelected,
+  deletingImageId,
+}) {
   const [{ user }, dispatch] = useStateValue();
 
   const { setAsAvatar } = useAvatarActions();
@@ -21,16 +32,15 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
 
   const isAvatar = user && user.avatarUrl === image.image_path;
 
+  const isDeleting = String(deletingImageId) === String(image.id);
+
   // Lokalny Blob ma pierwszeństwo przed adresem serwerowym
   const imageSource =
     image.localImageUrl || image.previewUrl || image.image_path;
 
-  // ============================================================
   // WYBÓR ZDJĘCIA DO CV
-  // ============================================================
-
   const handleSelect = () => {
-    if (!isSelect || typeof selectImage !== "function") return;
+    if (!isSelect || typeof selectImage !== "function" || isDeleting) return;
 
     selectImage({
       id: image.id,
@@ -46,10 +56,7 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
     handleSelect();
   };
 
-  // ============================================================
   // USTAWIANIE AVATARA
-  // ============================================================
-
   const handleSetAsAvatar = (e) => {
     e.stopPropagation();
 
@@ -62,7 +69,18 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
       return;
     }
 
+    if (isDeleting) return;
+
     setAsAvatar(image.id);
+  };
+
+  // USUWANIE ZDJĘCIA
+  const handleDeleteClick = (e) => {
+    e.stopPropagation();
+
+    if (isDeleting) return;
+
+    handleDelete(image.id);
   };
 
   return (
@@ -79,9 +97,7 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
           <Tooltip text="Zdjęcie profilowe">
             <AccountCircleIcon
               fontSize="medium"
-              style={{
-                color: "var(--primary)",
-              }}
+              style={{ color: "var(--primary)" }}
             />
           </Tooltip>
         </div>
@@ -106,7 +122,7 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
 
       <div className="imageItem__actions">
         {isSelect && typeof selectImage === "function" && (
-          <button type="button" onClick={handleSelect}>
+          <button type="button" onClick={handleSelect} disabled={isDeleting}>
             Wybierz zdjęcie
           </button>
         )}
@@ -124,14 +140,15 @@ function ImageItem({ image, handleDelete, isSelect, selectImage, isSelected }) {
         </Tooltip>
 
         <Tooltip text="Usuń zdjęcie z galerii">
-          <DeleteIcon
-            sx={defaultStyleDelete}
-            onClick={(e) => {
-              e.stopPropagation();
-              handleDelete(image.id);
-            }}
-            titleAccess="Usuń zdjęcie"
-          />
+          {isDeleting ? (
+            <CircularProgress size={20} thickness={5} />
+          ) : (
+            <DeleteIcon
+              sx={defaultStyleDelete}
+              onClick={handleDeleteClick}
+              titleAccess="Usuń zdjęcie"
+            />
+          )}
         </Tooltip>
       </div>
     </div>
