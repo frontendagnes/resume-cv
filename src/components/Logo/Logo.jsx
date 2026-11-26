@@ -14,7 +14,7 @@ function Logo({
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate("/resume");
+    navigate("/");
   };
 
   const logoStyle = {

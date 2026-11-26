@@ -12,10 +12,15 @@ import PersonalData from "./src/components/PersonalData/PersonalData";
 import ViewResume from "./src/components/ViewResume/ViewResume";
 import DeleteAccount from "./src/components/DeleteAccount/DeleteAccount";
 import NotFound from "./src/components/NotFaund/NotFaund";
+import LandingPage from "./src/components/LandingPage/LandingPage";
 export const routesConfig = {
   home: {
     index: true,
     path: "/",
+    element: <LandingPage />,
+  },
+  app: {
+    path: "/app",
     element: <Home />,
   },
   registration: {
@@ -90,10 +95,4 @@ export const routesConfig = {
     path: "*",
     element: <NotFound />,
   },
-  // element: ({ invoices }) => (
-  //   <Layout>
-  //     <SelectYearHeader />
-  //     <Invoices data={invoices} />
-  //   </Layout>
-  // ),
 };
