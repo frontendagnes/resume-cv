@@ -79,7 +79,7 @@ function useAutoLogin() {
           item: "Sesja wygasła. Proszę zalogować się ponownie.",
         });
 
-        void navigate("/");
+        void navigate("/app");
       } else if (cachedUser) {
         console.log("Ładuję dane użytkownika z cache offline...");
 

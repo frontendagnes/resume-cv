@@ -47,7 +47,6 @@ function LandingPage() {
   return (
     <main className="landingPage">
       {/* NAWIGACJA */}
-
       <LandingPageHeader
         closeMenu={closeMenu}
         menuOpen={menuOpen}

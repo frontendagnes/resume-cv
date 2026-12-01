@@ -10,7 +10,7 @@ function LandingPageCTA() {
         <h2>Twoje doświadczenie zasługuje na dobrą prezentację.</h2>
         <p>Zrób pierwszy krok i przygotuj CV, które pokaże Twój potencjał.</p>
         <Link
-          to="/registration"
+          to="/app"
           className="landingPage__button landingPage__button--white"
         >
           Stwórz swoje CV

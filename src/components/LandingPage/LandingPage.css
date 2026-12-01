@@ -561,7 +561,9 @@
 .landingPage__logo--footer .landingPage__logoIcon {
   width: 37px;
   height: 37px;
-  background: rgba(255, 255, 255, 0.15);
+}
+.landingPage__logo--footer span{
+  margin-left: 10px;
 }
 .landingPage__footerContent p {
   margin: 0;

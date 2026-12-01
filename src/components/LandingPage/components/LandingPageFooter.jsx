@@ -1,13 +1,12 @@
 import { Link } from "react-router-dom";
-//mui
-import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+import Logo from "../../Logo/Logo";
 function LandingPageFooter() {
   return (
     <footer className="landingPage__footer">
       <div className="landingPage__container landingPage__footerContent">
         <Link to="/" className="landingPage__logo landingPage__logo--footer">
           <span className="landingPage__logoIcon">
-            <DescriptionOutlinedIcon />
+            <Logo />
           </span>
           <span>Resume Creator</span>
         </Link>
@@ -16,8 +15,7 @@ function LandingPageFooter() {
           zastrzeżone.
         </p>
         <div className="landingPage__footerLinks">
-          <Link to="/app">Logowanie</Link>
-          <Link to="/registration">Rejestracja</Link>
+          <Link to="/app">Logowanie / Rejestracja</Link>
         </div>
       </div>
     </footer>

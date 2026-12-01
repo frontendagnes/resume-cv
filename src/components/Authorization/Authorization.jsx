@@ -12,6 +12,7 @@ import {
 } from "../../state/actionTypes";
 import { useGoogleLogin } from "@react-oauth/google";
 import { googleLogin } from "../../api/authFunctions";
+import useOnlineStatus from "../../hooks/useOnlineStatus";
 //components
 import { GoogleButton } from "../GoogleButton/GoogleButton";
 import Login from "./Login/Login";
@@ -21,7 +22,7 @@ function Authorization() {
   const [{ isRegister }, dispatch] = useStateValue();
 
   const [message, setMessage] = useState("");
-
+  const isOnline = useOnlineStatus();
   const navigate = useNavigate();
 
   const registerTrue = () => {
@@ -86,8 +87,22 @@ function Authorization() {
         <>
           <Login />
           <div className="authoryzation__links">
-            <Link to="/forgot-password">Zapomniałeś hasła?</Link>
-            <span onClick={registerTrue}>Nie masz konta? Zarejestruj się!</span>
+            {isOnline ? (
+              <Link to="/forgot-password">Zapomniałeś hasła?</Link>
+            ) : (
+              <span className="authorization__offlineMessage">
+                Resetowanie hasła jest dostępne tylko w trybie online.
+              </span>
+            )}
+            {isOnline ? (
+              <span onClick={registerTrue}>
+                Nie masz konta? Zarejestruj się!
+              </span>
+            ) : (
+              <span className="authorization__offlineMessage">
+                Rejestracja jest dostępna tylko w trybie online.
+              </span>
+            )}
           </div>
           <div className="authorization__googleLogin">
             <GoogleButton onClick={() => loginGoogle()} />

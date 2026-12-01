@@ -24,7 +24,7 @@ import useGalleryPrefetch from "./hooks/useGalleryPrefetch";
 import AlertDialogSlide from "./components/AlertDialogSlide/AlertDialogSlide";
 import OfflineBanner from "./components/OfflineBanner/OfflineBanner";
 import Snackbar from "./components/Snackbar/Snackbar";
-
+import Cookies  from "./components/CookieConsent/CookieConsent";
 function App() {
   const [{ user }, dispatch] = useStateValue();
 
@@ -130,6 +130,7 @@ function App() {
       <OfflineBanner />
       <Snackbar />
       <AlertDialogSlide />
+      <Cookies />
     </div>
   );
 }
