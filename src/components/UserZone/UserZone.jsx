@@ -4,7 +4,7 @@ import { logoutUser } from "../../api/authFunctions";
 import { useStateValue } from "../../state/StateProvider";
 import { accountMenuItems } from "./accountMenuItems.jsx"; // Ścieżka do Twoich danych
 import { useClickAway } from "react-use";
-
+import { useNavigate } from "react-router-dom";
 // MUI
 import Divider from "@mui/material/Divider";
 //components
@@ -16,7 +16,7 @@ function UserZone() {
   const [{ user, preferences }, dispatch] = useStateValue();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuRef = useRef(null);
-
+  const navigate = useNavigate();
   useClickAway(menuRef, () => setIsMenuOpen(false));
 
   if (!user || !user.userId) return null;
@@ -54,7 +54,7 @@ function UserZone() {
           </div>
 
           <Divider sx={{ my: 1, opacity: 0.5 }} />
-          <LogoutItem logoutUser={logoutUser} dispatch={dispatch} user={user} />
+          <LogoutItem logoutUser={logoutUser} dispatch={dispatch} user={user} onNavigate={navigate}/>
         </div>
       )}
     </div>

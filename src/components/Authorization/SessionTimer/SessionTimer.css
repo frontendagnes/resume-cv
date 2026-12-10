@@ -1,17 +1,56 @@
-.sessionTimer{
-    /* position: fixed; */
-    /* left: 0; */
-    width: 100%;
-    background-color: #ff0000;
-    color: black;
-    letter-spacing: 2px;
-    text-align: center;
-    padding: 10px;
-    z-index: 1000;
+.sessionTimer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 12px 18px;
+
+  background-color: var(--primary-light);
+  color: var(--text-main);
+
+  border-bottom: 1px solid var(--border-light);
+
+  z-index: 1000;
 }
 
-.sessionTimer button{
-    margin-left: 15px;
-    padding: 5px;
-    cursor: pointer;
+.sessionTimer-icon {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.sessionTimer span {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.2px;
+  text-align: left;
+}
+
+.sessionTimer-close {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: var(--text-muted);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.sessionTimer-close:hover {
+  background-color: rgba(123, 31, 162, 0.08);
+  color: var(--primary);
+}
+
+/* Responsywność */
+@media (max-width: 600px) {
+  .sessionTimer {
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .sessionTimer span {
+    font-size: 12px;
+  }
 }

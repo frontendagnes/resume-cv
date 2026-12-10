@@ -1,61 +1,78 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import "./SessionTimer.css";
 
-import {
-  ALERT_ERROR,
-  DELETE_USER,
-  ALERT_SUCCESS,
-} from "../../../state/actionTypes";
+import { DELETE_USER, ALERT_SUCCESS } from "../../../state/actionTypes";
+
 import { useSessionTimer } from "../../../hooks/useSessionTimer";
 import { refreshSession } from "../../../api/authFunctions";
 import { useStateValue } from "../../../state/StateProvider";
 import { useNavigate } from "react-router-dom";
+import useOnlineStatus from "../../../hooks/useOnlineStatus";
+
+import CloseIcon from "@mui/icons-material/Close";
+import CloudOffIcon from '@mui/icons-material/CloudOff';
+import IconButton from "@mui/material/IconButton";
 function SessionTimer() {
   const [, dispatch] = useStateValue();
   const navigate = useNavigate();
 
-  // 💡 Stabilna funkcja wylogowania
-const handleLogout = useCallback(() => {
-  // 1. Najpierw usuwamy token, żeby zablokować kolejne próby API
-  localStorage.removeItem("token");
+  const isOnline = useOnlineStatus();
 
-  // 2. Przenosimy użytkownika na stronę główną ZANIM wyczyścimy stan
-  // To zapobiega próbom renderowania UserZone bez danych
-  navigate("/", { replace: true });
+  const [isNoticeDismissed, setIsNoticeDismissed] = useState(false);
 
-  // 3. Czyścimy stan w Reducerze
-  dispatch({ type: DELETE_USER });
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem("token");
+    window.dispatchEvent(new Event("auth-token-updated"));
 
-  dispatch({
-    type: ALERT_SUCCESS,
-    item: "Sesja wygasła. Zaloguj się ponownie.",
-  });
-}, [dispatch, navigate]);
+    navigate("/app", { replace: true });
 
-  const { secondsLeft, isExpiring, handleRefresh } = useSessionTimer(
-    handleLogout,
-    refreshSession
-  );
+    dispatch({ type: DELETE_USER });
+    dispatch({
+      type: ALERT_SUCCESS,
+      item: "Sesja wygasła. Zaloguj się ponownie.",
+    });
+  }, [dispatch, navigate]);
 
-  const formatTime = (totalSeconds) => {
-    if (totalSeconds === null || totalSeconds < 0) return "00:00";
-    const minutes = Math.floor(totalSeconds / 60);
-    const seconds = totalSeconds % 60;
-    return `${minutes.toString().padStart(2, "0")}:${seconds
-      .toString()
-      .padStart(2, "0")}`;
+  const { secondsLeft } = useSessionTimer(handleLogout, refreshSession);
+
+  const shouldShowOfflineNotice =
+    !isOnline && secondsLeft !== null && secondsLeft <= 0;
+
+  // Po odzyskaniu połączenia pozwalamy ponownie wyświetlić komunikat,
+  // jeśli w przyszłości użytkownik znów będzie offline z wygasłym tokenem.
+  useEffect(() => {
+    if (isOnline) {
+      setIsNoticeDismissed(false);
+    }
+  }, [isOnline]);
+
+  const handleCloseNotice = () => {
+    setIsNoticeDismissed(true);
   };
 
-  if (!isExpiring || secondsLeft <= 0) return null;
+  if (!shouldShowOfflineNotice || isNoticeDismissed) return null;
 
   return (
-    <div>
-      {isExpiring && (
-        <div className="sessionTimer">
-          Twoja sesja wygaśnie za: {formatTime(secondsLeft)}.
-          <button onClick={handleRefresh}>Przedłuż sesję</button>
-        </div>
-      )}
+    <div className="sessionTimer">
+      <CloudOffIcon
+        className="sessionTimer-icon"
+        color="primary"
+        fontSize="large"
+      />
+      <span>
+        Pracujesz w trybie offline. Twoja sesja wymaga odnowienia. Po
+        przywróceniu połączenia aplikacja automatycznie spróbuje ją odnowić.
+        Możesz kontynuować pracę.
+      </span>
+
+      <IconButton
+        className="sessionTimer-close"
+        onClick={handleCloseNotice}
+        aria-label="Zamknij komunikat"
+        size="small"
+      >
+        <CloseIcon />
+      </IconButton>
     </div>
   );
 }

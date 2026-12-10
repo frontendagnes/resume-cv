@@ -20,29 +20,16 @@ import LandingPageFooter from "./components/LandingPageFooter";
 function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // ============================================================
   // MENU
-  // ============================================================
-
   const closeMenu = useCallback(() => {
     setMenuOpen(false);
   }, []);
 
-  // ============================================================
   // SCROLL REVEAL
-  // ============================================================
-
   useScrollReveal();
 
-  // ============================================================
   // SMOOTH SCROLL
-  // ============================================================
-
   const handleSectionClick = useSmoothScroll(closeMenu);
-
-  // ============================================================
-  // RENDER
-  // ============================================================
 
   return (
     <main className="landingPage">

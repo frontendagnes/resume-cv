@@ -1,9 +1,9 @@
 import LogoutIcon from "@mui/icons-material/Logout";
-function LogoutItem({logoutUser, dispatch, user}) {
+function LogoutItem({logoutUser, dispatch, user, onNavigate}) {
   return (
     <div
       className="userZone__logoutItem"
-      onClick={() => logoutUser(dispatch, user)}
+      onClick={() => logoutUser(dispatch, user, onNavigate)}
     >
       <div className="menuItem__item">
         <div className="menuItem__label">

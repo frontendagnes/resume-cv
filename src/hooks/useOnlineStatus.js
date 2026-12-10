@@ -17,7 +17,7 @@ export const useOnlineStatus = () => {
   // Przekazujemy funkcje do Reacta, a on zwraca nam czystą wartość true/false
   const isOnline = useSyncExternalStore(subscribe, getSnapshot);
 
-  return isOnline; // Zwracamy dokładnie to samo co u Ciebie!
+  return isOnline;
 };
 
 export default useOnlineStatus;
