@@ -1,28 +1,29 @@
 import { useNavigate } from "react-router-dom";
 import "./ResumeList.css";
+
 import usePagination from "../../hooks/usePagination.jsx";
 import useResumeManager from "../../hooks/UseResumeManager.jsx";
-//components
+
+// components
 import ResumeCard from "../ResumeCard/ResumeCard";
 import ResumeEmptyState from "../ResumeEmptyState/ResumeEmptyState";
 import RenderLoader from "../RenderLoader/RenderLoader";
 import PaginationUX from "../PaginationUX/PaginationUX.jsx";
+
 const ResumeList = ({ onModal, onEdit, refreshTrigger, onCountUpdate }) => {
   const navigate = useNavigate();
+
   const ITEM_PER_PAGE =
     Number.parseInt(import.meta.env.VITE_APP_ITEM_PER_PAGE, 10) || 4;
+
   const { resumes, loading, actionLoading, confirmDelete, copyResume } =
     useResumeManager(refreshTrigger, onCountUpdate);
 
-  const {
-    currentPage,
-    currentPageData,
-    totalPages,
-    handlePageChange,
-  } = usePagination(resumes, ITEM_PER_PAGE);
+  const { currentPage, currentPageData, totalPages, handlePageChange } =
+    usePagination(resumes, ITEM_PER_PAGE);
 
   if (loading) {
-    return <RenderLoader />;
+    return <RenderLoader show={loading} />;
   }
 
   if (!resumes.length) {
@@ -32,8 +33,12 @@ const ResumeList = ({ onModal, onEdit, refreshTrigger, onCountUpdate }) => {
   return (
     <div className="resumeList">
       <h2 className="resumeList__title">Twoje Rezime</h2>
-      <div className="resumeList__flex">
-        {currentPageData.map((cv) => (
+
+      <div
+        key={currentPage}
+        className="resumeList__flex resumeList__flex--animated"
+      >
+        {currentPageData.map((cv, index) => (
           <ResumeCard
             key={cv.id}
             cv={cv}
@@ -41,10 +46,11 @@ const ResumeList = ({ onModal, onEdit, refreshTrigger, onCountUpdate }) => {
             onEdit={() => onEdit(cv.id)}
             onDelete={() => confirmDelete(cv.id)}
             onCopy={() => copyResume(cv.id)}
-            disabled={actionLoading} // ✅ Disable podczas operacji
+            disabled={actionLoading}
           />
         ))}
       </div>
+
       <PaginationUX
         totalPages={totalPages}
         currentPage={currentPage}

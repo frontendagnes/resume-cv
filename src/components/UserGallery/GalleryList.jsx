@@ -1,3 +1,4 @@
+import "./GalleryList.css";
 import usePagination from "../../hooks/usePagination";
 import useItemsPerPage from "../../hooks/useItemsPerPage";
 //components
@@ -15,7 +16,6 @@ function GalleryList({
   deletingImageId,
 }) {
   const itemsPerPage = useItemsPerPage();
-
   const { currentPage, currentPageData, totalPages, handlePageChange } =
     usePagination(images, itemsPerPage);
 
@@ -23,7 +23,7 @@ function GalleryList({
     <>
       <OfflineAlert />
       {images.length > 0 && <h3>Twoje zapisane zdjęcia</h3>}
-      <div className="gallery__grid">
+      <div key={currentPage} className="gallery__grid gallery__grid--animated">
         {images.length > 0 ? (
           currentPageData.map((image) => (
             <ImageItem

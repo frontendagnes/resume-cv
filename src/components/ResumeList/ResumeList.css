@@ -1,3 +1,4 @@
+
 .resumeList {
     margin: 0 auto;
     padding: 2rem 1rem 2.5rem;
@@ -19,6 +20,8 @@
     flex-wrap: wrap;
     gap: 1rem;
 }
+
+/* Karty CV */
 
 .resumeList__card {
     background: var(--white);
@@ -79,6 +82,9 @@
     padding-top: 1rem;
     border-top: 1px solid var(--border-light);
 }
+
+/* Loader */
+
 .resumeList__overlayLoader {
     position: absolute;
     inset: 0;
@@ -86,7 +92,73 @@
     backdrop-filter: blur(2px);
     z-index: 10;
 }
-/* Stylizacja przycisków akcji */
+
+/* Animacja paginacji */
+
+.resumeList__flex--animated {
+    animation: pageFadeIn 0.3s ease-out both;
+}
+
+/* Animujemy bezpośrednio karty, bez dodatkowych wrapperów */
+
+.resumeList__flex--animated > * {
+    animation: cardSlideIn 0.4s ease both;
+    will-change: opacity, transform;
+}
+
+/* Efekt kaskadowy */
+
+.resumeList__flex--animated > *:nth-child(1) {
+    animation-delay: 0s;
+}
+
+.resumeList__flex--animated > *:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.resumeList__flex--animated > *:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.resumeList__flex--animated > *:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+@keyframes pageFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Przyspieszenie i wyłączenie animacji dla osób,
+   które preferują ograniczenie ruchu */
+
+@media (prefers-reduced-motion: reduce) {
+    .resumeList__flex--animated,
+    .resumeList__flex--animated > * {
+        animation: none;
+        will-change: auto;
+    }
+}
+
+/* Przyciski akcji */
+
 .action-btn {
     transition: all 0.2s ease !important;
 }

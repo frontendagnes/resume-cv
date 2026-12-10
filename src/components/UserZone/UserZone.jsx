@@ -5,6 +5,7 @@ import { useStateValue } from "../../state/StateProvider";
 import { accountMenuItems } from "./accountMenuItems.jsx"; // Ścieżka do Twoich danych
 import { useClickAway } from "react-use";
 import { useNavigate } from "react-router-dom";
+import useOfflineStatus from "../../hooks/useOnlineStatus.js";
 // MUI
 import Divider from "@mui/material/Divider";
 //components
@@ -18,7 +19,7 @@ function UserZone() {
   const menuRef = useRef(null);
   const navigate = useNavigate();
   useClickAway(menuRef, () => setIsMenuOpen(false));
-
+  const isOffline = useOfflineStatus();
   if (!user || !user.userId) return null;
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
@@ -44,17 +45,24 @@ function UserZone() {
           <Divider sx={{ my: 1, opacity: 0.5 }} />
 
           <div className="userZone__menuList">
+            {!isOffline && <div className="userZone__offlineMenu">Jesteś Offline</div>}
             {accountMenuItems.map((item) => (
               <AccountItem
                 key={item.id}
                 item={item}
                 onMenuOpen={setIsMenuOpen}
+                isOffline={isOffline}
               />
             ))}
           </div>
 
           <Divider sx={{ my: 1, opacity: 0.5 }} />
-          <LogoutItem logoutUser={logoutUser} dispatch={dispatch} user={user} onNavigate={navigate}/>
+          <LogoutItem
+            logoutUser={logoutUser}
+            dispatch={dispatch}
+            user={user}
+            onNavigate={navigate}
+          />
         </div>
       )}
     </div>

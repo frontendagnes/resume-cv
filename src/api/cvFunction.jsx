@@ -35,6 +35,27 @@ const sanitizeCVData = (cv) => {
 // ============================================================
 
 export const getCVS = async () => {
+  // ============================================================
+  // 1. OFFLINE – NATYCHMIASTOWY ODCZYT Z INDEXEDDB
+  // ============================================================
+
+  if (!navigator.onLine) {
+    console.log("📴 Offline. Pobieram CV bezpośrednio z IndexedDB...");
+
+    try {
+      const cached = await getCachedCVList();
+
+      return Array.isArray(cached) ? cached : [];
+    } catch (error) {
+      console.error("❌ Błąd odczytu CV z IndexedDB:", error);
+      return [];
+    }
+  }
+
+  // ============================================================
+  // 2. ONLINE – POBIERANIE LISTY Z SERWERA
+  // ============================================================
+
   try {
     const data = await api.get("/cv-list");
 
@@ -42,36 +63,24 @@ export const getCVS = async () => {
       return [];
     }
 
-    // ----------------------------------------------------------
-    // Zapisujemy listę z serwera do IndexedDB.
-    //
-    // cacheCVList() nie nadpisuje pełnego CV skróconym rekordem.
-    // ----------------------------------------------------------
-
+    // Aktualizacja lokalnego cache
     await cacheCVList(data);
 
-    // ----------------------------------------------------------
-    // Pobieramy pełne CV z serwera.
-    //
-    // Robimy to niezależnie dla każdego CV.
-    // Nie blokujemy zwrócenia listy.
-    // ----------------------------------------------------------
+    // ==========================================================
+    // 3. POBIERANIE PEŁNYCH CV W TLE
+    // ==========================================================
 
     data.forEach((summary) => {
       const cvId = summary?.id || summary?._id;
 
-      if (!cvId) {
-        return;
-      }
+      if (!cvId) return;
 
       api
         .get(`/cv-full/${cvId}`)
         .then(async (fullCv) => {
           const cvData = fullCv?.data || fullCv;
 
-          if (!cvData) {
-            return;
-          }
+          if (!cvData) return;
 
           try {
             await saveCVToDb({
@@ -93,10 +102,11 @@ export const getCVS = async () => {
 
     return data;
   } catch (error) {
-    console.warn(
-      "🔴 Brak połączenia z serwerem. Pobieram CV z IndexedDB...",
-      error,
-    );
+    // ==========================================================
+    // 4. FALLBACK – BACKEND NIEDOSTĘPNY
+    // ==========================================================
+
+    console.warn("🌐 Backend niedostępny. Pobieram CV z IndexedDB...", error);
 
     try {
       const cached = await getCachedCVList();
@@ -104,7 +114,6 @@ export const getCVS = async () => {
       return Array.isArray(cached) ? cached : [];
     } catch (dbError) {
       console.error("❌ Błąd odczytu CV z IndexedDB:", dbError);
-
       return [];
     }
   }

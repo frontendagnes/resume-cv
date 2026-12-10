@@ -1,36 +1,60 @@
 .heroWrapper__syncBadge {
-    position: absolute;
-    right: 70px;
-    bottom: 10px;
-}
+  position: absolute;
+  right: 70px;
+  bottom: 10px;
+  /* Stan ukryty (domyślny) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  z-index: 0;
 
+  /* Płynne przejście */
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease,
+    transform 0.3s ease,
+    z-index 0s 0.3s;
+}
+.heroWrapper__syncBadge.isVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+  z-index: 1;
+  transition-delay: 0s, 0s, 0s, 0s;
+}
 .heroWrapper {
-    width: 100%;
-    max-width: 1600px;
-    margin: 0 auto;
-    position: relative;
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-    padding: 3rem 2rem;
-    color: var(--white);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 100px;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
-    overflow: hidden;
-    box-shadow: var(--shadow-lg);
-    z-index: 0;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    var(--primary) 0%,
+    var(--primary-dark) 100%
+  );
+  padding: 3rem 2rem;
+  color: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 100px;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  z-index: 0;
 }
 
 /* RESPONSYWNOŚĆ */
 @media (max-width: 768px) {
-    .heroWrapper {
-        flex-direction: column;
-        gap: 40px;
-        text-align: center;
-        border-radius: 0 0 20px 20px;
-    }
+  .heroWrapper {
+    flex-direction: column;
+    gap: 40px;
+    text-align: center;
+    border-radius: 0 0 20px 20px;
+  }
 }
 
 /* @media (max-width: 1024px) {

@@ -93,7 +93,10 @@ function PersonalDataList() {
   };
   return (
     <div className="personalDataList">
-      <ul>
+      <ul
+        key={currentPage}
+        className="personalDataList__items personalDataList__items--animated"
+      >
         {currentPageData.map((item) => (
           <PersonalDataItem
             key={item.id}

@@ -84,7 +84,17 @@
 
     animation: slideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
+.userZone__menuItem--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+  filter: grayscale(100%);
+}
+.userZone__offlineMenu{
+    text-align: center;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
 @keyframes slideDown {
     from {
         opacity: 0;
